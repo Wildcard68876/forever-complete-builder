@@ -143,6 +143,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .slot.cur{outline:2px solid var(--gold2);outline-offset:2px}
 .slot svg{width:28px;height:28px;opacity:.45}.slot.has svg{opacity:1}
 .slot .ico{position:absolute;inset:1px;border-radius:3px}
+.slot .sfa{position:absolute;top:-7px;left:-7px;width:18px;height:18px;border-radius:50%;background:#f5a623;border:1px solid #000;color:#1d1200;font:900 12px/1 'Source Sans 3',sans-serif;display:grid;place-items:center;box-shadow:0 0 6px #f5a623aa;cursor:pointer}
+.sfxal{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 10px;border-radius:8px;border:1px solid #f5a62388;background:#2a1f0a;color:#ffd38a;font-size:13px}.sfxal.ok{border-color:#ffffff22;background:var(--panel2);color:var(--dim)}
+.sfxw{color:#f5a623;font-weight:700}
 .slot .x{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:#13203a;color:var(--ink);font:700 13px/1 sans-serif;display:grid;place-items:center;padding:0}
 .slot .up{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3fd94a,#168a1f);border:1px solid #b8ffb0;box-shadow:0 0 0 1px #000a,0 0 8px #1eff0099;display:grid;place-items:center;pointer-events:none}
 .slot .up svg{width:13px;height:13px}
@@ -584,6 +587,8 @@ function canUse(it,k){const cl=cls();if(!cl)return true;
 const SFX=[['the Bear',['str','sta']],['the Eagle',['sta','int']],['the Monkey',['agi','sta']],['the Tiger',['str','agi']],['the Owl',['int','spi']],['the Whale',['sta','spi']],['the Gorilla',['str','int']],['the Boar',['str','spi']],['the Falcon',['agi','int']],['the Wolf',['agi','spi']],['Strength',['str']],['Agility',['agi']],['Stamina',['sta']],['Intellect',['int']],['Spirit',['spi']],['Power',['ap']],['Marksmanship',['rap']],['Healing',['heal']],['Defense',['def']],['Blocking',['blockval']],['Concentration',['mp5']],['Fire Resistance',['fireres']],['Frost Resistance',['frostres']],['Nature Resistance',['natres']],['Shadow Resistance',['shadowres']],['Arcane Resistance',['arcres']]];
 let sfx={};
 const sfxOf=k=>{const it=gear[k],x=sfx[k];return it&&x&&x.id===it.id?x:null};
+const needSfx=k=>{const it=gear[k];if(!it||!it.rnd)return false;const x=sfxOf(k);return !(x&&(x.n||x.ack))};
+function ackSfx(k,on){const it=gear[k];if(!it)return;if(on)sfx[k]={id:it.id,ack:1};else delete sfx[k];saveSfx();drawSlots();if(sheetKind==='enh')drawEnh()}
 function withSfx(k){const it=gear[k],x=sfxOf(k);if(!it||!x||!x.n)return it;const st={...(it.stats||{})};Object.entries(x.v||{}).forEach(([s,v])=>{if(+v)st[s]=(st[s]||0)+(+v)});return {...it,name:`${it.name} of ${x.n}`,stats:st,rnd:0}}
 function openSfx(k,pick){document.querySelector('.stabs [data-stab="eq"]').click();const row=$('eqlist').querySelector(`[data-sslot="${CSS.escape(k)}"]`);if(!row)return;row.scrollIntoView({block:'nearest',behavior:'smooth'});row.classList.add('flash');setTimeout(()=>row.classList.remove('flash'),1600);const f=pick?row.querySelector('select'):row.querySelector('input');if(f)f.focus({preventScroll:true})}
 function saveSfx(){saveChar()}
@@ -700,9 +705,9 @@ function drawStats(){
   $('eqlist').innerHTML=[...SLOTS_L,...SLOTS_R,...SLOTS_B].map(k=>{const it=gear[k];if(!it)return `<li><span>${esc(k)}</span><em>Empty</em><em></em></li>`;
     const x=sfxOf(k),w=withSfx(k);let ed='';
     if(it.rnd){const keys=(SFX.find(f=>f[0]===x?.n)||[0,[]])[1];
-      ed=`<div class="sfx" data-sslot="${esc(k)}"><label>of <select data-sfxn aria-label="Suffix for ${esc(it.name)}"><option value="">Pick its suffix…</option>${SFX.map(([n])=>`<option${x?.n===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label>${keys.map(s=>`<label>+<input type="number" inputmode="numeric" min="0" max="99" data-sv="${s}" value="${esc(x?.v?.[s]??'')}" aria-label="${esc(statName(s))}"> ${esc(statName(s).replace(/ %$/,''))}</label>`).join('')}</div>`}
+      ed=`<div class="sfx" data-sslot="${esc(k)}">${needSfx(k)?`<span class="sfxw">⚠ No suffix</span><button class="lnk" data-sfxack="${esc(k)}">Acknowledge no suffix</button>`:''}<label>of <select data-sfxn aria-label="Suffix for ${esc(it.name)}"><option value="">Pick its suffix…</option>${SFX.map(([n])=>`<option${x?.n===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label>${keys.map(s=>`<label>+<input type="number" inputmode="numeric" min="0" max="99" data-sv="${s}" value="${esc(x?.v?.[s]??'')}" aria-label="${esc(statName(s))}"> ${esc(statName(s).replace(/ %$/,''))}</label>`).join('')}</div>`}
     const ig=gradeOf(it.ilvl||0);return `<li><span>${esc(k)}</span><b class="q${it.q|0}">${esc(w.name)}</b><em>${gsMode!=='grade'?(it.ilvl||''):''}${gsMode!=='num'?` <i class="ig" style="--gc:${ig.c}" title="${esc('Grade '+ig.g+': '+ig.d)}">${ig.g}</i>`:''}</em>${ed}</li>`}).join('');
-  const miss=Object.keys(gear).filter(k=>gear[k].rnd&&!sfxOf(k)?.n).length;
+  const miss=Object.keys(gear).filter(needSfx).length;
   $('sfxWarn').hidden=!miss;$('sfxWarn').innerHTML=miss?`${miss} equipped item${miss>1?'s have':' has'} random “of the …” stats that aren't counted yet. <button class="lnk" data-gostab="eq">Set ${miss>1?'them':'it'} in Equipment</button>`:''}
 let ups={},kings=false,ENH=null,enh={},bsel={},ssel={},csel=[],CHARS=[],curChar=null;
 /* ---- build analysis: reads the talents you picked and ranks gear for them. It never suggests talent changes. ---- */
@@ -1032,6 +1037,7 @@ function drawSlots(){
     b.className='slot'+(it?' has qb'+(it.q|0)+' q'+(it.q|0):'')+(pkf.slot&&k.replace(/ \d$/,'')===pkf.slot?' cur':'');
     b.innerHTML=(it&&it.ix!=null?`<span class="ico" style="${icoStyle(it)}"></span>`:gly(k))+(it?`<span class="x" data-unequip="${esc(k)}" aria-label="Unequip ${esc(it.name)}">×</span>`:'')+(up?`<span class="up" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8" stroke="#eaffe6" stroke-width="2.2" stroke-linecap="round"/></svg></span>`:'');
     if(up)b.classList.add('hasup');
+    if(needSfx(k))b.insertAdjacentHTML('beforeend',`<span class="sfa" data-sfxa="${esc(k)}" title="No “of …” suffix set — click to set it or acknowledge it" aria-label="${esc(k)}: no suffix set">!</span>`);
     b.title=(it?'':`${k}: empty — tap to search this slot`)+(up?`${it?'':'\n'}Better for your build: ${up.it.name} (item level ${up.it.ilvl})`:'');
     if(it&&enh[k]&&Object.keys(enh[k]).length)b.insertAdjacentHTML('beforeend','<span class="edot" aria-hidden="true"></span>');
     const eb=b.parentElement.querySelector('.enb');if(eb){eb.disabled=!it;eb.classList.toggle('on',!!(it&&enh[k]&&Object.keys(enh[k]).length))}
@@ -1096,6 +1102,7 @@ $('pkStats').addEventListener('click',e=>{const x=e.target.closest('[data-x]');i
 $('pkStats').addEventListener('input',e=>{const row=e.target.closest('[data-ix]');if(!row)return;const f=pkf.stats[+row.dataset.ix];if(e.target.dataset.f==='k')f.k=e.target.value;else f.min=Math.max(0,parseInt(e.target.value,10)||0);gridList()});
 document.querySelector('.charpane').addEventListener('click',e=>{
   const u=e.target.closest('[data-unequip]');if(u){e.stopPropagation();const k=u.dataset.unequip;const it=gear[k];delete gear[k];delete enh[k];saveGear();drawSlots();if(it)toast(`Removed ${it.name}.`);return}
+  const sa=e.target.closest('[data-sfxa]');if(sa){hideTip();openEnh(sa.dataset.sfxa);return}
   const en=e.target.closest('[data-enh]');if(en){openEnh(en.dataset.enh);return}
   const ps=e.target.closest('.slot[data-slot]');if(ps){hideTip();openPicker(ps.dataset.slot);return}
   const b=e.target.closest('[data-slot]');if(!b)return;if(lastPT!=='mouse'&&gear[b.dataset.slot]&&b.classList.contains('slot')){const r=b.getBoundingClientRect();showTip(gear[b.dataset.slot],r.right,r.top,true,b.dataset.slot)}const g=b.dataset.slot.replace(/ \d$/,'');pkf.slot=pkf.slot===g?'':g;$('pkSlot').value=pkf.slot;drawSlots();gridList();
@@ -1537,6 +1544,7 @@ $('shBody').addEventListener('click',e=>{if(sheetKind!=='ana')return;
   if(e.target.closest('[data-sugon]')){setSug(true);return}if(e.target.closest('[data-sugno]')){closeSheet();return}
   const q=e.target.closest('[data-anaeq]');if(q){const it=itemById(q.dataset.id);if(it){equip(it,q.dataset.anaeq);drawAna()}return}
   const p=e.target.closest('[data-anapick]');if(p){closeSheet();openPicker(p.dataset.anapick)}});
+document.addEventListener('click',e=>{const a=e.target.closest('[data-sfxack]');if(a){ackSfx(a.dataset.sfxack,true);toast('Okay — no suffix on that item.');return}const u=e.target.closest('[data-sfxunack]');if(u)ackSfx(u.dataset.sfxunack,false)});
 $('shBody').addEventListener('change',e=>{if(sheetKind!=='enh')return;const t=e.target;if(!t.matches('[data-esfx]'))return;const k=sheetSlot,it=gear[k];if(!it)return;const n=t.value;
   if(!n)delete sfx[k];else{const old=sfxOf(k)?.v||{},keys=SFX.find(f=>f[0]===n)[1];sfx[k]={id:it.id,n,v:Object.fromEntries(keys.map(s2=>[s2,old[s2]||0]))}}
   saveSfx();drawSlots();drawEnh();const ni=$('shBody').querySelector('[data-esv]');if(ni)ni.focus()});
@@ -1547,7 +1555,7 @@ function drawEnh(){const k=sheetSlot,it=gear[k],o=enhFor(k,it),e=enh[k]||{};
   if(!ENH){$('shBody').innerHTML='<p class="pempty">Loading enhancements…</p>';return}
   const sec=(title,f,list,empty)=>`<h4 class="eh">${title}</h4>`+(list.length?`<div class="plist"><button class="prow${!e[f]?' cur':''}" data-ef="${f}" data-en=""><span class="pi" style="border-color:#ffffff30">–</span><span><span class="pn">None</span></span><span></span></button>`+list.map(x=>`<button class="prow${e[f]===x.id?' cur':''}" data-ef="${f}" data-en="${esc(x.id)}"><span class="pi" style="${bIco(x)};border-color:#ffffff40"></span><span><span class="pn" style="color:#1eff00">${esc(x.name)}</span><small>${esc(x.txt.slice(0,140))}</small></span><span class="dl">${statSum(x.st)?`<span class="up">${esc(statSum(x.st,3))}</span>`:'<span style="color:var(--dim)">Not counted</span>'}</span></button>`).join('')+'</div>':`<p class="pempty">${empty}</p>`);
   const x=it.rnd?sfxOf(k):null,keys=x?(SFX.find(f=>f[0]===x.n)||[0,[]])[1]:[];
-  const sfxSec=it.rnd?`<h4 class="eh">Random stats (“of …”)</h4><div class="esfx"><label>${esc(it.name)} of <select data-esfx aria-label="Suffix for ${esc(it.name)}"><option value="">Pick its suffix…</option>${SFX.map(([n])=>`<option${x?.n===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label>${keys.map(st=>`<label>+<input type="number" inputmode="numeric" min="0" max="99" data-esv="${st}" value="${esc(x?.v?.[st]||'')}" aria-label="${esc(statName(st))}"> ${esc(statName(st).replace(/ %$/,''))}</label>`).join('')}</div><p class="bnote" style="margin:0">Type the numbers from your item's tooltip in game.</p>`:'';
+  const sfxSec=it.rnd?`<h4 class="eh">Random stats (“of …”)</h4><div class="esfx"><label>${esc(it.name)} of <select data-esfx aria-label="Suffix for ${esc(it.name)}"><option value="">Pick its suffix…</option>${SFX.map(([n])=>`<option${x?.n===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label>${keys.map(st=>`<label>+<input type="number" inputmode="numeric" min="0" max="99" data-esv="${st}" value="${esc(x?.v?.[st]||'')}" aria-label="${esc(statName(st))}"> ${esc(statName(st).replace(/ %$/,''))}</label>`).join('')}</div><p class="bnote" style="margin:0">Type the numbers from your item's tooltip in game.</p>${needSfx(k)?`<div class="sfxal"><span>⚠ No suffix set, so its extra stats aren't counted.</span><button class="btn" data-sfxack="${esc(k)}">Acknowledge no suffix</button></div>`:x?.ack?`<div class="sfxal ok"><span>No suffix (acknowledged).</span><button class="lnk" data-sfxunack="${esc(k)}">Undo</button></div>`:''}`:'';
   $('shBody').innerHTML=`<p class="bnote">${esc(it.name)} · item level ${it.ilvl||'?'}. Pick one of each kind. Effects that only proc or work against certain enemies show as “Not counted”.</p>`+sfxSec+
     sec('Permanent enchant','e',o.ench,'No enchants for this slot.')+
     (['Chest','Legs','Hands','Feet'].includes(k)?sec('Armor kit','k',o.kits,'No armor kits fit this item level.'):'')+
