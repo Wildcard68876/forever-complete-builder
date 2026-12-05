@@ -91,6 +91,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .repdlg .acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
 .repmsg{min-height:1.3em;font-size:14px}.repmsg.err{color:#ff9a7a}.repmsg.ok{color:#8fe388}
 .repchk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#d9d2c2}
+.reptip{padding:9px 12px;border-radius:8px;border:1px solid #d4a73c88;background:#1d180a;font-size:14px;line-height:1.45;color:#f5e3a0}.reptip b{color:#f3cf6a}
 </style>
 <header class="top">
   <div class="row1">
@@ -618,12 +619,13 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · <a href="#" id="repFoot" style="color:inherit">Contact us / report a problem</a> · Fan-made tool, not affiliated with or endorsed by Blizzard Entertainment.</p>
 <dialog class="repdlg" id="repDlg" aria-labelledby="repTitle"><form id="repForm" novalidate>
   <h2 id="repTitle">Report a problem</h2>
-  <p>A wrong stat, a missing item, a bug or an idea: tell us here. Screenshots help a lot, especially of your in-game character sheet next to ours.</p>
+  <p>A wrong stat, a missing item, a bug or an idea: tell us here.</p>
+  <div class="reptip"><b>Wrong stats? Send a full-screen screenshot from the game.</b> Open your character sheet (<b>C</b>) and capture the <b>whole screen</b>, so we can see your stats, gear <b>and your buffs</b> (the icons in the top right), since buffs change your numbers. Press <b>Windows + Print Screen</b>: Windows saves it to <b>Pictures → Screenshots</b>. Then use <b>Choose images</b> below.</div>
   <label class="f">What's it about?<select id="repKind"><option>A stat or number is wrong</option><option>Item, talent, enchant or buff data is wrong or missing</option><option>Something is broken</option><option>The game addon</option><option>An idea</option><option>Something else</option></select></label>
   <label class="f">What happened?<textarea id="repText" placeholder="For example: my health shows 2,340 here but 2,357 in game (level 34 Paladin)." required></textarea></label>
   <div class="repdrop" id="repDrop"><div><b>Add screenshots</b> (up to 3)</div><div>Paste with <b>Ctrl+V</b>, drag images here, or:</div>
    <div class="row"><button type="button" class="btn" id="repPick">Choose images</button><button type="button" class="btn" id="repShot">Take a screenshot</button><input type="file" id="repFile" accept="image/*" multiple hidden></div>
-   <small style="color:var(--dim)">Tip: in Windows, <b>Windows + Shift + S</b> snips part of the screen, then paste it here.</small></div>
+   <small style="color:var(--dim)">Full screen, please: <b>Windows + Print Screen</b> saves the whole screen (in Pictures → Screenshots). Partial snips can cut off your buffs.</small></div>
   <div class="repthumbs" id="repThumbs"></div>
   <label class="repchk"><input type="checkbox" id="repBuild" checked> Include my current character (class, race, level, talents and gear) so we can see the same numbers</label>
   <label class="f">Your email (optional, only if you want a reply)<input type="email" id="repMail" placeholder="you@example.com" autocomplete="email"></label>
@@ -2203,11 +2205,11 @@ $('charExp').addEventListener('click',()=>{saveCharNow();const c=CHARS.find(x=>x
  const msg=(t,c)=>{const m=$('repMsg');m.textContent=t||'';m.className='repmsg'+(c?' '+c:'')};
  const thumbs=()=>{$('repThumbs').innerHTML=shots.map((s,i)=>`<div><img src="${s.url}" alt="Screenshot ${i+1}"><button type="button" data-repx="${i}" aria-label="Remove screenshot ${i+1}">×</button></div>`).join('')};
  // shrink big images to a JPEG so the email stays small
- const shrink=blob=>new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
+ const shrink=blob=>new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const s=Math.min(1,2200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
  async function addImgs(list){for(const f of list){if(!f||!/^image\//.test(f.type))continue;if(shots.length>=MAXN){msg(`Up to ${MAXN} screenshots.`,'err');break}
    try{const b=await shrink(f),file=new File([b],`screenshot-${shots.length+1}.jpg`,{type:'image/jpeg'});shots.push({file,url:URL.createObjectURL(b)})}catch{msg('That image could not be read.','err')}}thumbs()}
  const stack=files=>Promise.all(files.map(f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=rej;im.src=u}))).then(ims=>new Promise((res,rej)=>{
-   const W=Math.min(1600,Math.max(...ims.map(i=>i.width))),gap=12,hs=ims.map(i=>Math.round(i.height*W/i.width)),c=document.createElement('canvas');c.width=W;c.height=hs.reduce((a,b)=>a+b,0)+gap*(ims.length-1);
+   const W=Math.min(2200,Math.max(...ims.map(i=>i.width))),gap=12,hs=ims.map(i=>Math.round(i.height*W/i.width)),c=document.createElement('canvas');c.width=W;c.height=hs.reduce((a,b)=>a+b,0)+gap*(ims.length-1);
    const g=c.getContext('2d');g.fillStyle='#f3cf6a';g.fillRect(0,0,c.width,c.height);let y=0;ims.forEach((im,i)=>{g.drawImage(im,0,y,W,hs[i]);y+=hs[i]+gap});
    c.toBlob(b=>b?res(new File([b],'screenshots.jpg',{type:'image/jpeg'})):rej(),'image/jpeg',.82)}));
  function open(){msg('');if(!dlg.open)dlg.showModal();setTimeout(()=>$('repText').focus(),30)}
