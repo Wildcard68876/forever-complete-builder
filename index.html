@@ -447,7 +447,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .cmsp.add select{border-style:dashed;color:#f3cf6a;background:#f3cf6a0d}
 .cmx{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid #ff505066;background:#2a1216;color:#ff8080;font-size:18px;line-height:1;cursor:pointer}
 .cmseq{color:var(--dim);font-size:12px}
-.cmauto{margin-left:6px;padding:0 6px;border-radius:999px;font-size:10.5px;font-weight:700;color:#7fd4ff;border:1px solid #4aa3ff66;text-transform:uppercase;letter-spacing:.05em}
+.cmauto{display:inline-block;width:max-content;align-self:flex-start;margin-left:6px;padding:0 6px;border-radius:999px;font-size:10.5px;font-weight:700;color:#7fd4ff;border:1px solid #4aa3ff66;text-transform:uppercase;letter-spacing:.05em}
 .rsnote{max-width:760px;margin:0 auto 8px;text-align:center;font-size:12.5px;color:#c9b98a}
 .rsnote summary{cursor:pointer;list-style:none;display:inline-block;padding:2px 10px;border-radius:999px;background:#0d1426b3;text-shadow:0 1px 2px #000}
 .rsnote summary::-webkit-details-marker{display:none}
@@ -1595,7 +1595,7 @@ function macroFor(spell,sp){const cls=C.name,pet=rotPet&&PETCLS.includes(cls),he
     if(pet)L.push(`/petattack${harm?' '+harm.trim():''}`)}
   return L.join('\n')}
 /* ---- custom macro builder ---- */
-let CM={spells:[],cdOn:false,kind:'',mo:false,tot:false,self:false,atk:true,pet:true,stop:false,t13:false,t14:false,tip:true};
+let CM={spells:[],cdOn:false,kind:'',mo:false,tot:false,self:false,atk:true,pet:true,stop:false,stopa:false,t13:false,t14:false,tip:true};
 /* abilities with a cooldown (Classic names; WoW Forever may differ) */
 const CDS=new Set(['Bloodthirst','Mortal Strike','Shield Slam','Revenge','Overpower','Whirlwind','Bloodrage','Berserker Rage','Shield Block','Judgement','Holy Shock','Consecration','Exorcism','Hammer of Wrath','Hammer of Justice','Aimed Shot','Arcane Shot','Multi-Shot','Rapid Fire','Kill Command','Earth Shock','Flame Shock','Frost Shock','Chain Lightning','Stormstrike','Riptide','Mind Blast','Penance','Psychic Scream','Fire Blast','Frost Nova','Cone of Cold','Arcane Power','Presence of Mind','Conflagrate','Shadowburn','Death Coil','Swiftmend','Ghostly Strike','Kick','Blade Flurry','Adrenaline Rush','Riposte','Berserking','Blood Fury','War Stomp','Stoneform','Will of the Forsaken','Perception']);
 const CMX={Warrior:['Bloodrage','Berserker Rage','Shield Block'],Paladin:['Hammer of Justice','Exorcism','Hammer of Wrath'],Hunter:['Rapid Fire','Kill Command'],Rogue:['Kick','Blade Flurry','Adrenaline Rush','Riposte'],Priest:['Psychic Scream'],Shaman:['Frost Shock'],Mage:['Cone of Cold','Arcane Power','Presence of Mind'],Warlock:['Shadowburn','Death Coil'],Druid:[]};
@@ -1615,14 +1615,14 @@ function cmText(sp){const cls=C.name,kind=cmKind(sp),SP=cmSp();if(!SP.length)ret
     const self=CM.self&&k!=='harm';if(self){p.push('[@target,help,nodead]');p.push('[@player]')}return p.length?p.join('')+(self?'':'[]')+' ':''};
   const kOf=x=>{const k=spKind(x);if(!k)return null;return kind==='both'?k:kind};
   const hc=[];if(CM.mo)hc.push('[@mouseover,harm,nodead]');if(CM.tot)hc.push('[@targettarget,harm,nodead]');const harmC=hc.length?hc.join('')+'[]':'';
-  const L=[];L.push('#showtooltip');if(CM.stop){L.push('/stopcasting');if(!(kind!=='help'&&CM.atk))L.push('/stopattack')}
+  const L=[];L.push('#showtooltip');if(CM.stopa)L.push('/stopattack');if(CM.stop)L.push('/stopcasting');
   if(CM.t13)L.push('/use 13');if(CM.t14)L.push('/use 14');
   const cdOn=CM.cdOn&&cmCdOk(),first=cdOn?SP.filter(x=>CDS.has(x)):[],rest=SP.filter(x=>!first.includes(x));
   first.forEach(x=>L.push(`/cast ${condFor(kOf(x))}${x}`));
   if(rest.length===1)L.push(`/cast ${condFor(kOf(rest[0]))}${rest[0]}`);
   else if(rest.length>1){const ks=new Set(rest.map(kOf).filter(Boolean)),k=ks.size>1?'both':[...ks][0]||null;L.push(`/castsequence ${condFor(k)}reset=target ${rest.join(', ')}`)}
   const melee=['Warrior','Rogue','Paladin','Shaman','Druid'].includes(cls),pet=PETCLS.includes(cls);
-  if(kind!=='help'&&CM.atk){if(cls==='Hunter')L.push(`/cast ${harmC?harmC+' ':''}!Auto Shot`);else if(melee)L.push(`/startattack${harmC?' '+harmC:''}`)}
+  if(kind!=='help'&&CM.atk&&!CM.stopa){if(cls==='Hunter')L.push(`/cast ${harmC?harmC+' ':''}!Auto Shot`);else if(melee)L.push(`/startattack${harmC?' '+harmC:''}`)}
   if(kind!=='help'&&pet&&CM.pet)L.push(`/petattack${harmC?' '+harmC:''}`);
   return L.join('\n')}
 function cmHtml(sp,S){const cls=C.name,melee=['Warrior','Rogue','Paladin','Shaman','Druid'].includes(cls),pet=PETCLS.includes(cls),kind=cmKind(sp),help=kind==='help',auto=cmAutoKind(sp);
@@ -1633,7 +1633,7 @@ function cmHtml(sp,S){const cls=C.name,melee=['Warrior','Rogue','Paladin','Shama
    <div class="cmrow"><span class="cmn">1</span><div class="field cmspf"><span>Spells and abilities</span>${[...CM.spells,''].map((v,i)=>`<div class="cmsp${v?'':' add'}"><select data-cmsp="${i}" aria-label="${v?'Spell '+(i+1):'Add a spell or ability'}"><option value="">＋ Select spell or ability</option>${spells.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</select>${v?`<button type="button" class="cmx" data-cmrm="${i}" aria-label="Remove ${esc(v)}">×</button>`:''}</div>`).join('')}${cmSp().length>1?`<small class="cmseq">${CM.cdOn&&cmCdOk()?'Cooldown abilities fire when ready; the rest cast in order.':'More than one: they cast in order, one per press, and start over on a new target.'}</small>`:''}</div>
     <label class="field">Used on${!CM.kind&&cmSp().length?' <span class="cmauto">auto</span>':''}<select data-cmt="kind">${[['harm','An enemy (damage, debuffs)'],['help','A friend or yourself (heals, buffs)'],['both','Both (friend or enemy)']].map(([v,t])=>`<option value="${v}"${kind===v?' selected':''}>${t}${v===auto&&cmSp().length?' (suggested)':''}</option>`).join('')}</select></label></div>
    <div class="cmrow"><span class="cmn">2</span><div><div class="cml">Who it hits</div><div class="ropt">${ck('mo','Mouseover','Casts on whatever your mouse is over, without changing your target.')}${ck('tot','Target of target',help?'Target the enemy and the heal goes to whoever it is attacking.':'Select your tank and it hits whatever the tank is attacking.')}${kind!=='harm'?ck('self','Heal myself if no friend is targeted','If your target isn\'t a friendly player, the spell lands on you.'):''}</div></div></div>
-   <div class="cmrow"><span class="cmn">3</span><div><div class="cml">Include</div><div class="ropt">${ck('atk',cls==='Hunter'?'Start Auto Shot':'Start auto attack',(help?'Not for heals or buffs. ':!(melee||cls==='Hunter')?`${cls}s don't use melee auto attack. `:'')+'Turns your auto attack on with the same press. It goes last so it never delays the spell.',help||!(melee||cls==='Hunter'))}${pet?ck('pet','Pet attack',(help?'Not for heals or buffs. ':'')+'Sends your pet at the same target.',help):''}${ck('cdOn','Cast on cooldown',(cmCdOk()?'':'Add two or more spells, including one with a cooldown (like Judgement), to use this. ')+'Puts your cooldown abilities first, so each goes off the moment it\'s ready while you keep pressing; otherwise the press falls through to your next spell.',!cmCdOk())}${ck('stop','Stop auto attacking/casting','For when this spell matters most right now. It cuts off whatever you\'re casting (and your auto attack) so this one goes off immediately; everything else can wait. Great for interrupts, stuns and emergency heals.')}${ck('t13','Use top trinket','Adds /use 13, your top trinket slot. Only on-use trinkets do anything.')}${ck('t14','Use bottom trinket','Adds /use 14, your bottom trinket slot.')}</div></div></div>
+   <div class="cmrow"><span class="cmn">3</span><div><div class="cml">Include</div><div class="ropt">${ck('atk',cls==='Hunter'?'Start Auto Shot':'Start auto attack',(help?'Not for heals or buffs. ':!(melee||cls==='Hunter')?`${cls}s don't use melee auto attack. `:'')+'Turns your auto attack on with the same press. It goes last so it never delays the spell.',help||!(melee||cls==='Hunter'))}${pet?ck('pet','Pet attack',(help?'Not for heals or buffs. ':'')+'Sends your pet at the same target.',help):''}${ck('cdOn','Cast on cooldown',(cmCdOk()?'':'Add two or more spells, including one with a cooldown (like Judgement), to use this. ')+'Puts your cooldown abilities first, so each goes off the moment it\'s ready while you keep pressing; otherwise the press falls through to your next spell.',!cmCdOk())}${ck('stopa','Stop auto attack, wand or Auto Shot','Turns off melee auto attack, wand shooting or Auto Shot before the spell, so you don\'t have to move or click your wand off first. Handy for casters who wand between spells. Can\'t be used together with Start auto attack.')}${ck('stop','Interrupt my current cast','Use this when this spell can\'t wait. If you\'re in the middle of casting or channeling something else, it cancels that and fires this one right away. Made for interrupts, stuns and emergency heals.')}${ck('t13','Use top trinket','Adds /use 13, your top trinket slot. Only on-use trinkets do anything.')}${ck('t14','Use bottom trinket','Adds /use 14, your bottom trinket slot.')}</div></div></div>
    <div class="mac cmout"><div class="mh"><b>Your macro</b><span class="cmlen${t.length>255?' over':''}" id="cmLen">${t?t.length+'/255':''}</span><button class="btn" id="cmCopy" data-copy="${esc(t)}"${t?'':' disabled'}>Copy</button></div><pre id="cmOut">${t?esc(t):'Pick a spell or ability to start.'}</pre></div>
    <p class="rwhy">Copy it, paste it into a new macro in game, then <b>drag it onto your action bar</b>.</p>
   </div>`}
@@ -1642,7 +1642,7 @@ function cmUpdate(){const out=$('cmOut');if(!out||!rotCur)return;
   const t=cmText(rotCur);out.textContent=t||'Pick a spell or ability to start.';const b=$('cmCopy');b.dataset.copy=t;b.disabled=!t;
   const n=t.length;$('cmLen').textContent=t?`${n}/255`:'';$('cmLen').classList.toggle('over',n>255)}
 let rotCls=null;
-function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){rotCls=C.name;rotSpec=null;rotRole=null}const S=ROT[C.name];if(!S)return;
+function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){rotCls=C.name;rotSpec=null;rotRole=null;CM.spells=[];CM.kind=''}const S=ROT[C.name];if(!S)return;
   if(!rotOn){box.innerHTML=`<div class="rq"><h2>Want a suggested starter rotation?</h2>
     <p>Pick your talents and how you want to play, and you'll get an easy starting rotation for single target and AoE (when your spec has AoE), quick tips, ready-to-copy macros, and how to be a good teammate in a group.</p>
     <p class="rnote">A relaxed starting point: easy to follow, forgiving while you learn, and meant to grow into your own style over time.</p>
@@ -1698,7 +1698,7 @@ $('rotBox').addEventListener('change',e=>{const t=e.target;
   else if(t.id==='rotTot'){rotTot=t.checked;rsave('ft.rotTot',rotTot?'1':'0');drawRot()}
   else if(t.id==='rotPet'){rotPet=t.checked;rsave('ft.rotPet',rotPet?'1':'0');drawRot()}
   else if(t.id==='rotMo'){rotMo=t.checked;rsave('ft.rotMo',rotMo?'1':'0');drawRot()}
-  else if(t.dataset.cm){CM[t.dataset.cm]=t.checked;if(t.dataset.cm==='cdOn')drawRot();else cmUpdate()}
+  else if(t.dataset.cm){const c=t.dataset.cm;CM[c]=t.checked;if(t.checked&&c==='stopa')CM.atk=false;if(t.checked&&c==='atk')CM.stopa=false;if(c==='cdOn'||c==='stopa'||c==='atk')drawRot();else cmUpdate()}
   else if(t.dataset.cmsp!=null){const i=+t.dataset.cmsp;CM.kind='';if(t.value)CM.spells[i]=t.value;else CM.spells.splice(i,1);CM.spells=CM.spells.filter(Boolean);drawRot();setTimeout(()=>{const n=$('rotBox').querySelector('.cmsp.add select');if(n&&t.value)n.focus()},0)}
   else if(t.dataset.cmt==='kind'){CM.kind=t.value===cmAutoKind(rotCur)?'':t.value;drawRot()}});
 $('rotBox').addEventListener('input',e=>{const t=e.target;if(0){}});
