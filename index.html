@@ -229,6 +229,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
           <div class="bbtns">
             <button type="button" class="bbtn" id="openBuffs" aria-describedby="buffsTip"><span>Buffs</span><b class="bcnt" id="buffsCnt"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="btip" id="buffsTip" role="tooltip"></span></button>
             <button type="button" class="bbtn" id="openCons" aria-describedby="consTip"><span>Consumables</span><b class="bcnt" id="consCnt"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="btip" id="consTip" role="tooltip"></span></button>
+            <button type="button" class="bbtn camp" id="openCamp" aria-describedby="campTip"><svg viewBox="0 0 16 16" aria-hidden="true" class="fire"><path d="M8 1.5c.6 2.6 3.5 3.6 3.5 7a3.5 3.5 0 0 1-7 0c0-1.6.8-2.6 1.6-3.4.1 1.2.7 1.9 1.4 2.1C7 5.5 7.4 3.4 8 1.5z" fill="currentColor"/></svg><span>Campfire</span><b class="bcnt" id="campCnt"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="btip" id="campTip" role="tooltip"></span></button>
           </div>
         </div>
         <div class="slots" id="slotsR"></div>
@@ -260,6 +261,13 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .bbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
 .bbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:4px 5px;border-radius:8px;border:1px solid #d4a73c;background:linear-gradient(180deg,#3d3214,#1d180a);color:#f3cf6a;font:700 12px/1.1 "Source Sans 3",sans-serif;box-shadow:0 0 0 1px #0008,0 0 10px #d4a73c55,inset 0 1px 0 #ffe9a655;cursor:pointer;transition:box-shadow .2s,transform .2s}
 .bbtn svg{width:12px;height:12px;flex:none}
+.bbtn.camp{grid-column:1/-1;border-color:#e07a2e;color:#ffc48a;background:linear-gradient(180deg,#3d2412,#1d1009);box-shadow:0 0 0 1px #0008,0 0 10px #e07a2e55,inset 0 1px 0 #ffd2a655}
+.bbtn.camp .fire{width:14px;height:14px;color:#ff9a3c}
+.bbtn.camp.on{border-color:#1eff00;color:#b8ffb0;background:linear-gradient(180deg,#14351a,#0a1d0d)}
+.camplist{display:grid;gap:2px}.camprow{grid-template-columns:auto 28px minmax(0,1fr)}.camprow em{font-style:normal;font-size:12px;color:var(--dim)}
+.camprow.dis{opacity:.45}.camprow small.cvs{color:#f5a623}.camprow.on small.cvs{color:#ffd38a}
+.cico{display:grid;place-items:center;font-size:16px;background:#2a1608!important;border-radius:5px}
+.ribi.campi{border-color:#e07a2e}
 .bbtn:hover,.bbtn:focus-visible{box-shadow:0 0 0 1px #0008,0 0 16px #f3cf6aaa,inset 0 1px 0 #ffe9a688;transform:translateY(-1px);outline:none}
 .bbtn.on{border-color:#1eff00;color:#b8ffb0;background:linear-gradient(180deg,#14351a,#0a1d0d);box-shadow:0 0 0 1px #0008,0 0 12px #1eff0066}
 .bcnt{position:absolute;top:-8px;right:-6px;font-size:11px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#1eff00;color:#062b0a;border:1px solid #000;display:none;place-items:center}.bbtn.on .bcnt{display:inline-grid}
@@ -552,6 +560,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <div class="sheet" id="bsheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="bshTitle"><div class="shhead"><h3 id="bshTitle">Buffs</h3><button class="btn" id="bshClose">Done</button></div><div class="shbody bpane">
   <div id="bBuffCol"><div><p class="bnote">Add buffs from others and your own self-buffs, then pick each one's rank. The level shown is when that rank becomes available.</p><div class="field srch"><input id="bSearch" type="search" placeholder="Search buffs, e.g. fortitude or stamina…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="bSug" aria-expanded="false" aria-label="Search buffs"><ul class="sug" id="bSug" role="listbox" hidden></ul></div><ul class="clist" id="bList"></ul><div id="bGroup" hidden></div></div>
     <div id="bSelf" hidden></div></div>
+  <div id="bCampCol" hidden></div>
   <div id="bConsCol"><div><p class="bnote">Flasks, elixirs, food, scrolls and more. Only one food and one flask count at a time.</p><div class="field srch"><input id="cSearch" type="search" placeholder="Search consumables…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cSug" aria-expanded="false" aria-label="Search consumables"><ul class="sug" id="cSug" role="listbox" hidden></ul></div><ul class="clist" id="cList"></ul></div>
   </div>
 </div></div></div>
@@ -798,7 +807,7 @@ function drawHead(){if(!C)return;$('cname').style.setProperty('--cc',C.color);$(
 let wHover=null;
 function drawWcap(){const it=gear[wHover||'Main hand']||(!wHover&&gear['Off hand']);$('wcap').textContent=it?`${it.name}${it.dmg?` (${it.dmg[0]}-${it.dmg[1]})`:''}`:''}
 const slotIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
-const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button>`:`<span class="enb ph" aria-hidden="true"></span>`}</div>`;
+const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand','Ranged / relic'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button>`:`<span class="enb ph" aria-hidden="true"></span>`}</div>`;
 $('slotsL').innerHTML=SLOTS_L.map(slotHtml).join('');$('slotsR').innerHTML=SLOTS_R.map(slotHtml).join('');$('slotsB').innerHTML=SLOTS_B.map(slotHtml).join('');
 
 let D=null,C=null,cur=0,level=60,ranks=[[],[],[]],order=[],undo=[],sel=null,race='',filterAll=false;
@@ -1050,7 +1059,7 @@ function drawSlots(){
     if(needSfx(k))b.insertAdjacentHTML('beforeend',`<span class="sfa" data-sfxa="${esc(k)}" title="No “of …” suffix set — click to set it or acknowledge it" aria-label="${esc(k)}: no suffix set">!</span>`);
     b.title=(it?'':`${k}: empty — tap to search this slot`)+(up?`${it?'':'\n'}Better for your build: ${up.it.name} (item level ${up.it.ilvl})`:'');
     if(it&&enh[k]&&Object.keys(enh[k]).length)b.insertAdjacentHTML('beforeend','<span class="edot" aria-hidden="true"></span>');
-    const eb=b.parentElement.querySelector('.enb');if(eb){eb.disabled=!it;eb.classList.toggle('on',!!(it&&enh[k]&&Object.keys(enh[k]).length))}
+    const eb=b.parentElement.querySelector('.enb');if(eb){eb.disabled=!it||(k==='Ranged / relic'&&!/^(Bow|Gun|Crossbow)$/.test(it.sub||''));eb.classList.toggle('on',!!(it&&enh[k]&&Object.keys(enh[k]).length))}
     const il=b.parentElement.querySelector('.il');il.textContent=it?.ilvl||'';il.className='il'+(it?' q'+(it.q|0):'')});
   $('gEmpty').style.display=Object.keys(gear).length?'none':'';
   {const n=Object.keys(ups).length+Object.keys(offs).length,ab=$('anaBtn');ab.classList.toggle('hot',sugOn&&n>0);ab.classList.toggle('off',!sugOn);$('sugTog').checked=sugOn;ab.querySelector('.anat').innerHTML=sugOn?`Gear suggestions<small>${n?`${n} slot${n===1?'':'s'} worth a look`:'Your gear suits your talents'}</small>`:'Gear suggestions are off<small>Click to turn them on</small>'}
@@ -1199,6 +1208,7 @@ const findEnh=id=>ENH&&(ENH.ench.find(x=>x.id===id)||ENH.kits.find(x=>x.id===id)
 function enhFor(k,it){const o={ench:[],kits:[],temp:[]};if(!ENH||!it)return o;const on=[];
   if(['Head','Legs','Shoulder','Back','Chest','Wrist','Hands','Feet','Neck'].includes(k))on.push(k);
   if(k==='Main hand'||k==='Off hand'){if(it.type==='Weapon'){on.push('Weapon');if(it.slot==='Two-hand')on.push('2H')}if(it.type==='Shield')on.push('Shield');if(it.slot==='Held in off-hand')on.push('Held')}
+  if(k==='Ranged / relic'&&/^(Bow|Gun|Crossbow)$/.test(it.sub||''))on.push('Scope');
   o.ench=ENH.ench.filter(x=>x.on.some(v=>on.includes(v)));
   if(['Chest','Legs','Hands','Feet'].includes(k))o.kits=ENH.kits.filter(x=>!x.min||(it.ilvl||0)>=x.min);
   if((k==='Main hand'||k==='Off hand')&&it.type==='Weapon')o.temp=ENH.temp.filter(x=>(x.k!=='Poison'||C?.name==='Rogue')&&(x.w!=='sharp'||SHARP.test(it.sub||''))&&(x.w!=='blunt'||BLUNT.test(it.sub||'')));
@@ -1206,10 +1216,29 @@ function enhFor(k,it){const o={ench:[],kits:[],temp:[]};if(!ENH||!it)return o;co
 function enhStats(k){const o={},e=enh[k];if(!e||!gear[k]||!ENH)return o;['e','k','t'].forEach(f=>{const x=e[f]&&findEnh(e[f]);if(x)Object.entries(x.st||{}).forEach(([s,v])=>o[s]=(o[s]||0)+v)});return o}
 function enhNames(k){const e=enh[k];if(!e||!gear[k]||!ENH)return [];return ['e','k','t'].map(f=>e[f]&&findEnh(e[f])).filter(Boolean).map(x=>`${x.k==='Enchant'?'Enchanted':x.k}: ${x.name}${statSum(x.st)?' ('+statSum(x.st)+')':''}`)}
 const rankAt=(b,lv)=>{let r=null;for(const x of b.ranks)if(x.lvl<=lv)r=x;return r};
+/* ---- campfire objects: level 60 values from RankedBoost's WoW Forever camp object list (Nov 2026); lower levels are estimated ---- */
+const CAMP=[
+ {id:'fish',n:'Fish Bowl',p:'Fishing',st:{'str%':8,'agi%':8,'sta%':8,'int%':8,'spi%':8},flat:1,txt:'+8% all stats',vs:['Blessing of Kings'],key:'pct'},
+ {id:'lute',n:'Enchanted Lute',p:'Enchanting',st:{armor:308,str:13,agi:13,sta:13,int:13,spi:13,arcres:22,fireres:22,frostres:22,natres:22,shadowres:22},txt:'+308 Armor, +13 all stats, +22 all resistances',vs:['Mark of the Wild','Gift of the Wild'],key:'sta'},
+ {id:'chair',n:'Camp Chair',p:'Skinning',st:{crit:2},flat:1,txt:'+2% critical strike',vs:['Moonkin Aura','Leader of the Pack'],key:'crit'},
+ {id:'aid',n:'First Aid Kit',p:'First Aid',st:{sta:56},txt:'+56 Stamina',vs:['Power Word: Fortitude','Prayer of Fortitude'],key:'sta'},
+ {id:'candle',n:'Incense Candle',p:'Herbalism',st:{int:25},txt:'+25 Intellect',vs:['Arcane Intellect','Arcane Brilliance'],key:'int'},
+ {id:'wheel',n:'Sharpening Wheel',p:'Blacksmithing',st:{str:34},txt:'+34 Strength',vs:['Strength of Earth Totem'],key:'str'},
+ {id:'lode',n:'Lodestone',p:'Mining',st:{ap:90},txt:'+90 melee Attack Power',vs:['Blessing of Might'],key:'ap'},
+ {id:'banner',n:'Faction Banner',p:'Tailoring',st:{spi:32},txt:'+32 Spirit',vs:['Divine Spirit','Prayer of Spirit'],key:'spi'},
+ {id:'well',n:'Mana Well',p:'Alchemy',st:{mp5:29},txt:'+29 mana every 5 sec',vs:['Blessing of Wisdom'],key:'mp5'}];
+const CAMPSIZE={3:'Basic Campfire (3 objects)',5:'Journeyman Campfire (5 objects, Cooking 90)',10:'Expert Campfire (10 objects, Cooking 220)'};
+let camp=[],campSize=3;
+const campSt=o=>{if(o.flat)return o.st;const f=Math.min(1,Math.max(1,level)/60),r={};for(const k in o.st)r[k]=Math.max(1,Math.round(o.st[k]*f));return r};
+function classVal(o){let best=0,who=null;for(const n of o.vs){const b=ENH?.buffs.find(x=>x.name===n);if(!b||bsel[n]==null)continue;const r=rankAt(b,bsel[n])||b.ranks[0];const v=o.key==='pct'?(r.st.kings?10:0):(+r.st[o.key]||0);if(v>best||!who){best=v;who=n}}return who?{who,v:best}:null}
+const campVal=o=>o.key==='pct'?8:(+campSt(o)[o.key]||0);
+function campWins(o){const c=classVal(o);return !c||campVal(o)>c.v}
 function buffFx(){const flat={},pct={},src={};let kg=false;if(!ENH||!C)return {flat,pct,src,kings:false};
   const add=(st,who)=>Object.entries(st).forEach(([k,v])=>{if(k==='kings'){kg=true;return}if(k.endsWith('%'))pct[k]=(pct[k]||0)+v;else flat[k]=(flat[k]||0)+v;(src[k]=src[k]||[]).push(who)});
   (ENH.racial[race]||[]).forEach(r=>add(r.st,r.name));
-  for(const b of ENH.buffs){const lv=bsel[b.name];if(lv==null)continue;const r=rankAt(b,lv);if(r)add(r.st,b.name)}
+  const campOn=CAMP.filter(o=>camp.includes(o.id));
+  for(const b of ENH.buffs){const lv=bsel[b.name];if(lv==null)continue;if(campOn.some(o=>o.vs.includes(b.name)&&campWins(o)))continue;const r=rankAt(b,lv);if(r)add(r.st,b.name)}
+  for(const o of campOn)if(campWins(o))add(campSt(o),o.n+' (campfire)');
   for(const b of ENH.self){if(b.cls!==C.name)continue;const lv=ssel[b.name];if(lv==null)continue;const r=rankAt(b,Math.min(lv,level));if(r)add(r.st,b.name)}
   for(const id of csel){const c=ENH.cons.find(x=>x.id===id);if(c&&rq(c)<=level)add(c.st,c.name)}
   return {flat,pct,src,kings:kg}}
@@ -1235,10 +1264,22 @@ function drawBuffs(){
     return `<li><span class="bi" style="${bIco(c)}"></span><span class="q${c.q|0}">${esc(c.name)}<small${lo?' style="color:#ff5050"':''}>${lo?`Needs level ${rq(c)}`:esc(statSum(c.st,6))} · ${esc(c.k)}</small></span><button data-crm="${esc(id)}" aria-label="Remove ${esc(c.name)}">×</button></li>`}).join('')||'<li style="border:0;color:var(--dim);display:block">None added.</li>'}
 function afterBuff(){saveChar();drawBuffs();drawStats()}
 let bsFrom=null;
-function openBSheet(kind){$('bshTitle').textContent=kind==='c'?'Consumables':'Buffs';$('bBuffCol').hidden=kind==='c';$('bConsCol').hidden=kind!=='c';$('bsheet').hidden=false;document.body.style.overflow='hidden';bsFrom=kind;const f=kind==='c'?$('cSearch'):$('bSearch');if(innerWidth>599)setTimeout(()=>f.focus(),30)}
-function closeBSheet(){$('bsheet').hidden=true;document.body.style.overflow='';const b=bsFrom==='c'?$('openCons'):$('openBuffs');bsFrom=null;b.focus({preventScroll:true})}
+function openBSheet(kind){$('bshTitle').textContent=kind==='c'?'Consumables':kind==='f'?'Campfire':'Buffs';$('bBuffCol').hidden=kind!=='b';$('bConsCol').hidden=kind!=='c';$('bCampCol').hidden=kind!=='f';if(kind==='f')drawCamp();$('bsheet').hidden=false;document.body.style.overflow='hidden';bsFrom=kind;const f=kind==='c'?$('cSearch'):kind==='b'?$('bSearch'):null;if(f&&innerWidth>599)setTimeout(()=>f.focus(),30)}
+function closeBSheet(){$('bsheet').hidden=true;document.body.style.overflow='';const b=bsFrom==='c'?$('openCons'):bsFrom==='f'?$('openCamp'):$('openBuffs');bsFrom=null;b.focus({preventScroll:true})}
 $('openBuffs').addEventListener('click',e=>{if(e.target.closest('.btip'))return;openBSheet('b')});
 $('openCons').addEventListener('click',e=>{if(e.target.closest('.btip'))return;openBSheet('c')});
+$('openCamp').addEventListener('click',e=>{if(e.target.closest('.btip'))return;openBSheet('f')});
+function drawCamp(){const full=camp.length>=campSize;
+  $('bCampCol').innerHTML=`<p class="bnote">Light a campfire, everyone places one object, then /sit together for 1 minute: the camp buffs last 1 hour. Pick what your camp has.</p>
+   <label class="field">Campfire<select id="campSize">${Object.entries(CAMPSIZE).map(([n,t])=>`<option value="${n}"${+n===campSize?' selected':''}>${t}</option>`).join('')}</select></label>
+   <p class="bnote" style="margin:0">${camp.length} of ${campSize} objects placed.${full?' Remove one to add another.':''}</p>
+   <div class="camplist">${CAMP.map(o=>{const on=camp.includes(o.id),c=classVal(o),win=campWins(o),st=campSt(o);
+     return `<label class="brow camprow${on?' on':''}${!on&&full?' dis':''}"><input type="checkbox" data-camp="${o.id}"${on?' checked':''}${!on&&full?' disabled':''}><span class="bi cico" aria-hidden="true">🔥</span><span>${esc(o.n)} <em>${esc(o.p)}</em><small>${esc(o.flat?o.txt:statSum(st,6))}${!o.flat&&level<60?' (at your level, estimated)':''}</small><small class="cvs">${on&&c&&!win?`Not counted: your ${esc(c.who)} is stronger.`:on&&c&&win?`Replaces your ${esc(c.who)}, since it's stronger.`:`Doesn't stack with ${esc(o.vs.join(' or '))}.`}</small></span></label>`}).join('')}</div>
+   <p class="bnote">Camp Tent (rested XP) and the workstation objects don't change stats, so they aren't listed. Level 60 values are from RankedBoost's Forever camp list; lower levels are scaled down as an estimate.</p>`}
+$('bCampCol').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='campSize'){campSize=+t.value;if(camp.length>campSize)camp=camp.slice(0,campSize)}
+  else if(t.dataset.camp){const id=t.dataset.camp;if(t.checked){if(camp.length<campSize&&!camp.includes(id))camp.push(id)}else camp=camp.filter(x=>x!==id)}
+  else return;saveChar();drawCamp();drawStats()});
 $('bshClose').addEventListener('click',closeBSheet);
 $('bsheet').addEventListener('click',e=>{if(e.target===$('bsheet'))closeBSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('bsheet').hidden){if(!$('bSug').hidden||!$('cSug').hidden)return;closeBSheet()}});
@@ -1249,20 +1290,21 @@ function snapStats(){const s=calc(),o={},gi={str:0,agi:1,sta:2,int:3,spi:4};
 const RES5=['fireres','frostres','natres','shadowres','arcres'];
 function statDiff(a,b){const out=[];const rd=RES5.map(k=>Math.round((a[k]||0)-(b[k]||0))),allR=rd[0]&&rd.every(v=>v===rd[0]);RIBK.forEach(([k,n,attr,p])=>{if(allR&&RES5.includes(k)){if(k==='fireres')out.push({k:'allres',n:'All Resistances',attr:false,txt:`${rd[0]>0?'+':''}${rd[0]} All Resistances`});return}const d=(a[k]||0)-(b[k]||0);if(Math.abs(d)<(p?.05:.5))return;
   const v=p?String(Math.round(d*100)/100)+'%':Math.round(d).toLocaleString('en-US');out.push({k,n,attr:!!attr,txt:`${d>0?'+':''}${v} ${n}`})});return out}
-function without(fn){const B={...bsel},S={...ssel},Cs=[...csel];fn();const r=snapStats();bsel=B;ssel=S;csel=Cs;return r}
+function without(fn){const B={...bsel},S={...ssel},Cs=[...csel],Fs=[...camp];fn();const r=snapStats();bsel=B;ssel=S;csel=Cs;camp=Fs;return r}
 function diffHtml(df){if(!df.length)return '<span>No stat change at this level</span>';const at=df.filter(x=>x.attr),ot=df.filter(x=>!x.attr);
   return (at.length?`<span class="a">${at.map(x=>esc(x.txt)).join(', ')}</span>`+(ot.length?'<span class="ar">→</span>':''):'')+(ot.length?`<span class="d">${ot.map(x=>esc(x.txt)).join(', ')}</span>`:'')}
 function activeList(){const L=[];if(!ENH||!C)return L;
   for(const b of ENH.buffs)if(bsel[b.name]!=null){const r=rankAt(b,bsel[b.name])||b.ranks[0];L.push({kind:'b',name:b.name,sub:`${b.ranks.length>1?'Rank '+(b.ranks.indexOf(r)+1)+' · ':''}${b.cls}`,ico:bIco(b),rm:()=>{delete bsel[b.name]}})}
   for(const b of ENH.self)if(b.cls===C.name&&ssel[b.name]!=null&&b.ranks.some(x=>x.lvl<=level))L.push({kind:'b',name:b.name,sub:'your spell',ico:bIco(b),rm:()=>{delete ssel[b.name]}});
   for(const id of csel){const c=ENH.cons.find(x=>x.id===id);if(c)L.push({kind:'c',name:c.name,sub:c.k,ico:bIco(c),q:c.q,low:rq(c)>level?rq(c):0,rm:()=>{csel=csel.filter(x=>x!==id)}})}
+  for(const o of CAMP)if(camp.includes(o.id))L.push({kind:'f',name:o.n,sub:'Campfire · '+o.p,ico:'',fire:1,rm:()=>{camp=camp.filter(x=>x!==o.id)}});
   return L}
 function drawRib(){if(!C||!ENH)return;const now=snapStats(),L=activeList();
   $('bRib').innerHTML=L.length?L.map(x=>{const df=x.low?null:statDiff(now,without(x.rm));
-    return `<div class="ribi${x.kind==='c'?' cons':''}"><span class="bi" style="${x.ico}"></span><div><div class="rn"><span${x.q!=null?` class="q${x.q|0}"`:''}>${esc(x.name)}</span><small>${esc(x.sub)}</small></div><div class="rr">${x.low?`<span style="color:#ff5050">Needs level ${x.low}</span>`:diffHtml(df)}</div></div></div>`}).join(''):'<p class="ribempty">Nothing added yet. Use the Buffs and Consumables buttons under your character.</p>';
-  for(const [kind,btn,tip,cnt,lab] of [['b','openBuffs','buffsTip','buffsCnt','Buffs'],['c','openCons','consTip','consCnt','Consumables']]){const my=L.filter(x=>x.kind===kind);
+    return `<div class="ribi${x.kind==='c'?' cons':x.kind==='f'?' campi':''}">${x.fire?'<span class="bi cico">🔥</span>':`<span class="bi" style="${x.ico}"></span>`}<div><div class="rn"><span${x.q!=null?` class="q${x.q|0}"`:''}>${esc(x.name)}</span><small>${esc(x.sub)}</small></div><div class="rr">${x.low?`<span style="color:#ff5050">Needs level ${x.low}</span>`:diffHtml(df)}</div></div></div>`}).join(''):'<p class="ribempty">Nothing added yet. Use the Buffs and Consumables buttons under your character.</p>';
+  for(const [kind,btn,tip,cnt,lab] of [['b','openBuffs','buffsTip','buffsCnt','Buffs'],['c','openCons','consTip','consCnt','Consumables'],['f','openCamp','campTip','campCnt','Campfire']]){const my=L.filter(x=>x.kind===kind);
     $(btn).classList.toggle('on',my.length>0);$(cnt).textContent=my.length||'';
-    if(!my.length){$(tip).innerHTML=`<b>${lab}</b><span class="tn">None selected. Click to add ${kind==='c'?'flasks, elixirs, food and more':'buffs from others and your own spells'}.</span>`;continue}
+    if(!my.length){$(tip).innerHTML=`<b>${lab}</b><span class="tn">None selected. Click to add ${kind==='c'?'flasks, elixirs, food and more':kind==='f'?'campfire objects like the Fish Bowl or Enchanted Lute':'buffs from others and your own spells'}.</span>`;continue}
     const tot=statDiff(now,without(()=>my.forEach(x=>x.rm())));
     $(tip).innerHTML=`<b>${lab} (${my.length})</b><div class="tn">${my.map(x=>esc(x.name)).join(' · ')}</div><div style="margin-top:6px">Together they add:</div><div class="tg">${tot.length?tot.map(x=>esc(x.txt)).join('<br>'):'No stat change at this level'}</div>`}}
 /* ---- starter rotation: simplified from Icy Veins' WoW Forever rotation guides (Dec 2026) ---- */
@@ -1571,13 +1613,13 @@ function drawEnh(){const k=sheetSlot,it=gear[k],o=enhFor(k,it),e=enh[k]||{};
   const x=it.rnd?sfxOf(k):null,keys=x?(SFX.find(f=>f[0]===x.n)||[0,[]])[1]:[];
   const sfxSec=it.rnd?`<h4 class="eh">Random stats (“of …”)</h4><div class="esfx"><label>${esc(it.name)} of <select data-esfx aria-label="Suffix for ${esc(it.name)}"><option value="">Pick its suffix…</option>${SFX.map(([n])=>`<option${x?.n===n?' selected':''}>${esc(n)}</option>`).join('')}</select></label>${keys.map(st=>`<label>+<input type="number" inputmode="numeric" min="0" max="99" data-esv="${st}" value="${esc(x?.v?.[st]||'')}" aria-label="${esc(statName(st))}"> ${esc(statName(st).replace(/ %$/,''))}</label>`).join('')}</div><p class="bnote" style="margin:0">Type the numbers from your item's tooltip in game.</p>${needSfx(k)?`<div class="sfxal"><span>⚠ No suffix set, so its extra stats aren't counted.</span><button class="btn" data-sfxack="${esc(k)}">Acknowledge no suffix</button></div>`:x?.ack?`<div class="sfxal ok"><span>No suffix (acknowledged).</span><button class="lnk" data-sfxunack="${esc(k)}">Undo</button></div>`:''}`:'';
   $('shBody').innerHTML=`<p class="bnote">${esc(it.name)} · item level ${it.ilvl||'?'}. Pick one of each kind. Effects that only proc or work against certain enemies show as “Not counted”.</p>`+sfxSec+
-    sec('Permanent enchant','e',o.ench,'No enchants for this slot.')+
+    sec(k==='Ranged / relic'?'Scope (Engineering)':'Permanent enchant','e',o.ench,'No enchants for this slot.')+
     (['Chest','Legs','Hands','Feet'].includes(k)?sec('Armor kit','k',o.kits,'No armor kits fit this item level.'):'')+
     ((k==='Main hand'||k==='Off hand')&&it.type==='Weapon'?sec('Temporary (stones, oils, poisons)','t',o.temp,'Nothing fits this weapon.'):'')}
 /* ----- characters ----- */
 let charT=null,dbT=null;
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,legacy,gear,sfx,enh,bsel,ssel,csel,t:Date.now()}}
+function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,legacy,gear,sfx,enh,bsel,ssel,csel,camp,campSize,t:Date.now()}}
 function charLabel(c){const p=String(c.code||'').split('-'),cl=D?.classes.find(x=>x.slug===p[0]);return `${c.name||'Unnamed'} — ${p[1]||'?'} ${c.race||''} ${cl?.name||''}`.replace(/\s+/g,' ').trim()}
 function drawCharSel(){const s=$('charSel');s.innerHTML=CHARS.map(c=>`<option value="${esc(c.id)}"${c.id===curChar?' selected':''}>${esc(charLabel(c))}</option>`).join('')+'<option value="__new">+ New character</option>'}
 function saveChar(){if(!C||!curChar||loadingChar)return;clearTimeout(charT);charT=setTimeout(()=>{const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;
@@ -1586,9 +1628,9 @@ let loadingChar=false;
 function loadChar(id){const c=CHARS.find(x=>x.id===id);if(!c)return;loadingChar=true;curChar=id;curTree=0;
   if(c.code)load(c.code,true);
   if(c.race&&C.races.includes(c.race))race=c.race;legacy=+c.legacy||0;
-  gear=c.gear||{};sfx=c.sfx||{};enh=c.enh||{};bsel=c.bsel||{};ssel=c.ssel||{};csel=c.csel||[];$('cname').value=c.name||'';freshGear();
+  gear=c.gear||{};sfx=c.sfx||{};enh=c.enh||{};bsel=c.bsel||{};ssel=c.ssel||{};csel=c.csel||[];camp=c.camp||[];campSize=c.campSize||3;$('cname').value=c.name||'';freshGear();
   loadingChar=false;store.set('ft.cur',curChar);render();drawBuffs();drawCharSel()}
-function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],t:Date.now()},base||{});c.id=c.id||newId();CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
+function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],camp:[],campSize:3,t:Date.now()},base||{});c.id=c.id||newId();CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
 $('charSel').addEventListener('change',e=>{if(e.target.value==='__new'){$('charNew').click();return}saveCharNow();loadChar(e.target.value);toast(`Switched to ${charLabel(CHARS.find(x=>x.id===curChar))}.`)});
 function saveCharNow(){if(!C||!curChar)return;clearTimeout(charT);const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;store.set('ft.chars',CHARS)}
 $('charNew').addEventListener('click',()=>{saveCharNow();newChar({code:`${C.slug}-${level}`});toast('New character added. Give it a name above the gear.');$('cname').focus()});
