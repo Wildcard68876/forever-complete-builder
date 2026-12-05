@@ -88,7 +88,16 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .charpane{padding:16px;container-type:inline-size}
 .charhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:12px}
 .cname{display:block;width:100%;max-width:380px;min-height:46px;margin-bottom:6px;padding:6px 12px;border-radius:10px;border:1px solid #4a6ea8;background:linear-gradient(180deg,#1c3157,#12213c);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 14px #3d7bd955;font:700 22px/1.15 Cinzel,Georgia,serif;color:var(--cc,#f39ac0);text-shadow:0 1px 2px #000c;transition:border-color .2s,box-shadow .2s}
-.anab{position:relative;align-self:flex-start;flex:none;width:44px;height:44px;margin-left:auto;padding:6px;border-radius:10px;border:1px solid #f5c51866;background:#2a220c;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.anaw{align-self:flex-start;margin-left:auto;display:flex;align-items:center;gap:8px}
+.sugsw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:700 12px/1 "Source Sans 3",sans-serif;color:var(--dim);user-select:none}
+.sugsw input{position:absolute;opacity:0;width:1px;height:1px}
+.sugsw .tr{position:relative;width:36px;height:20px;border-radius:10px;background:#2a3346;border:1px solid #4a5570;transition:background .2s}
+.sugsw .tr::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:#8a93a8;transition:transform .2s,background .2s}
+.sugsw input:checked+.tr{background:#5a4a12;border-color:#f5c518}.sugsw input:checked+.tr::after{transform:translateX(16px);background:#f5c518}
+.sugsw input:checked~.tl{color:#f5e3a0}
+.sugsw input:focus-visible+.tr{outline:2px solid #fff;outline-offset:2px}
+.anab.off{filter:grayscale(1) brightness(.6);border-color:#4a5570;background:#1a1f2b}
+.anab{position:relative;align-self:flex-start;flex:none;width:44px;height:44px;padding:6px;border-radius:10px;border:1px solid #f5c51866;background:#2a220c;cursor:pointer;transition:box-shadow .2s,transform .2s}
 .anab svg{width:100%;height:100%;display:block}
 .anab:hover,.anab:focus-visible{box-shadow:0 0 0 1px #000a,0 0 14px #f5c518aa;transform:translateY(-1px);outline:none}
 .anab.hot{animation:anaglow 2.4s ease-in-out infinite}
@@ -97,6 +106,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .anat small{display:block;color:var(--dim);font-weight:400}
 .anab:hover .anat,.anab:focus-visible .anat{display:block}
 .ana{display:grid;gap:10px}
+.aask{justify-items:start;padding:6px 2px}
 .ana .abld{font-size:15px;line-height:1.4}.ana .abld b{font-family:Cinzel,serif}
 .ana .afoc{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #f5c518;background:#2a220c;color:#f5e3a0;font-weight:700;font-size:13px}
 .apri{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0;margin:0;list-style:none;counter-reset:pr}
@@ -107,6 +117,12 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .actl select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;padding:2px 8px}
 .prow .aslot{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
 .prow .awarn{color:#f5c518;font-weight:700}
+.arec{display:grid;gap:4px;padding:8px;border-radius:10px;border:1px solid var(--line);background:#0b1322}
+.arh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.arh .aslot{display:inline;font-size:12px;color:var(--gold2)}.awhy{font-size:12.5px;color:#f5e3a0}
+.prow.atop{border-color:#f5c51888;background:#1a1a12}
+.abest{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;color:#f5c518;letter-spacing:.04em}
+.atier{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid}
+.atier.t0{color:#1eff00;border-color:#1eff0077;background:#0d2a10}.atier.t1{color:#4aa3ff;border-color:#0070dd99;background:#0b1d36}.atier.t2{color:#c77dff;border-color:#a335ee99;background:#24113a}
 .prow .ago{padding:6px 12px;border-radius:7px;border:1px solid #1eff0088;background:#14351a;color:#b8ffb0;font-weight:700;font-size:13px;white-space:nowrap}
 .cname:hover{border-color:#6f97d6}.cname:focus{outline:none;border-color:var(--cc,#f39ac0);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 18px #3d7bd9aa}
 .cname::placeholder{color:var(--cc,#f39ac0);opacity:.55}
@@ -191,7 +207,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <section class="card charpane" aria-label="Character">
   <div class="charhead">
     <div style="flex:1;min-width:180px"><input id="cname" class="cname" placeholder="Name your character" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Character name"><div class="csub" id="charTitle"></div></div>
-    <button type="button" class="anab" id="anaBtn" aria-label="Build analysis: gear that fits your talents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><span class="anat" role="tooltip">Build analysis<small>Gear that fits your talents</small></span></button>
+    <div class="anaw"><label class="sugsw" title="Turn gear suggestions on or off"><input type="checkbox" id="sugTog"><span class="tr" aria-hidden="true"></span><span class="tl">Suggestions</span></label><button type="button" class="anab" id="anaBtn" aria-label="Build analysis: gear that fits your talents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><span class="anat" role="tooltip">Build analysis<small>Gear that fits your talents</small></span></button></div>
   </div>
   <div class="cbody">
     <div>
@@ -668,25 +684,41 @@ function offBuild(it,A){if(!it||!A)return null;const st=it.stats||{};let all=0,b
   return all>=8&&bad/all>=.6?Object.keys(badK).map(statName):null}
 let anaQ=9;try{anaQ=+(localStorage.getItem('ft.anaQ')||9)}catch{}
 let AN=null,offs={};
+const TIERS=[{n:'Easier',d:'Green item: usually quests, world drops or simple crafts',t:it=>(it.q??0)<=2},{n:'Medium',d:'Blue item: usually dungeons or harder quests',t:it=>it.q===3},{n:'Hard',d:'Purple or better: usually raids, PvP ranks or big crafts',t:it=>(it.q??0)>=4}];
+const tierOf=it=>TIERS.find(t=>t.t(it));
+let sugOn=false;try{sugOn=localStorage.getItem('ft.sugOn')==='1'}catch{}
+function setSug(on){sugOn=!!on;try{localStorage.setItem('ft.sugOn',sugOn?'1':'0')}catch{}drawSlots();if(sheetKind==='ana')drawAna()}
 function findUpgrades(){
-  ups={};offs={};AN=analyze();const cl=cls();if(!cl||!ITEMS.length||!AN)return;
-  const pool=ITEMS.filter(it=>!it.rnd&&rq(it)<=level&&(it.q??0)<=anaQ&&(it.q??0)>=1);
-  const taken=new Set(Object.values(gear).map(i=>i.id));const best={};
-  const pick=(k,ex)=>{let b=null,bs=-1;for(const it of pool){if(!accepts(k,it)||!canUse(it,k)||(ex&&ex.has(it.id)))continue;
+  ups={};offs={};AN=analyze();const cl=cls();if(!sugOn||!cl||!ITEMS.length||!AN)return;
+  const pool=ITEMS.filter(it=>!it.rnd&&rq(it)<=level&&(it.q??0)>=2);
+  const taken=new Set(Object.values(gear).map(i=>i.id));
+  const cands=(k,ex,no2h)=>{const L=[];for(const it of pool){if(!accepts(k,it)||!canUse(it,k)||ex.has(it.id))continue;
       if(ARMOR_SLOTS.includes(k)&&it.type!==armorFor(cl))continue;
-      if(k==='Main hand'&&it.slot==='Two-hand'&&cl.block&&AN.spec.f==='Tanking')continue;
-      const sc=fitScore(it,AN,k);if(sc>bs||(sc===bs&&b&&(it.ilvl||0)>(b.ilvl||0))){b=it;bs=sc}}return b&&bs>0?[b,bs]:null};
-  const used=new Set();
+      if(k==='Main hand'&&it.slot==='Two-hand'&&(no2h||(cl.block&&AN.spec.f==='Tanking')))continue;
+      const sc=fitScore(it,AN,k);if(sc>0)L.push([it,sc])}
+    return L.sort((a,b)=>b[1]-a[1]||(b[0].ilvl||0)-(a[0].ilvl||0))};
+  const used=new Set();let mhBest=null;
   for(const k of [...SLOTS_L,...SLOTS_R,...SLOTS_B]){if(k==='Shirt'||k==='Tabard')continue;
-    const cur=gear[k];if(cur){const ob=offBuild(withSfx(k),AN);if(ob)offs[k]=ob}
-    if(k==='Off hand'&&((best['Main hand']?.[0])||gear['Main hand'])?.slot==='Two-hand')continue;
+    const cur=gear[k],cw=cur?withSfx(k):null;
+    const ob=cw?offBuild(cw,AN):null;if(ob)offs[k]=ob;
+    if(k==='Off hand'&&(mhBest||gear['Main hand'])?.slot==='Two-hand')continue;
     const ex=new Set([...used,...[...taken].filter(id=>id!==cur?.id)]);
-    let b=pick(k,ex);if(!b)continue;
-    if(k==='Main hand'&&b[0].slot==='Two-hand'&&cl.weap){const one=(()=>{let bb=null,bs=-1;for(const it of pool){if(it.slot==='Two-hand'||!accepts(k,it)||!canUse(it,k)||ex.has(it.id))continue;const sc=fitScore(it,AN,k);if(sc>bs){bb=it;bs=sc}}return bb?[bb,bs]:null})();
-      const oh=pick('Off hand',new Set([...ex,one?.[0]?.id]));if(one&&oh&&one[1]+oh[1]>b[1])b=one}
-    best[k]=b;used.add(b[0].id);
-    const cs=cur?fitScore(withSfx(k),AN,k):0;
-    if(b[0].id!==cur?.id&&b[1]>cs*1.05+.5)ups[k]={it:b[0],sc:b[1],cs}}}
+    let L=cands(k,ex);if(!L.length)continue;
+    if(k==='Main hand'&&L[0][0].slot==='Two-hand'&&!(cl.block&&AN.spec.f==='Tanking')){const one=cands(k,ex,true),oh=one.length?cands('Off hand',new Set([...ex,one[0][0].id])):[];
+      if(one.length&&oh.length&&one[0][1]+oh[0][1]>L[0][1])L=one}
+    const best=L[0];if(k==='Main hand')mhBest=best[0];used.add(best[0].id);
+    const cs=cw?fitScore(cw,AN,k):0;
+    const opts=TIERS.map(t=>{const f=L.find(([it])=>t.t(it));return f?{tier:t,it:f[0],sc:f[1]}:null}).filter(Boolean);
+    const easy=opts[0]?.sc||best[1];
+    // only suggest when the slot is empty, the item is low level, its stats don't suit the build, or it is clearly weak
+    let why=null;
+    if(!cur)why='This slot is empty.';
+    else if(ob)why=`Your ${cw.name} is mostly ${ob.join(' & ')}, which these talents don't use much.`;
+    else if(level>=15&&rq(cur)<=level-10)why=`Your ${cw.name} is a level ${rq(cur)} item, and you're level ${level}.`;
+    else if(cs<easy*.5)why=`Your ${cw.name} has little of what this build wants.`;
+    if(!why||best[0].id===cur?.id||best[1]<=cs*1.05+.5)continue;
+    ups[k]={it:best[0],sc:best[1],cs,why,opts:opts.filter(o=>o.it.id!==best[0].id&&o.sc>cs*1.05)}}}
+
 function drawHead(){if(!C)return;$('cname').style.setProperty('--cc',C.color);$('charTitle').innerHTML=`Level <span class="lv">${level}</span> <span style="color:${esc(C.color)}">${esc(C.name)}</span>`}
 let wHover=null;
 function drawWcap(){const it=gear[wHover||'Main hand']||(!wHover&&gear['Off hand']);$('wcap').textContent=it?`${it.name}${it.dmg?` (${it.dmg[0]}-${it.dmg[1]})`:''}`:''}
@@ -945,7 +977,7 @@ function drawSlots(){
     const eb=b.parentElement.querySelector('.enb');if(eb){eb.disabled=!it;eb.classList.toggle('on',!!(it&&enh[k]&&Object.keys(enh[k]).length))}
     const il=b.parentElement.querySelector('.il');il.textContent=it?.ilvl||'';il.className='il'+(it?' q'+(it.q|0):'')});
   $('gEmpty').style.display=Object.keys(gear).length?'none':'';
-  {const n=Object.keys(ups).length+Object.keys(offs).length,ab=$('anaBtn');ab.classList.toggle('hot',n>0);ab.querySelector('.anat').innerHTML=`Build analysis<small>${n?`${n} suggestion${n===1?'':'s'} for your talents`:'Gear that fits your talents'}</small>`}
+  {const n=Object.keys(ups).length+Object.keys(offs).length,ab=$('anaBtn');ab.classList.toggle('hot',sugOn&&n>0);ab.classList.toggle('off',!sugOn);$('sugTog').checked=sugOn;ab.querySelector('.anat').innerHTML=sugOn?`Gear suggestions<small>${n?`${n} slot${n===1?'':'s'} worth a look`:'Your gear suits your talents'}</small>`:'Gear suggestions are off<small>Click to turn them on</small>'}
   drawStats();drawWcap()}
 
 $('eqlist').addEventListener('change',e=>{const row=e.target.closest('[data-sslot]');if(!row)return;const k=row.dataset.sslot,it=gear[k];if(!it)return;
@@ -1215,10 +1247,10 @@ function openPicker(k){sheetKind='pick';sheetSlot=k;pickQ='';openSheet(`${k}: ch
 function drawPicker(){const k=sheetSlot,qw=pickQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if(!ITEMS.length){$('pkList').innerHTML='<p class="pempty">Items are still loading…</p>';return}
   const all=ITEMS.filter(it=>accepts(k,it)&&canUse(it,k)&&rq(it)<=level);
-  const A=AN||analyze(),fs=new Map(all.map(it=>[it.id,fitScore(it,A,k)]));
+  const A=sugOn?(AN||analyze()):null,fs=new Map(all.map(it=>[it.id,fitScore(it,A,k)]));
   const L=all.filter(it=>(it.q??0)>=pickMinQ&&nameHit(it,qw)).sort((a,b)=>(fs.get(b.id)-fs.get(a.id))||(b.ilvl||0)-(a.ilvl||0)||a.name.localeCompare(b.name));const topId=!qw.length&&L[0]&&fs.get(L[0].id)>0?L[0].id:null;
   const cur=gear[k];
-  $('pkInfo').textContent=`${L.length} item${L.length===1?'':'s'} a level ${level} ${race} ${C.name} can use${L.length>150?', showing the top 150':''}, best fit for your ${A?esc(A.noTal?'class':A.tree+' talents'):'build'} first. Tap one to equip it.`;
+  $('pkInfo').textContent=`${L.length} item${L.length===1?'':'s'} a level ${level} ${race} ${C.name} can use${L.length>150?', showing the top 150':''}${A?`, best fit for your ${esc(A.noTal?'class':A.tree+' talents')} first`:', highest item level first'}. Tap one to equip it.`;
   $('pkList').innerHTML=(cur?`<button class="prow" data-premove="1"><span class="pi" style="border-color:#ff5050;color:#ff5050">×</span><span><span class="pn">Remove ${esc(cur.name)}</span><small>Leave this slot empty</small></span><span></span></button>`:'')+
    (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&pickSfx?' of '+esc(pickSfx):''}</span>${it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&!pickSfx?'<br>Random “of …” stats':''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)}</span></button>`).join(''):'<p class="pempty">Nothing matches. Try another name or rarity.</p>')}
 $('shBody').addEventListener('click',e=>{
@@ -1228,25 +1260,29 @@ $('shBody').addEventListener('click',e=>{
   else if(sheetKind==='enh'){const b=e.target.closest('[data-en]');if(!b)return;const f=b.dataset.ef,id=b.dataset.en,k=sheetSlot;enh[k]=enh[k]||{};if(id)enh[k][f]=id;else delete enh[k][f];if(!Object.keys(enh[k]).length)delete enh[k];saveChar();drawSlots();drawEnh()}});
 function openAna(){sheetKind='ana';sheetSlot=null;openSheet('Build analysis');drawAna()}
 function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p class="pempty">Pick a class first.</p>';return}
+  if(!sugOn){$('shBody').innerHTML=`<div class="ana aask"><svg viewBox="0 0 24 24" aria-hidden="true" width="44" height="44"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><h4 class="eh" style="margin:0">Want gear suggestions?</h4><p style="margin:0">I can read your talents (${esc(A.noTal?'none spent yet':C.trees.map((t,i)=>A.pts[i]+' '+t.name).join(' · '))}) and point out slots that are empty, low level, or have stats your build doesn't use, with a best-now pick and easier options. Your talents are never changed.</p><p class="bnote" style="margin:0">You can turn this off any time with the Suggestions switch next to the triangle.</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-sugon="1">Yes, turn on suggestions</button><button class="btn" data-sugno="1">Not now</button></div></div>`;return}
   const mix=C.trees.map((t,i)=>`${A.pts[i]} ${esc(t.name)}`).join(' · ');
   const sec=A.second.map(i=>SPECS[C.name][i]).filter(x=>x.f!==A.spec.f);
   const rows=Object.entries(ups),ob=Object.entries(offs);
   const row=(k,it,extra,btn)=>`<div class="prow" data-anatip="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="aslot">${esc(k)}</span><span class="pn q${it.q|0}">${esc(it.name)}</span><small>${extra}</small></span>${btn}</div>`;
   $('shBody').innerHTML=`<div class="ana">
+   <label class="sugsw" style="justify-self:start"><input type="checkbox" checked data-sugoff="1"><span class="tr" aria-hidden="true"></span><span class="tl">Suggestions on</span></label>
    <div class="abld"><b style="color:${esc(C.color)}">${esc($('cname').value.trim()||C.name)}</b> — level ${level} ${esc(race)} ${esc(C.name)}<br><span style="color:var(--dim)">Talents: ${mix}</span></div>
    <div><span class="afoc">${esc(A.spec.f)}${A.noTal?'':' · '+esc(A.tree)}</span>${sec.length?` <span class="afoc" style="opacity:.75">+ ${esc(sec.map(x=>x.f).join(', '))}</span>`:''}</div>
    ${A.noTal?`<p class="bnote" style="margin:0">No talent points are spent yet, so this uses a common ${esc(C.name)} setup (${esc(C.trees[DEF_SPEC[C.name]].name)}). Spend points and it follows your talents.</p>`:''}
    <div><h4 class="eh" style="margin:0 0 6px">Stat priority for your talents</h4><ol class="apri">${A.spec.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
    <p class="bnote" style="margin:0">Read from the talents you picked. This never changes your talents. It only points to gear that suits them.</p>
-   <div class="actl"><label for="anaQ">Suggest items up to</label><select id="anaQ"><option value="9">Any rarity</option><option value="4">Epic</option><option value="3">Rare</option><option value="2">Uncommon</option></select></div>
-   <h4 class="eh" style="margin:0">Better gear for this build ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length})</span>`:''}</h4>
-   <div class="plist">${rows.length?rows.map(([k,u])=>row(k,u.it,`Item level ${u.it.ilvl||'?'}${gear[k]?' · replaces '+esc(withSfx(k).name):' · slot is empty'}<br><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(u.it,k)}</span>`,`<button class="ago" data-anaeq="${esc(k)}" data-id="${esc(u.it.id)}">Equip</button>`)).join(''):'<p class="pempty">Your gear already fits this build as well as anything at your level. Nice!</p>'}</div>
-   ${ob.length?`<h4 class="eh" style="margin:0">Equipped items that don't suit this build</h4><div class="plist">${ob.map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, which these talents don't use much.`,`<button class="ago" data-anapick="${esc(k)}" style="border-color:#f5c51888;background:#2a220c;color:#f5e3a0">Browse</button>`)}).join('')}</div>`:''}
-  </div>`;
-  $('anaQ').value=String(anaQ)}
+   <h4 class="eh" style="margin:0">Suggested gear ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length} slot${rows.length===1?'':'s'})</span>`:''}</h4>
+   <p class="bnote" style="margin:0">Only slots that are empty, low level for you, or have stats this build doesn't want. Each shows the best item at your level, then easier options. Difficulty is a guess from rarity.</p>
+   ${rows.length?rows.map(([k,u])=>`<div class="arec"><div class="arh"><span class="aslot">${esc(k)}</span><span class="awhy">${esc(u.why)}</span></div>
+     ${[{tier:tierOf(u.it),it:u.it,sc:u.sc,top:1},...u.opts].map(o=>`<div class="prow${o.top?' atop':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest">★ Best now</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>Item level ${o.it.ilvl||'?'} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
+   ${ob.filter(([k])=>!ups[k]).length?`<h4 class="eh" style="margin:0">Items that don't suit this build</h4><div class="plist">${ob.filter(([k])=>!ups[k]).map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, but nothing better for this build is available at your level.`,'')}).join('')}</div>`:''}
+  </div>`}
 $('anaBtn').addEventListener('click',openAna);
-$('shBody').addEventListener('change',e=>{if(e.target.id==='anaQ'){anaQ=+e.target.value;try{localStorage.setItem('ft.anaQ',anaQ)}catch{}drawSlots();drawAna()}});
+$('sugTog').addEventListener('change',e=>{setSug(e.target.checked);toast(e.target.checked?'Gear suggestions are on.':'Gear suggestions are off.')});
+$('shBody').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.sugoff){setSug(false);toast('Gear suggestions are off.');return}if(e.target.id==='anaQ'){anaQ=+e.target.value;try{localStorage.setItem('ft.anaQ',anaQ)}catch{}drawSlots();drawAna()}});
 $('shBody').addEventListener('click',e=>{if(sheetKind!=='ana')return;
+  if(e.target.closest('[data-sugon]')){setSug(true);return}if(e.target.closest('[data-sugno]')){closeSheet();return}
   const q=e.target.closest('[data-anaeq]');if(q){const it=itemById(q.dataset.id);if(it){equip(it,q.dataset.anaeq);drawAna()}return}
   const p=e.target.closest('[data-anapick]');if(p){closeSheet();openPicker(p.dataset.anapick)}});
 function openEnh(k){if(!gear[k]){toast(`Equip something in ${k} first.`);return}sheetKind='enh';sheetSlot=k;openSheet(`${k}: enhancements`);drawEnh()}
