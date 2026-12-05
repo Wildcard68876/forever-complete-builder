@@ -1532,7 +1532,7 @@ function macroFor(spell,sp){const cls=C.name,pet=rotPet&&PETCLS.includes(cls),he
     if(pet)L.push(`/petattack${harm?' '+harm.trim():''}`)}
   return L.join('\n')}
 /* ---- custom macro builder ---- */
-let CM={cd:'',spell:'',kind:'',mo:false,tot:false,self:false,atk:true,pet:true,stop:false,t13:false,t14:false,mod:'',alt:'',tip:true};
+let CM={cd:'',spell:'',kind:'',mo:false,tot:false,self:false,atk:true,pet:true,stop:false,t13:false,t14:false,tip:true};
 function cmText(sp){const cls=C.name,help=CM.kind?CM.kind==='help':!!sp.heal,spell=CM.spell.trim();if(!spell)return '';
   const kind=help?'help':'harm',p=[];if(CM.mo)p.push(`[@mouseover,${kind},nodead]`);if(CM.tot)p.push(`[@targettarget,${kind},nodead]`);
   if(help&&CM.self){p.push('[@target,help,nodead]');p.push('[@player]')}
@@ -1541,8 +1541,7 @@ function cmText(sp){const cls=C.name,help=CM.kind?CM.kind==='help':!!sp.heal,spe
   const L=[];if(CM.tip)L.push('#showtooltip');if(CM.stop)L.push('/stopcasting');
   if(CM.t13)L.push('/use 13');if(CM.t14)L.push('/use 14');
   if(CM.cd.trim())L.push(`/cast ${CM.cd.trim()}`);
-  const alt=CM.mod&&CM.alt.trim()?`[mod:${CM.mod}] ${CM.alt.trim()}; `:'';
-  L.push(`/cast ${alt}${cond}${spell}`);
+  L.push(`/cast ${cond}${spell}`);
   const melee=['Warrior','Rogue','Paladin','Shaman','Druid'].includes(cls),pet=PETCLS.includes(cls);
   if(!help&&CM.atk){if(cls==='Hunter')L.push(`/cast ${harmC?harmC+' ':''}!Auto Shot`);else if(melee)L.push(`/startattack${harmC?' '+harmC:''}`)}
   if(!help&&pet&&CM.pet)L.push(`/petattack${harmC?' '+harmC:''}`);
@@ -1557,7 +1556,6 @@ function cmHtml(sp,S){const cls=C.name,melee=['Warrior','Rogue','Paladin','Shama
    <div class="cmrow"><span class="cmn">2</span><div><div class="cml">Who it hits</div><div class="ropt">${ck('mo','Mouseover','Casts on whatever your mouse is over, without changing your target.')}${ck('tot','Target of target',help?'Target the enemy and the heal goes to whoever it is attacking.':'Select your tank and it hits whatever the tank is attacking.')}${help?ck('self','Heal myself if no friend is targeted','If your target isn\'t a friendly player, the spell lands on you.'):''}</div></div></div>
    <div class="cmrow"><span class="cmn">3</span><div><div class="cml">Extras</div><div class="ropt">${!help&&(melee||cls==='Hunter')?ck('atk',cls==='Hunter'?'Start Auto Shot':'Start auto attack','Turns your auto attack on with the same press. It goes last so it never delays the spell.'):''}${!help&&pet?ck('pet','Pet attack','Sends your pet at the same target.'):''}${ck('stop','Stop casting first','Cancels whatever you are casting so this goes off right away. Good for interrupts and emergency heals.')}${ck('t13','Use top trinket','Adds /use 13, your top trinket slot. Only on-use trinkets do anything.')}${ck('t14','Use bottom trinket','Adds /use 14, your bottom trinket slot.')}${ck('tip','Show spell icon (#showtooltip)','Keeps the button showing the spell\'s icon and tooltip. Leave this on.')}</div></div></div>
    <div class="cmrow"><span class="cmn">4</span><label class="field"><span>Cast on cooldown (optional) <button type="button" class="qhelp" aria-label="About cast on cooldown">?<span class="qt" role="tooltip"><b>Cast on cooldown</b>Adds a line before your spell, so this ability goes off every time it's ready while you keep pressing the button. Best for abilities that don't use the global cooldown (many racials and short cooldowns): they fire alongside your spell. If it does use the global cooldown, that press casts it instead of your main spell, then the next press goes back to normal.</span></button></span><input data-cmt="cd" list="cmSpells" value="${esc(CM.cd)}" placeholder="e.g. a racial or buff cooldown" autocomplete="off" spellcheck="false"></label></div>
-   <div class="cmrow"><span class="cmn">5</span><label class="field">Hold a key for a second spell<select data-cmt="mod"><option value="">No</option>${['shift','ctrl','alt'].map(m=>`<option value="${m}"${CM.mod===m?' selected':''}>${m[0].toUpperCase()+m.slice(1)}</option>`).join('')}</select></label>${CM.mod?`<label class="field">Spell while holding ${esc(CM.mod)}<input data-cmt="alt" list="cmSpells" value="${esc(CM.alt)}" autocomplete="off" spellcheck="false"></label>`:''}</div>
    <div class="mac cmout"><div class="mh"><b>Your macro</b><span class="cmlen${t.length>255?' over':''}" id="cmLen">${t?t.length+'/255':''}</span><button class="btn" id="cmCopy" data-copy="${esc(t)}"${t?'':' disabled'}>Copy</button></div><pre id="cmOut">${t?esc(t):'Type a spell or ability name to start.'}</pre></div>
    <p class="rwhy">Copy it, paste it into a new macro in game, then <b>drag it onto your action bar</b>.</p>
   </div>`}
@@ -1623,8 +1621,8 @@ $('rotBox').addEventListener('change',e=>{const t=e.target;
   else if(t.id==='rotPet'){rotPet=t.checked;rsave('ft.rotPet',rotPet?'1':'0');drawRot()}
   else if(t.id==='rotMo'){rotMo=t.checked;rsave('ft.rotMo',rotMo?'1':'0');drawRot()}
   else if(t.dataset.cm){CM[t.dataset.cm]=t.checked;cmUpdate()}
-  else if(t.dataset.cmt==='kind'||t.dataset.cmt==='mod'){CM[t.dataset.cmt]=t.value;drawRot()}});
-$('rotBox').addEventListener('input',e=>{const t=e.target;if(t.dataset.cmt==='spell'||t.dataset.cmt==='alt'||t.dataset.cmt==='cd'){CM[t.dataset.cmt]=t.value;cmUpdate()}});
+  else if(t.dataset.cmt==='kind'){CM[t.dataset.cmt]=t.value;drawRot()}});
+$('rotBox').addEventListener('input',e=>{const t=e.target;if(t.dataset.cmt==='spell'||t.dataset.cmt==='cd'){CM[t.dataset.cmt]=t.value;cmUpdate()}});
 
 {const _ds=drawStats;drawStats=function(){_ds();try{drawRib()}catch(e){console.error(e)}try{drawRot()}catch(e){console.error(e)}}}
 
