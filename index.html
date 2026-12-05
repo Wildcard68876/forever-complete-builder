@@ -199,7 +199,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .buff{display:flex;align-items:center;gap:8px;justify-content:center;min-height:36px;font-size:14px;color:var(--ink);cursor:pointer}.buff input{width:20px;height:20px;accent-color:var(--gold)}.buff small{color:var(--dim)}
 .snote{font-size:12px;color:var(--dim);margin:4px 0 0}
 .eqlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:14px}
-@container (min-width:560px){.eqlist{display:block;columns:2;column-gap:22px}.eqlist li{break-inside:avoid}}
+@container (min-width:380px){.eqlist{display:block;columns:2;column-gap:18px}.eqlist li{break-inside:avoid;grid-template-columns:72px minmax(0,1fr) auto}}
 .eqlist li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;padding:3px 2px;border-bottom:1px solid #ffffff12}
 .eqlist li span{color:var(--dim)}.eqlist li em{font-style:normal;color:var(--dim)}
 .itile.no{opacity:.4}
@@ -233,7 +233,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <div class="scol">
       <div class="stabs" role="tablist"><button role="tab" data-stab="char" aria-selected="true">Character</button><button role="tab" data-stab="eq" aria-selected="false">Equipment</button><button role="tab" data-stab="titles" aria-selected="false">Titles</button></div>
       <div class="dps" id="dpsBox"></div>
-      <div class="gs" id="gscore" title="Average item level of your 16 main gear slots (a two-hander counts twice)">0.00</div>
+      <div class="gsw" title="Average item level of your 16 main gear slots (a two-hander counts twice)"><span>Average item level</span><div class="gs" id="gscore">0.00</div></div>
       <div id="paneChar"><p class="sfxwarn" id="sfxWarn" hidden></p><div class="sgrid" id="sgrid"></div><p class="snote">Gear bonuses come from Wowhead's Forever item data. Health uses Forever's December 1 rule: 15 health per Stamina above 20. Base values for your class, race and level are estimates. Talents, buffs, consumables and enhancements you pick are counted (hover a value to see where it comes from). Green means something raises it.</p></div>
       <div id="paneEq" hidden><ul class="eqlist" id="eqlist"></ul></div>
       <div id="paneTitles" hidden><p class="empty">Titles aren't tracked yet.</p></div>
@@ -418,13 +418,14 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <section class="card summary">
       <h3>Points spent</h3>
       <ul class="sum" id="sum"></ul>
-      <p class="empty" id="sumEmpty">Nothing spent yet. The first point arrives at level 10.</p>
+      <p class="empty" id="sumEmpty">Nothing spent yet. The first point arrives at level 10, or earlier with the Talented legacy perk.</p>
     </section>
   </div>
   <p class="foot" id="dataFoot">Loading the Forever talent trees…</p>
 </section>
 </main>
 <style>
+.gsw{display:grid;justify-items:center;gap:0}.gsw>span{font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .tip{position:fixed;z-index:70;width:max-content;max-width:min(320px,calc(100vw - 16px));background:#060b16f4;border:1px solid #7385a8;border-radius:6px;padding:8px 11px;font-size:13px;line-height:1.4;color:#fff;pointer-events:none;box-shadow:0 8px 28px #000c}
 .tip.pin{pointer-events:auto}.tip.mid{transform:translate(-50%,-50%)}
 .tip .tn{font-weight:700;font-size:15px;line-height:1.25;margin-bottom:1px}.tip .y{color:#ffd100}.tip .r{display:flex;justify-content:space-between;gap:16px}
@@ -1364,7 +1365,7 @@ drawStatFilters();$('pkMin').value=pkf.imin||0;$('pkMax').value=pkf.imax||0;$('p
 fetch('talents.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(data=>{
   D=data;
   $('classes').innerHTML=D.classes.map((c,ix)=>`<button class="cls" data-c="${ix}" style="--c:${c.color}" aria-pressed="false"><i></i>${esc(c.name)}</button>`).join('');
-  $('dataFoot').textContent=`${D.meta.talents} talents across ${D.classes.length} classes, from Wowhead's Forever talent calculator data (${D.meta.fetched}). Trees open a new row every 5 points. The Talented Legacy perk is not applied.`;
+  $('dataFoot').textContent=`${D.meta.talents} talents across ${D.classes.length} classes, from Wowhead's Forever talent calculator data (${D.meta.fetched}). Trees open a new row every 5 points. The Talented legacy perk is set next to Level.`;
   $('clsSel').innerHTML=D.classes.map((c,ix)=>`<option value="${ix}">${esc(c.name)}</option>`).join('');
   setClass(0);
   if(location.hash.length>1)load(location.hash);else render();
