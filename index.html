@@ -40,6 +40,11 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .top .row1{display:flex;align-items:center;gap:12px;justify-content:center;text-align:center}
 .top .hpick,.top .budget{justify-content:center}
 .top .notice{text-align:center}
+.hhint{display:block;margin:2px 0 0;font-size:12.5px;color:#c9b98a;text-align:center}
+.hhint svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px;color:#f3cf6a}
+.hpick.intro select,.hpick.intro .cmenu summary{animation:hglow 1.6s ease-in-out 3}
+@keyframes hglow{0%,100%{box-shadow:none}50%{box-shadow:0 0 0 1px #f3cf6a,0 0 12px #f3cf6a88}}
+@media (prefers-reduced-motion:reduce){.hpick.intro select{animation:none}}
 .top h1{font-size:24px}
 .top .sub{color:var(--dim);font-size:13px}
 .classes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;padding:8px 0 4px}
@@ -79,6 +84,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <label class="field">Level<select id="level"></select></label>
     <label class="field" title="The Talented legacy talent: each rank starts your talent points one level earlier (rank 5 = from level 5). The cap stays 51.">Legacy: Talented<select id="legacy"><option value="0">None</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label>
   </div>
+  <p class="hhint"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4.5M8 4.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Class, race, level and Legacy set what gear you can equip and which talents and abilities are open to you.</p>
   <div class="budget"><span><b id="spent">0</b> / <span id="avail">51</span> spent</span><span id="reqtext">No points spent.</span><span id="racesTop"></span></div>
   <div class="notice" id="notice" role="status"></div>
 </header>
@@ -1013,6 +1019,7 @@ $('classes').addEventListener('click',e=>{const b=e.target.closest('[data-c]');i
 const memo={};
 $('level').innerHTML=Array.from({length:60},(_,i)=>60-i).map(n=>`<option value="${n}">${n}</option>`).join('');
 $('level').addEventListener('change',e=>{level=+e.target.value;render();gridList();drawBuffs()});
+try{if(!localStorage.getItem('ft.seenHint')){const h=document.querySelector('.hpick');h.classList.add('intro');setTimeout(()=>h.classList.remove('intro'),5200);localStorage.setItem('ft.seenHint','1')}}catch{}
 $('legacy').addEventListener('change',e=>{legacy=+e.target.value;render();saveChar()});
 document.body.style.setProperty('--scene','url(bg-clash2.jpg)');
 $('race').addEventListener('change',e=>{race=e.target.value;drawHead();drawStats();drawBuffs();saveChar()});
