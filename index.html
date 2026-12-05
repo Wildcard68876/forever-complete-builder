@@ -488,6 +488,11 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .defbig span{font-size:12px;color:#c3c9d6}.defbig b{font-size:22px;color:#7fc0ff;line-height:1.2}.defbig small{font-size:11px;color:var(--dim)}
 .defb dd.warn{color:#ff8a5a}.defb .defnote{margin:2px 0 0;font-size:11px;color:var(--dim)}
 .tmgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.tmgrid h5{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#c9b98a}.tmgrid ul{margin:0}.team .tmnote{margin:6px 0 0;font-size:12.5px;color:var(--dim)}
+.gimp{display:grid;gap:10px}.gsteps{margin:0;padding-left:20px;display:grid;gap:8px}.gsteps code{background:#0b1322;padding:1px 5px;border-radius:4px}
+.gimp textarea{width:100%;min-height:140px;border-radius:8px;border:1px solid var(--line);background:#0b1322;color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:8px}
+.gact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gok{margin:0;color:#7dff7d;font-weight:600}.gwarn{margin:0;color:#ffb84d;font-size:13px}.gerr{margin:0;color:#ff8080}
+.codebox .btn.gold,.gimp .btn.gold{border-color:#f3cf6a;color:#1d1500;background:#f3cf6a;font-weight:700}
 .rsnote{max-width:860px;margin:0 auto 4px;text-align:center;font-size:14.5px;color:#ffe08a}
 .rsnote summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;border:1px solid #f3cf6a99;background:linear-gradient(180deg,#3a2c0ccc,#1d1606cc);box-shadow:0 0 0 1px #0008,0 0 14px #f3cf6a33;font-weight:600;text-shadow:0 1px 2px #000}
 .rsnote summary::after{content:'Show details ▾';font-size:12px;font-weight:700;color:#1d1500;background:#f3cf6a;border-radius:999px;padding:1px 8px;white-space:nowrap;flex:none}
@@ -552,7 +557,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
       <button class="btn" id="copyCode">Copy build code</button>
       <button class="btn" id="copyText">Copy as text</button>
     </div>
-    <div class="codebox"><input id="codeIn" placeholder="Paste a build code or a Wowhead Forever talent link" aria-label="Build code or talent link" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button></div>
+    <div class="codebox"><input id="codeIn" placeholder="Paste a build code or a Wowhead Forever talent link" aria-label="Build code or talent link" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button><button class="btn gold" id="gameGo" title="Bring in your talents and gear straight from the game">Import from game</button></div>
     <p class="hint">Use + and − under each talent, or tap a talent to add a point. Press and hold a talent (or right-click on a computer) to remove one. To share a build, use Copy build code, or Copy character code in the Manage menu. To bring in a build from Wowhead's Forever talent calculator, paste its link in the box above and press Open.</p>
   </div>
 
@@ -1158,6 +1163,52 @@ async function copy(txt,okMsg){try{await navigator.clipboard.writeText(txt);toas
 $('copyCode').addEventListener('click',()=>copy(code(),'Build code copied.'));
 $('copyText').addEventListener('click',()=>{const lines=[`${C.name} · level ${level} · ${C.trees.map((t,i)=>`${t.name} ${treePts(i)}`).join(' / ')}`];
   C.trees.forEach((tr,i)=>tr.t.forEach((t,k)=>{if(ranks[i][k])lines.push(`${tr.name}: ${t[0]} ${ranks[i][k]}/${t[4]}`)}));lines.push('Build code: '+code());copy(lines.join('\n'),'Build copied as text.')});
+/* ---- import from the game (FCBExport addon, /fcb) ---- */
+const GSLOT={1:'Head',2:'Neck',3:'Shoulder',4:'Shirt',5:'Chest',6:'Waist',7:'Legs',8:'Feet',9:'Wrist',10:'Hands',11:'Finger 1',12:'Finger 2',13:'Trinket 1',14:'Trinket 2',15:'Back',16:'Main hand',17:'Off hand',18:'Ranged / relic',19:'Tabard'};
+const GSTAT={ITEM_MOD_STRENGTH_SHORT:'str',ITEM_MOD_AGILITY_SHORT:'agi',ITEM_MOD_STAMINA_SHORT:'sta',ITEM_MOD_INTELLECT_SHORT:'int',ITEM_MOD_SPIRIT_SHORT:'spi',RESISTANCE0_NAME:'armor',RESISTANCE2_NAME:'fireres',RESISTANCE3_NAME:'natres',RESISTANCE4_NAME:'frostres',RESISTANCE5_NAME:'shadowres',RESISTANCE6_NAME:'arcres',ITEM_MOD_SPELL_POWER_SHORT:'sp',ITEM_MOD_SPELL_DAMAGE_DONE_SHORT:'sp',ITEM_MOD_SPELL_HEALING_DONE_SHORT:'heal',ITEM_MOD_ATTACK_POWER_SHORT:'ap',ITEM_MOD_DEFENSE_SKILL_RATING_SHORT:'def'};
+const EWORD={stamina:'sta',strength:'str',agility:'agi',intellect:'int',spirit:'spi',armor:'armor',health:'hp',mana:'mana',defense:'def','attack power':'ap','spell damage':'sp','healing':'heal','fire resistance':'fireres','frost resistance':'frostres','nature resistance':'natres','shadow resistance':'shadowres','arcane resistance':'arcres'};
+function parseEnchText(t){const st={};String(t||'').split(/,| and /).forEach(p=>{const m=p.trim().match(/^\+?(\d+)\s+(.+)$/i);if(!m)return;const w=m[2].toLowerCase().replace(/^to /,'').trim();if(w==='all stats'){['str','agi','sta','int','spi'].forEach(k=>st[k]=+m[1]);return}if(w==='all resistances'){['fireres','frostres','natres','shadowres','arcres'].forEach(k=>st[k]=+m[1]);return}const k=EWORD[w];if(k)st[k]=(st[k]||0)+ +m[1]});return st}
+function importGame(txt){const L=String(txt||'').replace(/\r/g,'').split('\n').map(l=>l.split('\t'));
+  if(!L.length||L[0][0].trim()!=='FCB1')return {err:'That doesn\'t look like an export from the Forever Complete Builder addon. In game, type /fcb, press Ctrl+C, and paste here.'};
+  const v=k=>(L.find(l=>l[0]===k)||[])[1]||'';
+  const ci=D.classes.findIndex(c=>c.slug===v('class').toLowerCase());if(ci<0)return {err:`Couldn't recognise the class “${v('class')}”.`};
+  const cl=D.classes[ci],lv=Math.max(1,Math.min(60,parseInt(v('level'),10)||60));
+  const R=cl.trees.map(t=>t.t.map(()=>0)),miss=[];let tp=0;
+  L.filter(l=>l[0]==='talent').forEach(l=>{const ti=+l[1]-1,nm=(l[2]||'').toLowerCase(),r=+l[3]||0;let done=false;
+    const tryTree=i=>{const k=cl.trees[i]?.t.findIndex(t=>t[0].toLowerCase()===nm);if(k>=0){R[i][k]=Math.min(r,cl.trees[i].t[k][4]);tp+=R[i][k];done=true}};
+    if(ti>=0&&ti<3)tryTree(ti);for(let i=0;i<3&&!done;i++)tryTree(i);if(!done)miss.push(l[2])});
+  const code=`${cl.slug}-${lv}-${R.map(r=>r.join('').replace(/0+$/,'')||'0').join('-')}`;
+  curTree=0;load(code,true);
+  const rf=v('race').toLowerCase().replace(/[^a-z]/g,''),rc=C.races.find(r=>r.toLowerCase().replace(/[^a-z]/g,'')===rf);
+  if(rc&&rc!==race){$('race').value=rc;$('race').dispatchEvent(new Event('change'))}
+  const nm=v('name');if(nm&&!$('cname').value.trim()){$('cname').value=nm;$('cname').dispatchEvent(new Event('input'))}
+  const items=L.filter(l=>l[0]==='item'),noItem=[],noEnch=[];let ni=0;
+  if(items.length){Object.keys(gear).forEach(k=>{delete gear[k];delete enh[k];delete sfx[k]});
+    for(const l of items){const k=GSLOT[+l[1]],it=itemById(l[2]);if(!k)continue;if(!it){noItem.push(l[4]||('item '+l[2]));continue}
+      gear[k]=it;ni++;
+      if(it.rnd){const sm=(l[4]||'').match(/ of (.+)$/),S=sm&&SFX.find(f=>f[0].toLowerCase()===sm[1].toLowerCase());
+        if(S){const tot={};(l[6]||'').split(',').forEach(p=>{const [a,b]=p.split('=');const key=GSTAT[a];if(key)tot[key]=(tot[key]||0)+ +b});
+          sfx[k]={id:it.id,n:S[0],v:Object.fromEntries(S[1].map(s=>[s,Math.max(0,(tot[s]||0)-(+(it.stats||{})[s]||0))]))}}
+        else sfx[k]={id:it.id,ack:1}}
+      if(l[5]){const want=parseEnchText(l[5]),ks=Object.keys(want);const E=enhFor(k,it).ench.find(e=>{const ek=Object.keys(e.st||{});return ks.length&&ek.length===ks.length&&ks.every(x=>+e.st[x]===want[x])});
+        if(E){enh[k]=enh[k]||{};enh[k].ench=E.id}else noEnch.push(`${k}: ${l[5]}`)}}
+    saveGear();saveSfx();drawSlots()}
+  drawStats();return {cls:cl.name,lv,tp,ni,miss,noItem,noEnch}}
+function openGameImport(){sheetKind='game';sheetSlot=null;openSheet('Import from the game');
+  $('shBody').innerHTML=`<div class="gimp">
+   <ol class="gsteps"><li><b>Get the addon</b> (one time): <a class="btn" href="FCBExport.zip" download>Download FCBExport.zip</a><br><small>Unzip it into <code>World of Warcraft\\_forever_\\Interface\\AddOns</code> with the game closed, so you have an <code>FCBExport</code> folder there.</small></li>
+   <li><b>In game, out of combat,</b> type <code>/fcb</code>. A window opens with your character already selected.</li>
+   <li>Press <b>Ctrl+C</b>, come back here, click the box below and press <b>Ctrl+V</b>.</li></ol>
+   <textarea id="gameTxt" rows="7" placeholder="Paste the text from /fcb here" spellcheck="false"></textarea>
+   <div class="gact"><button class="btn gold" id="gameDo">Import character</button><span class="bnote">Replaces this character's class, race, level, talents and gear.</span></div>
+   <div id="gameRes"></div>
+   <p class="bnote">The addon only reads your own character and sends nothing anywhere. WoW addons can't reach the internet, so copy and paste is the only step.</p></div>`;
+  $('gameDo').addEventListener('click',()=>{const r=importGame($('gameTxt').value);
+    if(r.err){$('gameRes').innerHTML=`<p class="gerr">${esc(r.err)}</p>`;return}
+    const warn=[r.miss.length?`Talents not found in the Forever trees: ${r.miss.map(esc).join(', ')}.`:'',r.noItem.length?`Items not in our item list: ${r.noItem.map(esc).join(', ')}.`:'',r.noEnch.length?`Enchants to pick by hand: ${r.noEnch.map(esc).join('; ')}.`:''].filter(Boolean);
+    $('gameRes').innerHTML=`<p class="gok">Imported a level ${r.lv} ${esc(r.cls)} with ${r.tp} talent point${r.tp===1?'':'s'} and ${r.ni} item${r.ni===1?'':'s'}.</p>${warn.map(w=>`<p class="gwarn">${w}</p>`).join('')}`;
+    toast(`Imported your ${r.cls} from the game.`)})}
+$('gameGo').addEventListener('click',openGameImport);
 /* talent links from other calculators -> our build code (slug-level-tree1-tree2-tree3) */
 function linkToCode(v){const t=String(v).trim(),low=t.toLowerCase();
   const fit=(ci,trees,lax)=>{const cl=D.classes[ci];if(trees.length>3)return null;let tot=0,lost=0;const out=[];for(let i=0;i<3;i++){let s=trees[i]||'';const T=cl.trees[i].t;if(!/^\d*$/.test(s))return null;if(s.length>T.length){if(!lax)return null;lost+=[...s.slice(T.length)].reduce((a,c)=>a+ +c,0);s=s.slice(0,T.length)}let o='';for(let k=0;k<s.length;k++){let r=+s[k];if(r>T[k][4]){if(!lax)return null;lost+=r-T[k][4];r=T[k][4]}tot+=r;o+=r}out.push(o)}trees=out;
@@ -1682,7 +1733,7 @@ const TEAM={melee:['Give the tank a second or two to grab aggro before you attac
  ranged:['Give the tank a second to grab aggro before your first big shot','Attack the tank\'s target (skull first), never a crowd-controlled one','Call out when you trap or crowd-control something','Stay out of the tank\'s line of fire so they can pull enemies to them'],
  caster:['Give the tank a moment to build threat before your big casts','Stay at range and out of cleaves, breaths and fire on the ground','Crowd-control what the leader marks, and don\'t break it with damage over time','If an enemy runs at you, move toward the tank so they can pick it up'],
  healer:['Stand where you can see the whole group, but out of range of the tank\'s pull','Heal the tank first, then whoever is taking surprise damage','Say "drinking" or "OOM" when you need mana so the tank waits','Don\'t heal before the tank has aggro, or enemies will run at you'],
- tank:['Mark targets (skull first, then X) so everyone attacks the same one','Pull at a pace your healer\'s mana can keep up with, and check before big pulls','Turn enemies away from the group so cleaves and breaths only hit you','Taunt enemies off healers and casters right away']};
+ tank:['Pull at a pace your healer\'s mana can keep up with, and check before big pulls','Turn enemies away from the group so cleaves and breaths only hit you','Taunt enemies off healers and casters right away']};
 const UTIL={Warrior:['Keep Battle Shout up for the whole party','Keep 5 Sunder Armor stacks on the boss if no other warrior is','Use Intimidating Shout carefully: it can scatter enemies into other packs','Use Thunder Clap and Demoralizing Shout when the tank is a warrior too'],
  Paladin:['Give each player the right Blessing: Might for melee, Wisdom for casters and healers, Salvation for anyone but the tank','Pick an Aura the group needs (Devotion, Concentration, or a resistance aura)','Cleanse poisons, diseases and magic when the healer is busy','Save Blessing of Protection or Divine Intervention for someone about to die'],
  Hunter:['Put Hunter\'s Mark on the kill target','Turn off your pet\'s Growl when a real tank is in the group','Use Feign Death if you pull aggro','Tranquilizing Shot enraged enemies, and keep your pet off crowd-controlled targets'],

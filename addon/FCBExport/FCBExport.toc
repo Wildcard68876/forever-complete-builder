@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: Forever Complete Builder Export
+## Notes: Type /fcb to copy your class, race, level, talents and gear into Forever Complete Builder.
+## Author: Forever Complete Builder
+## Version: 1.0.0
+## IconTexture: Interface\Icons\INV_Misc_Book_09
+
+FCBExport.lua
