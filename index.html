@@ -503,8 +503,16 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .shhead{display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}.shhead h3{flex:1;font-size:18px}
 .shbody{overflow:auto;padding:12px 14px;display:grid;gap:10px;align-content:start}
 .shctl{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:8px}
+.shctl select:disabled{opacity:.5}
 .shctl input,.shctl select{min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;padding:4px 10px;width:100%}
 .plist{display:grid;gap:4px}
+.sfxfirst{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 10px;border-radius:10px;border:1px solid #f5a623;background:#2a1f0a}
+.sfxfirst label{font-weight:700;color:#ffd38a}.sfxfirst .req{color:#ff5050;font-size:18px}
+.sfxfirst select{min-height:40px;border-radius:8px;border:1px solid #f5a623;background:var(--panel2);color:var(--ink);font-size:16px;padding:4px 10px}
+.sfxfirst .sfxhint{font-size:12.5px;color:#ffd38a}
+.sfxfirst.done{border-color:var(--line);background:transparent}.sfxfirst.done .sfxhint{display:none}.sfxfirst.done .req{color:var(--dim)}.sfxfirst.done select{border-color:var(--line)}
+.shctl.locked,.usew.locked{opacity:.4;pointer-events:none;filter:grayscale(1)}
+.sfxlock{padding:10px 0}
 .usew{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--dim)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
 .seg button{min-height:36px;padding:4px 12px;border:0;background:var(--panel2);color:var(--dim);font:700 13px/1 "Source Sans 3",sans-serif}
@@ -1027,7 +1035,7 @@ function equip(it,slot){
   if(slot==='Off hand'&&gear['Main hand']?.slot==='Two-hand'){delete gear['Main hand'];note=' Your two-hander was cleared.'}
   gear[slot]=it;if(sfx[slot]&&sfx[slot].id!==it.id){delete sfx[slot]}
   let sn='';if(it.rnd&&pendSfx){const keys=SFX.find(f=>f[0]===pendSfx)[1];sfx[slot]={id:it.id,n:pendSfx,v:Object.fromEntries(keys.map(k=>[k,0]))};sn=` of ${pendSfx}`}
-  saveSfx();saveGear();drawSlots();toast(`Equipped ${it.name}${sn}.${it.rnd?(sn?' Type its numbers in Equipment.':' Set its “of …” suffix with the + next to the slot.'):''}${note}`)}
+  saveSfx();saveGear();drawSlots();toast(`Equipped ${it.name}${sn}.${it.rnd?(sn?' Type its numbers from the in-game tooltip.':''):''}${note}`)}
 function saveGear(){saveChar()}
 function loadGear(){freshGear();drawSlots()}
 function freshGear(){if(!ITEMS.length)return;for(const k in gear){const f=ITEMS.find(x=>x.id===gear[k].id);if(f)gear[k]=f}}
@@ -1492,30 +1500,34 @@ function deltas(it,k){const cur=gear[k]?withSfx(k):null,a=it.stats||{},b=cur?.st
   out.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
   return out.slice(0,4).map(([s,d])=>`<span class="${d>0?'up':'dn'}">${d>0?'+':''}${Math.round(d*10)/10}${PCT.has(s)?'%':''} ${SN[s]}</span>`).join('')}
 function openPicker(k){sheetKind='pick';sheetSlot=k;pickQ='';openSheet(`${k}: choose an item`);
-  $('shBody').innerHTML=`<div class="shctl"><input id="pkQ" type="search" placeholder="Search ${esc(k.replace(/ \d$/,'').toLowerCase())} items…" autocomplete="off" spellcheck="false" aria-label="Search items for ${esc(k)}"><select id="pkMinQ" aria-label="Rarity"><option value="0">Any rarity</option><option value="2">Uncommon+</option><option value="3">Rare+</option><option value="4">Epic+</option></select><select id="pkSf" aria-label="Suffix or item set"></select></div><div class="usew" role="group" aria-label="Usable at"><span>Usable at</span><div class="seg"><button type="button" data-use="all" aria-pressed="${pickAll}">All</button><button type="button" data-use="lvl" aria-pressed="${!pickAll}">At this level (${level})</button></div></div><div id="pkInfo" class="bnote"></div><div class="plist" id="pkList"></div>`;
+  pickSfx='';
+  $('shBody').innerHTML=`<div class="sfxfirst"><label for="pkSf">Suffix <b class="req" title="Required">*</b></label><select id="pkSf" aria-required="true" aria-label="Suffix (required)"><option value="" disabled selected>Choose first…</option><option value="-">No suffix</option>${SFX.map(([n])=>`<option value="${esc(n)}">of ${esc(n)}</option>`).join('')}</select><span class="sfxhint">Pick the item's “of …” suffix, or No suffix, to unlock the search.</span></div><div class="shctl" id="pkCtl"><input id="pkQ" type="search" placeholder="Search ${esc(k.replace(/ \d$/,'').toLowerCase())} items…" autocomplete="off" spellcheck="false" aria-label="Search items for ${esc(k)}"><select id="pkMinQ" aria-label="Rarity"><option value="0">Any rarity</option><option value="2">Uncommon+</option><option value="3">Rare+</option><option value="4">Epic+</option></select><select id="pkSet" aria-label="Item set"></select></div><div class="usew" role="group" aria-label="Usable at"><span>Usable at</span><div class="seg"><button type="button" data-use="all" aria-pressed="${pickAll}">All</button><button type="button" data-use="lvl" aria-pressed="${!pickAll}">At this level (${level})</button></div></div><div id="pkInfo" class="bnote"></div><div class="plist" id="pkList"></div>`;
   $('pkMinQ').value=pickMinQ;pickSet='';
   $('pkQ').addEventListener('input',e=>{pickQ=e.target.value;drawPicker()});
   $('pkMinQ').addEventListener('change',e=>{pickMinQ=+e.target.value;drawPicker()});
-  $('pkSf').addEventListener('change',e=>{const v=e.target.value;if(v.startsWith('set:')){pickSet=v.slice(4);pickSfx=''}else{pickSfx=v;pickSet=''}drawPicker()});
+  $('pkSf').addEventListener('change',e=>{pickSfx=e.target.value;drawPicker();if(innerWidth>599)$('pkQ').focus()});
+  $('pkSet').addEventListener('change',e=>{pickSet=e.target.value;drawPicker()});
   $('shBody').querySelector('.usew').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;pickAll=b.dataset.use==='all';try{localStorage.setItem('ft.pkAll',pickAll?'1':'0')}catch{}$('shBody').querySelectorAll('[data-use]').forEach(x=>x.setAttribute('aria-pressed',String((x.dataset.use==='all')===pickAll)));drawPicker()});
-  drawPicker();if(innerWidth>599)$('pkQ').focus()}
+  drawPicker();if(innerWidth>599)$('pkSf').focus()}
 function drawPicker(){const k=sheetSlot,qw=pickQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if(!ITEMS.length){$('pkList').innerHTML='<p class="pempty">Items are still loading…</p>';return}
   let all;if(pickAll){const lv=level;level=60;try{all=ITEMS.filter(it=>accepts(k,it)&&canUse(it,k))}finally{level=lv}}else all=ITEMS.filter(it=>accepts(k,it)&&canUse(it,k)&&rq(it)<=level);
   {const sets=[...new Set(all.filter(it=>it.set).map(it=>it.set.name))].sort();if(pickSet&&!sets.includes(pickSet))pickSet='';
-   $('pkSf').innerHTML=`<option value="">Suffix / Set</option><optgroup label="Suffix (random-stat items)">${SFX.map(([n])=>`<option value="${esc(n)}">of ${esc(n)}</option>`).join('')}</optgroup>${sets.length?`<optgroup label="Item set">${sets.map(n=>`<option value="set:${esc(n)}">${esc(n)}</option>`).join('')}</optgroup>`:''}`;
-   $('pkSf').value=pickSet?'set:'+pickSet:pickSfx}
+   $('pkSet').innerHTML=`<option value="">Any set</option>${sets.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;$('pkSet').value=pickSet;$('pkSet').disabled=!sets.length||!pickSfx}
+  {const locked=!pickSfx;$('pkCtl').classList.toggle('locked',locked);$('shBody').querySelector('.usew').classList.toggle('locked',locked);['pkQ','pkMinQ'].forEach(id=>$(id).disabled=locked);$('shBody').querySelector('.sfxfirst').classList.toggle('done',!locked);
+   if(locked){const cu=gear[k];$('pkInfo').textContent='';$('pkList').innerHTML='<p class="pempty sfxlock">Choose a suffix above first. Pick <b>No suffix</b> if your item doesn\'t have one.</p>'+(cu?`<button class="prow" data-premove="1"><span class="pi" style="border-color:#ff5050;color:#ff5050">×</span><span><span class="pn">Remove ${esc(cu.name)}</span><small>Leave this slot empty</small></span><span></span></button>`:'');return}}
+  if(pickSfx&&pickSfx!=='-')all=all.filter(it=>it.rnd);
   if(pickSet)all=all.filter(it=>it.set&&it.set.name===pickSet);
   const A=sugOn?(AN||analyze()):null,fs=new Map(all.map(it=>[it.id,fitScore(it,A,k)]));
   const L=all.filter(it=>(it.q??0)>=pickMinQ&&nameHit(it,qw)).sort((a,b)=>(fs.get(b.id)-fs.get(a.id))||(b.ilvl||0)-(a.ilvl||0)||a.name.localeCompare(b.name));const topId=!qw.length&&L[0]&&fs.get(L[0].id)>0?L[0].id:null;
   const cur=gear[k];
-  $('pkInfo').textContent=`${L.length} item${L.length===1?'':'s'} ${pickAll?`a ${race} ${C.name} can use at any level`:`a level ${level} ${race} ${C.name} can use`}${L.length>150?', showing the top 150':''}${A?`, best fit for your ${esc(A.noTal?'class':A.tree+' talents')} first`:', highest item level first'}. Tap one to equip it.`;
+  $('pkInfo').textContent=`${pickSfx!=='-'?'Showing only random-stat items (the ones that can have a suffix). ':''}${L.length} item${L.length===1?'':'s'} ${pickAll?`a ${race} ${C.name} can use at any level`:`a level ${level} ${race} ${C.name} can use`}${L.length>150?', showing the top 150':''}${A?`, best fit for your ${esc(A.noTal?'class':A.tree+' talents')} first`:', highest item level first'}. Tap one to equip it.`;
   $('pkList').innerHTML=(cur?`<button class="prow" data-premove="1"><span class="pi" style="border-color:#ff5050;color:#ff5050">×</span><span><span class="pn">Remove ${esc(cur.name)}</span><small>Leave this slot empty</small></span><span></span></button>`:'')+
-   (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}${rq(it)>level?' hi':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&pickSfx?' of '+esc(pickSfx):''}</span>${it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&!pickSfx?'<br>Random “of …” stats':''}${it.set?`<br><span class="setn">Set: ${esc(it.set.name)} (${it.set.n} pieces)</span>`:''}${rq(it)>level?`<br><span class="red">Needs level ${rq(it)} · you're ${level}</span>`:''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)}</span></button>`).join(''):(pickSet?`<p class="pempty">No ${esc(pickSet)} piece for this slot matches. Try another rarity or Usable at: All.</p>`:'<p class="pempty">Nothing matches. Try another name or rarity.</p>'))}
+   (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}${rq(it)>level?' hi':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&pickSfx&&pickSfx!=='-'?' of '+esc(pickSfx):''}</span>${it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&pickSfx==='-'?'<br>Random “of …” stats (none picked)':''}${it.set?`<br><span class="setn">Set: ${esc(it.set.name)} (${it.set.n} pieces)</span>`:''}${rq(it)>level?`<br><span class="red">Needs level ${rq(it)} · you're ${level}</span>`:''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)}</span></button>`).join(''):(pickSet?`<p class="pempty">No ${esc(pickSet)} piece for this slot matches. Try another rarity or Usable at: All.</p>`:'<p class="pempty">Nothing matches. Try another name or rarity.</p>'))}
 $('shBody').addEventListener('click',e=>{
   if(sheetKind==='pick'){
     if(e.target.closest('[data-premove]')){const it=gear[sheetSlot];delete gear[sheetSlot];delete enh[sheetSlot];saveGear();drawSlots();closeSheet();if(it)toast(`Removed ${it.name}.`);return}
-    const b=e.target.closest('[data-pick]');if(!b)return;const it=itemById(b.dataset.pick);if(!it)return;const keep=pendSfx;pendSfx=pickSfx||null;const k=sheetSlot;equip(it,k);pendSfx=keep;if(gear[k]?.id===it.id)closeSheet()}
+    const b=e.target.closest('[data-pick]');if(!b)return;const it=itemById(b.dataset.pick);if(!it)return;const keep=pendSfx;pendSfx=pickSfx&&pickSfx!=='-'?pickSfx:null;const k=sheetSlot;equip(it,k);pendSfx=keep;if(gear[k]?.id===it.id){if(it.rnd&&pickSfx==='-'){sfx[k]={id:it.id,ack:1};saveSfx();drawSlots()}const openN=it.rnd&&pickSfx&&pickSfx!=='-';closeSheet();if(openN){openEnh(k);setTimeout(()=>{const ni=$('shBody').querySelector('[data-esv]');if(ni)ni.focus()},50)}}}
   else if(sheetKind==='enh'){const b=e.target.closest('[data-en]');if(!b)return;const f=b.dataset.ef,id=b.dataset.en,k=sheetSlot;enh[k]=enh[k]||{};if(id)enh[k][f]=id;else delete enh[k][f];if(!Object.keys(enh[k]).length)delete enh[k];saveChar();drawSlots();drawEnh()}});
 function openAna(){sheetKind='ana';sheetSlot=null;openSheet('Build analysis');drawAna()}
 function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p class="pempty">Pick a class first.</p>';return}
