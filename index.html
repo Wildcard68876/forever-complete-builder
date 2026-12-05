@@ -82,8 +82,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <main class="layout" id="layout">
 
 <style>
-.toprow{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:16px;align-items:start}
-@media(max-width:599px){.toprow{grid-template-columns:minmax(0,11fr) minmax(0,9fr);gap:8px}.charpane,.itempane{padding:10px}.fig{display:none}.doll{grid-template-columns:auto auto;gap:6px}.slot{width:40px;height:40px}.weap{gap:6px}.charhead h2{font-size:16px}.itempane h2{font-size:16px}.ifil,.ifil2{grid-template-columns:minmax(0,1fr)!important}.statf{grid-template-columns:minmax(0,1fr) 60px 36px}.igrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));max-height:430px}.gtot{grid-template-columns:minmax(0,1fr)}}
+.toprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16px;align-items:start}
+@media(max-width:1100px) and (min-width:600px){.toprow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:599px){.toprow{grid-template-columns:minmax(0,1fr);gap:12px}.charpane,.itempane{padding:10px}.doll{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.slot{width:40px;height:40px}.weap{gap:6px}.charhead h2{font-size:16px}.itempane h2{font-size:16px}.ifil,.ifil2{grid-template-columns:minmax(0,1fr)!important}.statf{grid-template-columns:minmax(0,1fr) 60px 36px}.igrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));max-height:430px}.gtot{grid-template-columns:minmax(0,1fr)}}
 .charpane{padding:16px;container-type:inline-size}
 .charhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:12px}
 .cname{display:block;width:100%;max-width:360px;border:0;border-bottom:1px dashed transparent;background:none;padding:0 0 2px;font:700 22px/1.15 Cinzel,Georgia,serif;color:#f39ac0}
@@ -114,7 +115,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .wcap{min-height:20px;text-align:center;font-size:14px;font-weight:600;color:var(--ink);margin-top:4px}
 .dhint{text-align:center}
 .scol{display:grid;gap:8px;container-type:inline-size;align-content:start}
-.stabs{display:flex;justify-content:center;gap:18px}
+.stabs{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 18px}
 .stabs button{background:none;border:0;border-bottom:2px solid transparent;padding:6px 2px;min-height:36px;font-weight:700;font-size:16px;color:var(--dim)}
 .stabs button[aria-selected=true]{color:var(--ink);border-bottom-color:#f39ac0}
 .gs{text-align:center;font:700 30px/1.1 Cinzel,serif;color:#a970ff;text-shadow:0 2px 8px #6d2bd955}
@@ -143,7 +144,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .eqlist li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;padding:3px 2px;border-bottom:1px solid #ffffff12}
 .eqlist li span{color:var(--dim)}.eqlist li em{font-style:normal;color:var(--dim)}
 .itile.no{opacity:.4}
-@media(max-width:599px){.charpane{padding:10px}.cname{font-size:17px}.csub{font-size:14px}.doll{grid-template-columns:auto auto;gap:5px}.slot{width:38px;height:38px}.slot svg{width:22px;height:22px}.il{min-width:16px;font-size:12px}.weap{gap:4px}.srow{font-size:13px;padding:2px 1px}.ssec h4{font-size:13px}.gs{font-size:24px}.stabs{gap:10px}.stabs button{font-size:13px}.eqlist li{grid-template-columns:minmax(0,1fr) auto}.eqlist li span{grid-column:1/-1;font-size:12px}}
+@media(max-width:599px){.charpane{padding:10px}.cname{font-size:17px}.csub{font-size:14px}.doll{grid-template-columns:auto minmax(0,1fr) auto;gap:5px}.slot{width:38px;height:38px}.slot svg{width:22px;height:22px}.il{min-width:16px;font-size:12px}.weap{gap:4px}.srow{font-size:13px;padding:2px 1px}.ssec h4{font-size:13px}.gs{font-size:24px}.stabs{gap:10px}.stabs button{font-size:13px}.eqlist li{grid-template-columns:minmax(0,1fr) auto}.eqlist li span{grid-column:1/-1;font-size:12px}}
 .q0{color:#9d9d9d}.q1{color:#fff}.q2{color:#1eff00}.q3{color:#4a9eff}.q4{color:#b35cff}.q5{color:#ff8000}
 .qb0{border-color:#9d9d9d!important}.qb1{border-color:#ddd!important}.qb2{border-color:#1eff00!important}.qb3{border-color:#0070dd!important}.qb4{border-color:#a335ee!important}.qb5{border-color:#ff8000!important}
 </style>
@@ -161,7 +162,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
       </div>
       <div class="weap" id="slotsB"></div>
       <div class="wcap" id="wcap"></div>
-      <p class="empty dhint" id="gEmpty">Tap a slot to pick gear for it, and the + beside it for enchants. You can also drag items from the item search.</p>
+      <p class="empty dhint" id="gEmpty">Tap a slot to pick gear for it, and Enhancements beside it for enchants and more.</p>
     </div>
     <div class="scol">
       <div class="stabs" role="tablist"><button role="tab" data-stab="char" aria-selected="true">Character</button><button role="tab" data-stab="eq" aria-selected="false">Equipment</button><button role="tab" data-stab="titles" aria-selected="false">Titles</button></div>
@@ -200,7 +201,15 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .iempty{grid-column:1/-1;color:var(--dim);font-size:15px;margin:6px 0}
 .ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.05);opacity:.92}
 </style>
-<section class="card itempane" aria-label="Item search">
+<section class="card bpane" aria-label="Buffs and consumables">
+  <h2>Buffs &amp; consumables</h2>
+  <div class="bcols">
+    <div><h3>Racial</h3><div id="bRacial"></div><div id="bSelf" hidden></div></div>
+    <div><h3>Buffs</h3><p class="bnote">Add buffs from others and your own self-buffs, then pick each one's rank. The level shown is when that rank becomes available.</p><div class="field srch"><input id="bSearch" type="search" placeholder="Search buffs, e.g. fortitude or stamina…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="bSug" aria-expanded="false" aria-label="Search buffs"><ul class="sug" id="bSug" role="listbox" hidden></ul></div><ul class="clist" id="bList"></ul><div id="bGroup" hidden></div></div>
+    <div><h3>Consumables</h3><p class="bnote">Flasks, elixirs, food, scrolls and more. Only one food and one flask count at a time.</p><div class="field srch"><input id="cSearch" type="search" placeholder="Search consumables…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cSug" aria-expanded="false" aria-label="Search consumables"><ul class="sug" id="cSug" role="listbox" hidden></ul></div><ul class="clist" id="cList"></ul></div>
+  </div>
+</section>
+<section class="card itempane" aria-label="Item search" hidden>
   <h2>Item search</h2>
   <div class="ifil">
     <div class="field">Item level<div class="irange"><select id="pkMin" aria-label="Lowest item level"></select><span>to</span><select id="pkMax" aria-label="Highest item level"></select></div></div>
@@ -220,14 +229,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 </section>
 </div>
 
-<section class="card bpane" aria-label="Buffs and consumables">
-  <h2>Buffs &amp; consumables</h2>
-  <div class="bcols">
-    <div><h3>Racial</h3><div id="bRacial"></div><div id="bSelf" hidden></div></div>
-    <div><h3>Buffs</h3><p class="bnote">Add buffs from others and your own self-buffs, then pick each one's rank. The level shown is when that rank becomes available.</p><div class="field srch"><input id="bSearch" type="search" placeholder="Search buffs, e.g. fortitude or stamina…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="bSug" aria-expanded="false" aria-label="Search buffs"><ul class="sug" id="bSug" role="listbox" hidden></ul></div><ul class="clist" id="bList"></ul><div id="bGroup" hidden></div></div>
-    <div><h3>Consumables</h3><p class="bnote">Flasks, elixirs, food, scrolls and more. Only one food and one flask count at a time.</p><div class="field srch"><input id="cSearch" type="search" placeholder="Search consumables…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cSug" aria-expanded="false" aria-label="Search consumables"><ul class="sug" id="cSug" role="listbox" hidden></ul></div><ul class="clist" id="cList"></ul></div>
-  </div>
-</section>
+
 
 <style>
 .talpane{display:grid;gap:14px;align-content:start}
@@ -348,8 +350,14 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .cmbox{position:absolute;z-index:45;top:calc(100% + 6px);left:0;width:min(330px,90vw);display:grid;gap:8px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1424fa;box-shadow:0 10px 28px #000b}
 .cmbox textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid var(--line);background:#0b1322;color:var(--ink);font-size:14px;padding:6px}
 .cmbox p{margin:0;font-size:12px;color:var(--dim)}.cmbox .row{display:flex;gap:6px;flex-wrap:wrap}
-.enb{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);background:#13203a;color:var(--dim);padding:0;font:700 15px/1 "Source Sans 3",sans-serif;display:grid;place-items:center}
-.enb:hover{border-color:var(--gold);color:var(--gold2)}.enb.on{border-color:#1eff00;color:#1eff00;box-shadow:0 0 6px #1eff0066}.enb:disabled{opacity:.3}
+.enb{flex:none;order:-1;display:inline-flex;align-items:center;gap:4px;min-height:30px;padding:3px 9px 3px 7px;border-radius:7px;border:1px solid #d4a73c;background:linear-gradient(180deg,#3d3214,#1d180a);color:#f3cf6a;font:700 12px/1.1 "Source Sans 3",sans-serif;white-space:nowrap;box-shadow:0 0 0 1px #0008,0 0 10px #d4a73c55,inset 0 1px 0 #ffe9a655;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.enb svg{width:13px;height:13px;flex:none}
+.enb:hover:not(:disabled){box-shadow:0 0 0 1px #0008,0 0 16px #f3cf6aaa,inset 0 1px 0 #ffe9a688;transform:translateY(-1px)}
+.enb.on{border-color:#1eff00;color:#b8ffb0;background:linear-gradient(180deg,#14351a,#0a1d0d);box-shadow:0 0 0 1px #0008,0 0 12px #1eff0066,inset 0 1px 0 #b8ffb055}
+.enb:disabled{opacity:.35;box-shadow:none;cursor:default;filter:grayscale(.6)}
+.weap .enb{order:9;margin-top:2px}
+.enb .ls{display:none}
+@media(max-width:599px){.enb .lf{display:none}.enb .ls{display:inline}.weap .sw:first-child{flex-direction:column}.weap .sw:first-child .il{order:0}.weap{gap:6px}.slots .sw{flex-wrap:wrap;justify-content:center;max-width:64px;gap:2px}.slots .sw .enb{order:9;width:100%;justify-content:center;min-height:22px;padding:2px 3px;font-size:9.5px;gap:2px}.slots .sw .enb svg{width:9px;height:9px}.weap .enb{min-height:22px;padding:2px 4px;font-size:9.5px}.weap .enb svg{width:9px;height:9px}}
 .slot .edot{position:absolute;right:2px;bottom:2px;width:8px;height:8px;border-radius:50%;background:#1eff00;box-shadow:0 0 4px #1eff00}
 .sheet{position:fixed;inset:0;z-index:80;background:#02060ecc;display:grid;place-items:center;padding:16px}
 .shbox{width:min(640px,100%);max-height:min(86vh,820px);display:grid;grid-template-rows:auto minmax(0,1fr);border-radius:12px;border:1px solid var(--line);background:#0b1424;box-shadow:0 20px 60px #000c}
@@ -366,9 +374,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .eh{font-size:15px;margin:4px 0 0;color:var(--gold2);font-family:Cinzel,serif}
 .pempty{color:var(--dim);font-size:14px;margin:4px 0}
 @media(max-width:599px){.sheet{place-items:end stretch;padding:0}.shbox{width:100%;max-height:88vh;border-radius:14px 14px 0 0}.shctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shctl input{grid-column:1/-1}.dl{max-width:96px}.prow{grid-template-columns:36px minmax(0,1fr) auto;gap:8px}.prow .pi{width:36px;height:36px}}
-.bpane{padding:16px;display:grid;gap:12px}.bpane h2{font-size:20px}
-.bcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
-@media(max-width:900px){.bcols{grid-template-columns:minmax(0,1fr)}}
+.bpane{padding:16px;display:grid;gap:12px;align-content:start;container-type:inline-size}.bpane h2{font-size:20px}
+.bcols{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-items:start}
+@container (min-width:820px){.bcols{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .bcols h3{font-size:16px;margin-bottom:6px}.bnote{margin:0 0 6px;font-size:12px;color:var(--dim)}
 .brow{display:grid;grid-template-columns:auto 28px minmax(0,1fr) auto;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid #ffffff10;font-size:14px}
 .brow input[type=checkbox]{width:20px;height:20px;accent-color:var(--gold)}
@@ -502,7 +510,7 @@ function drawHead(){if(!C)return;$('charTitle').innerHTML=`Level <span class="lv
 let wHover=null;
 function drawWcap(){const it=gear[wHover||'Main hand']||(!wHover&&gear['Off hand']);$('wcap').textContent=it?`${it.name}${it.dmg?` (${it.dmg[0]}-${it.dmg[1]})`:''}`:''}
 const slotIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
-const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhance ${n}" title="Enchants and more for ${n}">+</button>`:''}</div>`;
+const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z" fill="currentColor"/></svg><span class="lf">Enhancements</span><span class="ls">Enhance</span></button>`:''}</div>`;
 $('slotsL').innerHTML=SLOTS_L.map(slotHtml).join('');$('slotsR').innerHTML=SLOTS_R.map(slotHtml).join('');$('slotsB').innerHTML=SLOTS_B.map(slotHtml).join('');
 
 let D=null,C=null,cur=0,level=60,ranks=[[],[],[]],order=[],undo=[],sel=null,race='',filterAll=false;
@@ -924,9 +932,9 @@ function drawBuffs(){
     rows.push(`<li><span class="bi" style="${bIco(b)}"></span><span>${esc(b.name)}<small>${esc(statSum(r.st,6))} · ${esc(b.cls)}</small>${b.ranks.length>1?`<select class="rsel" data-gbl="${esc(b.name)}" aria-label="${esc(b.name)} rank">${b.ranks.map((x,i)=>`<option value="${x.lvl}"${x.lvl===r.lvl?' selected':''}>Rank ${i+1} (level ${x.lvl})</option>`).join('')}</select>`:''}</span><button data-brm="g" data-bn="${esc(b.name)}" aria-label="Remove ${esc(b.name)}">×</button></li>`)}
   for(const b of ENH.self){if(b.cls!==C.name||ssel[b.name]==null)continue;const av=b.ranks.filter(x=>x.lvl<=level);if(!av.length)continue;const r=rankAt(b,Math.min(ssel[b.name],level))||av[av.length-1];
     rows.push(`<li><span class="bi" style="${bIco(b)}"></span><span>${esc(b.name)}<small>${esc(statSum(r.st,6))} · your spell</small>${av.length>1?`<select class="rsel" data-sbl="${esc(b.name)}" aria-label="${esc(b.name)} rank">${av.map((x,i)=>`<option value="${x.lvl}"${x.lvl===r.lvl?' selected':''}>Rank ${i+1} (level ${x.lvl})</option>`).join('')}</select>`:''}</span><button data-brm="s" data-bn="${esc(b.name)}" aria-label="Remove ${esc(b.name)}">×</button></li>`)}
-  $('bList').innerHTML=rows.join('')||'<li style="border:0;color:var(--dim)">No buffs added.</li>';
+  $('bList').innerHTML=rows.join('')||'<li style="border:0;color:var(--dim);display:block">No buffs added.</li>';
   $('cList').innerHTML=csel.map(id=>{const c=ENH.cons.find(x=>x.id===id);if(!c)return '';const lo=rq(c)>level;
-    return `<li><span class="bi" style="${bIco(c)}"></span><span class="q${c.q|0}">${esc(c.name)}<small${lo?' style="color:#ff5050"':''}>${lo?`Needs level ${rq(c)}`:esc(statSum(c.st,6))} · ${esc(c.k)}</small></span><button data-crm="${esc(id)}" aria-label="Remove ${esc(c.name)}">×</button></li>`}).join('')||'<li style="border:0;color:var(--dim)">None added.</li>'}
+    return `<li><span class="bi" style="${bIco(c)}"></span><span class="q${c.q|0}">${esc(c.name)}<small${lo?' style="color:#ff5050"':''}>${lo?`Needs level ${rq(c)}`:esc(statSum(c.st,6))} · ${esc(c.k)}</small></span><button data-crm="${esc(id)}" aria-label="Remove ${esc(c.name)}">×</button></li>`}).join('')||'<li style="border:0;color:var(--dim);display:block">None added.</li>'}
 function afterBuff(){saveChar();drawBuffs();drawStats()}
 document.querySelector('.bpane').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.gb){const n=t.dataset.gb;if(t.checked){const b=ENH.buffs.find(x=>x.name===n);EXCL.forEach(g=>{if(g.includes(n))g.forEach(o=>{if(o!==n)delete bsel[o]})});bsel[n]=b.ranks[b.ranks.length-1].lvl}else delete bsel[n];afterBuff()}
