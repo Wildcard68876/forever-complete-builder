@@ -396,7 +396,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .cko{display:inline-flex;align-items:center;gap:2px;margin-right:8px;max-width:100%}.cko .rchk{white-space:normal}.rchk input{flex:none}.cko .rchk{margin-left:0!important}
 .cmb .field>span{display:inline-flex;align-items:center;gap:4px}
 .rsrc{margin:0;font-size:12px;color:var(--dim)}.rsrc a{color:#8fc1ff}
-.ribempty{color:var(--dim);font-size:14px;margin:0}
+.ribempty{color:var(--dim);font-size:14px;margin:0;line-height:1.45}.ribempty b{color:var(--ink)}.ribempty ol{margin:6px 0 0;padding-left:20px;display:grid;gap:3px}.ribempty i{color:#9be3a3;font-style:normal}
 .sug{position:absolute;left:0;right:0;top:100%;z-index:40;margin:4px 0 0;padding:4px;list-style:none;background:#0b1424fa;border:1px solid var(--line);border-radius:8px;max-height:340px;overflow:auto;box-shadow:0 10px 28px #000b;font-size:14px;color:var(--ink)}
 .sug li{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;min-height:42px}
 .sug li[aria-selected=true],.sug li:hover{background:#22304d}
@@ -442,7 +442,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 
 <section class="card brib" aria-label="Active buffs and consumables">
   <h2>Active buffs &amp; consumables</h2>
-  <p class="bnote">What each one actually adds to your character right now, after talents, Kings and everything else are counted.</p>
+  <p class="bnote"><b>Buffs</b> are temporary boosts from spells, cast by you or other players (like Arcane Intellect or Blessing of Kings). <b>Consumables</b> are items you use up, like food, potions, elixirs and scrolls. Pick the ones you would have in game and each shows here with exactly what it adds to your stats, after your talents and other buffs are counted.</p>
   <div class="ribl" id="bRib"></div>
 </section>
 <section class="card rot" id="rotBox" aria-label="Starter rotation"></section>
@@ -756,7 +756,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <div id="bSelf" hidden></div></div>
   <div id="bCampCol" hidden></div>
   <div id="bWorldCol" hidden></div>
-  <div id="bConsCol"><div><p class="bnote">Flasks, elixirs, food, scrolls and more. Only one food and one flask count at a time.</p><div class="field srch"><input id="cSearch" type="search" placeholder="Search consumables…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cSug" aria-expanded="false" aria-label="Search consumables"><ul class="sug" id="cSug" role="listbox" hidden></ul></div><ul class="clist" id="cList"></ul></div>
+  <div id="bConsCol"><div><p class="bnote">Items you eat, drink or use for a temporary boost: flasks, elixirs, food, scrolls and more. Add what you would use and see what each adds. Like in game, only one food buff and one flask count at a time.</p><div class="field srch"><input id="cSearch" type="search" placeholder="Search consumables…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cSug" aria-expanded="false" aria-label="Search consumables"><ul class="sug" id="cSug" role="listbox" hidden></ul></div><ul class="clist" id="cList"></ul></div>
   </div>
 </div></div></div>
 <div class="tip" id="tip" hidden role="tooltip"></div>
@@ -1600,7 +1600,7 @@ function drawBuffs(){
   {const mine=ENH.self.filter(b=>b.cls===C.name).map(b=>b.name),team=[...new Set(ENH.buffs.filter(b=>bsel[b.name]!=null).map(b=>b.cls))];
    $('bModeNote').innerHTML=bMode==='self'?(mine.length?`Spells you cast on yourself as a ${esc(C.name)}: ${esc(mine.join(', '))}.`:`${esc(C.name)}s have no self buffs that change these stats.`):
      bMode==='others'?`Buffs other players cast on you. Building a team? Add what your group can give.${team.length?` <b>Classes you're counting on:</b> ${esc(team.join(', '))}.`:''}`:
-     'Add your own self buffs and buffs from others, then pick each one\'s rank. The level shown is when that rank becomes available.';
+     'Buffs are temporary boosts from spells. <b>Self buffs</b> are ones your own class casts; <b>From others</b> are ones other players cast on you. Add the ones you would have, then pick each one\'s rank: higher ranks are stronger and unlock at the level shown.';
    document.querySelectorAll('[data-bmode]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.bmode===bMode)))}
   $('cList').innerHTML=csel.map(id=>{const c=ENH.cons.find(x=>x.id===id);if(!c)return '';const lo=rq(c)>level;
     return `<li><span class="bi" style="${bIco(c)}"></span><span class="q${c.q|0}">${esc(c.name)}<small${lo?' style="color:#ff5050"':''}>${lo?`Needs level ${rq(c)}`:esc(statSum(c.st,6))} · ${esc(c.k)}</small></span><button data-crm="${esc(id)}" aria-label="Remove ${esc(c.name)}">×</button></li>`}).join('')||'<li style="border:0;color:var(--dim);display:block">None added.</li>'}
@@ -1656,7 +1656,7 @@ function activeList(){const L=[];if(!ENH||!C)return L;
   return L}
 function drawRib(){if(!C||!ENH)return;const now=snapStats(),L=activeList();{const r=$('bReset');if(r){r.hidden=!L.length;r.textContent=`↺ Reset all buffs & consumables (${L.length})`}}
   $('bRib').innerHTML=L.length?L.map(x=>{const df=x.low?null:statDiff(now,without(x.rm));
-    return `<div class="ribi${x.kind==='c'?' cons':x.kind==='f'?' campi':x.kind==='w'?' wbi':''}">${x.world?'<span class="bi cico wico">✦</span>':x.fire?'<span class="bi cico">🔥</span>':`<span class="bi" style="${x.ico}"></span>`}<div><div class="rn"><span${x.q!=null?` class="q${x.q|0}"`:''}>${esc(x.name)}</span><small>${esc(x.sub)}</small></div><div class="rr">${x.low?`<span style="color:#ff5050">Needs level ${x.low}</span>`:diffHtml(df)}</div></div></div>`}).join(''):'<p class="ribempty">Nothing added yet. Use the Buffs and Consumables buttons under your character.</p>';
+    return `<div class="ribi${x.kind==='c'?' cons':x.kind==='f'?' campi':x.kind==='w'?' wbi':''}">${x.world?'<span class="bi cico wico">✦</span>':x.fire?'<span class="bi cico">🔥</span>':`<span class="bi" style="${x.ico}"></span>`}<div><div class="rn"><span${x.q!=null?` class="q${x.q|0}"`:''}>${esc(x.name)}</span><small>${esc(x.sub)}</small></div><div class="rr">${x.low?`<span style="color:#ff5050">Needs level ${x.low}</span>`:diffHtml(df)}</div></div></div>`}).join(''):'<div class="ribempty"><b>Select buffs and other boosts to see their values.</b><ol><li>Under your character, press <b>Buffs</b>, <b>Consumables</b>, <b>Campfire</b> or <b>World buffs</b>.</li><li>Add the ones you would have in game. For buffs, pick the rank too: higher ranks are stronger and unlock at higher levels.</li><li>Each one shows up here with what it adds, for example <i>+15 Intellect</i> or <i>+1% crit chance</i>, and your stats update to match.</li></ol></div>';
   for(const [kind,btn,tip,cnt,lab] of [['b','openBuffs','buffsTip','buffsCnt','Buffs'],['c','openCons','consTip','consCnt','Consumables'],['f','openCamp','campTip','campCnt','Campfire'],['w','openWorld','worldTip','worldCnt','World buffs']]){const my=L.filter(x=>x.kind===kind);
     $(btn).classList.toggle('on',my.length>0);$(cnt).textContent=my.length||'';
     if(!my.length){$(tip).innerHTML=`<b>${lab}</b><span class="tn">None selected. Click to add ${kind==='c'?'flasks, elixirs, food and more':kind==='f'?'campfire objects like the Fish Bowl or Enchanted Lute':kind==='w'?'Dire Maul tribute buffs, Sayge fortunes and more':'buffs from others and your own spells'}.</span>`;continue}
