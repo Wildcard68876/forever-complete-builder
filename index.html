@@ -82,8 +82,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <main class="layout" id="layout">
 
 <style>
-.toprow{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px);gap:16px;align-items:start}
-@media(max-width:1100px) and (min-width:600px){.toprow{grid-template-columns:minmax(0,1fr)}}
+.toprow{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:599px){.toprow{grid-template-columns:minmax(0,1fr);gap:12px}.charpane,.itempane{padding:10px}.doll{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.slot{width:40px;height:40px}.weap{gap:6px}.charhead h2{font-size:16px}.itempane h2{font-size:16px}.ifil,.ifil2{grid-template-columns:minmax(0,1fr)!important}.statf{grid-template-columns:minmax(0,1fr) 60px 36px}.igrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));max-height:430px}.gtot{grid-template-columns:minmax(0,1fr)}}
 .charpane{padding:16px;container-type:inline-size}
 .charhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:12px}
@@ -201,14 +200,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .iempty{grid-column:1/-1;color:var(--dim);font-size:15px;margin:6px 0}
 .ghost{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-60%) scale(1.05);opacity:.92}
 </style>
-<section class="card bpane" aria-label="Buffs and consumables">
-  <h2>Buffs &amp; consumables</h2>
-  <div class="bcols">
-    <div><h3>Racial</h3><div id="bRacial"></div><div id="bSelf" hidden></div></div>
-    <div><h3>Buffs</h3><p class="bnote">Add buffs from others and your own self-buffs, then pick each one's rank. The level shown is when that rank becomes available.</p><div class="field srch"><input id="bSearch" type="search" placeholder="Search buffs, e.g. fortitude or stamina…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="bSug" aria-expanded="false" aria-label="Search buffs"><ul class="sug" id="bSug" role="listbox" hidden></ul></div><ul class="clist" id="bList"></ul><div id="bGroup" hidden></div></div>
-    <div><h3>Consumables</h3><p class="bnote">Flasks, elixirs, food, scrolls and more. Only one food and one flask count at a time.</p><div class="field srch"><input id="cSearch" type="search" placeholder="Search consumables…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cSug" aria-expanded="false" aria-label="Search consumables"><ul class="sug" id="cSug" role="listbox" hidden></ul></div><ul class="clist" id="cList"></ul></div>
-  </div>
-</section>
+
 <section class="card itempane" aria-label="Item search" hidden>
   <h2>Item search</h2>
   <div class="ifil">
@@ -228,6 +220,15 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <div class="igrid" id="igrid"></div>
 </section>
 </div>
+
+<section class="card bpane" aria-label="Buffs and consumables">
+  <h2>Buffs &amp; consumables</h2>
+  <div class="bcols">
+    <div><h3>Racial</h3><div id="bRacial"></div><div id="bSelf" hidden></div></div>
+    <div><h3>Buffs</h3><p class="bnote">Add buffs from others and your own self-buffs, then pick each one's rank. The level shown is when that rank becomes available.</p><div class="field srch"><input id="bSearch" type="search" placeholder="Search buffs, e.g. fortitude or stamina…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="bSug" aria-expanded="false" aria-label="Search buffs"><ul class="sug" id="bSug" role="listbox" hidden></ul></div><ul class="clist" id="bList"></ul><div id="bGroup" hidden></div></div>
+    <div><h3>Consumables</h3><p class="bnote">Flasks, elixirs, food, scrolls and more. Only one food and one flask count at a time.</p><div class="field srch"><input id="cSearch" type="search" placeholder="Search consumables…" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-controls="cSug" aria-expanded="false" aria-label="Search consumables"><ul class="sug" id="cSug" role="listbox" hidden></ul></div><ul class="clist" id="cList"></ul></div>
+  </div>
+</section>
 
 
 
