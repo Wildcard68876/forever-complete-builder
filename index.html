@@ -1196,7 +1196,7 @@ function importGame(txt){const L=String(txt||'').replace(/\r/g,'').split('\n').m
   drawStats();return {cls:cl.name,lv,tp,ni,miss,noItem,noEnch}}
 function openGameImport(){sheetKind='game';sheetSlot=null;openSheet('Import from the game');
   $('shBody').innerHTML=`<div class="gimp">
-   <ol class="gsteps"><li><b>Get the addon</b> (one time): <a class="btn" href="FCBExport.zip" download>Download FCBExport.zip</a><br><small>Unzip it into <code>World of Warcraft\\_forever_\\Interface\\AddOns</code> with the game closed, so you have an <code>FCBExport</code> folder there.</small></li>
+   <ol class="gsteps"><li><b>Get the addon</b> (one time): <a class="btn" href="https://forever-complete-builder.vercel.app/FCBExport.zip" download target="_blank" rel="noopener">Download FCBExport.zip</a><br><small>Unzip it into <code>World of Warcraft\\_forever_\\Interface\\AddOns</code> with the game closed, so you have an <code>FCBExport</code> folder there.</small></li>
    <li><b>In game, out of combat,</b> type <code>/fcb</code>. A window opens with your character already selected.</li>
    <li>Press <b>Ctrl+C</b>, come back here, click the box below and press <b>Ctrl+V</b>.</li></ol>
    <textarea id="gameTxt" rows="7" placeholder="Paste the text from /fcb here" spellcheck="false"></textarea>
