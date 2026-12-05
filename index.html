@@ -129,7 +129,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .arec{display:grid;gap:4px;padding:8px;border-radius:10px;border:1px solid var(--line);background:#0b1322}
 .arh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.arh .aslot{display:inline;font-size:12px;color:var(--gold2)}.awhy{font-size:12.5px;color:#f5e3a0}
 .prow.atop{border-color:#f5c51888;background:#1a1a12}
-.alab{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;letter-spacing:.04em}.alab.r{color:#7fd4ff}.alab.d{color:#ff9f5a}
+.alab{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;letter-spacing:.04em}.alab.r{color:#7fd4ff}.alab.d{color:#ff9f5a}.alab.s{color:#c9a0ff}
+.prow.asoonr{border-color:#a335ee77;border-style:dashed}
+.ahow.s{color:#d9c2ff}.aold{color:#f5a623}
 .prow.adunr{border-color:#ff9f5a88}
 .ahow.d{color:#ffc79a}
 .prow.arecr{border-color:#4aa3ff88}
@@ -654,6 +656,7 @@ const rq=it=>it.req??Math.min(60,Math.max(0,(it.ilvl||0)-5));
 const cls=()=>C?CL[C.name.toLowerCase()]||CL[C.slug]:null;
 const armorFor=cl=>cl.arm[level>=40?1:0];
 function wkey(it){const s=it.sub||'';if(/^(Axe|Sword|Mace)$/.test(s))return s+(it.slot==='Two-hand'?'2':'1');if(s==='Fist Weapon')return 'Fist';if(!s||s==='Fishing Pole')return null;return s}
+function canUseAt(it,k,lv){const o=level;level=lv;try{return canUse(it,k)}finally{level=o}}
 function canUse(it,k){const cl=cls();if(!cl)return true;
   if(it.cls&&it.cls.length&&!it.cls.includes(C.name.toLowerCase()))return false;
   if(it.type==='Shield')return !!cl.block;
@@ -844,9 +847,9 @@ let sugOn=false;try{sugOn=localStorage.getItem('ft.sugOn')==='1'}catch{}
 function setSug(on){sugOn=!!on;try{localStorage.setItem('ft.sugOn',sugOn?'1':'0')}catch{}drawSlots();if(sheetKind==='ana')drawAna()}
 function findUpgrades(){
   ups={};offs={};AN=analyze();const cl=cls();if(!sugOn||!cl||!ITEMS.length||!AN)return;
-  const pool=ITEMS.filter(it=>!it.rnd&&rq(it)<=level&&(it.q??0)>=2);
+  const pool=ITEMS.filter(it=>!it.rnd&&rq(it)<=Math.min(60,level+2)&&(it.q??0)>=2);
   const taken=new Set(Object.values(gear).map(i=>i.id));
-  const cands=(k,ex,no2h)=>{const L=[];for(const it of pool){if(!accepts(k,it)||!canUse(it,k)||ex.has(it.id))continue;
+  const cands=(k,ex,no2h,soon)=>{const L=[];for(const it of pool){if(!soon&&rq(it)>level)continue;if(!accepts(k,it)||(soon?!canUseAt(it,k,rq(it)):!canUse(it,k))||ex.has(it.id))continue;
       if(ARMOR_SLOTS.includes(k)&&it.type!==armorFor(cl))continue;
       if(k==='Main hand'&&it.slot==='Two-hand'&&(no2h||(cl.block&&AN.spec.f==='Tanking')))continue;
       const sc=fitScore(it,AN,k);if(sc>0)L.push([it,sc])}
@@ -862,7 +865,7 @@ function findUpgrades(){
       if(one.length&&oh.length&&one[0][1]+oh[0][1]>L[0][1])L=one}
     const best=L[0];if(k==='Main hand')mhBest=best[0];used.add(best[0].id);
     const cs=cw?fitScore(cw,AN,k):0;
-    const opts=TIERS.map(t=>{const f=L.find(([it])=>t.t(it));return f?{tier:t,it:f[0],sc:f[1]}:null}).filter(Boolean);
+    const opts=TIERS.map(t=>{const f=L.find(([it])=>t.t(it)&&(level<15||rq(it)>=level-5))||L.find(([it])=>t.t(it));return f?{tier:t,it:f[0],sc:f[1]}:null}).filter(Boolean);
     const easy=opts[0]?.sc||best[1];
     // only suggest when the slot is empty, the item is low level, its stats don't suit the build, or it is clearly weak
     let why=null;
@@ -871,11 +874,13 @@ function findUpgrades(){
     else if(level>=15&&rq(cur)<=level-10)why=`Your ${cw.name} is a level ${rq(cur)} item, and you're level ${level}.`;
     else if(cs<easy*.5)why=`Your ${cw.name} has little of what this build wants.`;
     if(!why||best[0].id===cur?.id||best[1]<=cs*1.05+.5)continue;
-    let rec=null;{const bg=best[1]-cs;for(const [it,sc] of L){const g=sc-cs;if(g<=0||sc<cs*1.15||g<bg*.35)continue;const ef=effortOf(it),v=g/ef.e;if(!rec||v>rec.v)rec={it,sc,v,how:ef.how}}}
-    let dun=null;for(const [it,sc] of L){if(!it.src||it.srcp==null||it.srcp<20||(it.q??0)>3||sc<cs*1.15)continue;if(!dun||sc>dun.sc){const n=Math.max(1,Math.round(100/it.srcp));dun={it,sc,how:`Drops from ${it.src} (${Math.round(it.srcp)}% chance, about ${n} run${n===1?'':'s'} on average)`}}}
+    const fresh=it=>level<15||rq(it)>=level-5;
+    let rec=null;{const bg=best[1]-cs;for(const [it,sc] of L){if(!fresh(it))continue;const g=sc-cs;if(g<=0||sc<cs*1.15||g<bg*.35)continue;const ef=effortOf(it),v=g/ef.e;if(!rec||v>rec.v)rec={it,sc,v,how:ef.how}}}
+    let dun=null;for(const [it,sc] of L){if(!fresh(it))continue;if(!it.src||it.srcp==null||it.srcp<20||(it.q??0)>3||sc<cs*1.15)continue;if(!dun||sc>dun.sc){const n=Math.max(1,Math.round(100/it.srcp));dun={it,sc,how:`Drops from ${it.src} (${Math.round(it.srcp)}% chance, about ${n} run${n===1?'':'s'} on average)`}}}
     if(dun&&rec&&dun.sc<=rec.sc&&dun.it.id!==rec.it.id)dun=null;
-    const seen=new Set([best[0].id,rec?.it.id,dun?.it.id]);
-    ups[k]={it:best[0],sc:best[1],cs,why,rec,dun,opts:opts.filter(o=>!seen.has(o.it.id)&&o.sc>cs*1.05)}}}
+    let soon=null;if(level<60){const S=cands(k,ex,k==='Main hand'&&L[0][0].slot!=='Two-hand',true).filter(([it])=>rq(it)>level);if(S.length&&S[0][1]>Math.max(best[1],cs)*1.1){const n=rq(S[0][0])-level;soon={it:S[0][0],sc:S[0][1],how:`Usable at level ${rq(S[0][0])}, ${n} level${n===1?'':'s'} away. If it takes a while to get, you'll be ready for it when it drops.`}}}
+    const seen=new Set([best[0].id,rec?.it.id,dun?.it.id,soon?.it.id]);
+    ups[k]={it:best[0],sc:best[1],cs,why,rec,dun,soon,opts:opts.filter(o=>!seen.has(o.it.id)&&o.sc>cs*1.05)}}}
 
 function drawHead(){if(!C)return;$('cname').style.setProperty('--cc',C.color);$('charTitle').innerHTML=`Level <span class="lv">${level}</span> <span style="color:${esc(C.color)}">${esc(C.name)}</span>`}
 let wHover=null;
@@ -1750,7 +1755,7 @@ $('shBody').addEventListener('click',e=>{
     const b=e.target.closest('[data-pick]');if(!b)return;const it=itemById(b.dataset.pick);if(!it)return;const keep=pendSfx;pendSfx=pickSfx&&pickSfx!=='-'?pickSfx:null;const k=sheetSlot;equip(it,k);pendSfx=keep;if(gear[k]?.id===it.id){if(it.rnd&&pickSfx==='-'){sfx[k]={id:it.id,ack:1};saveSfx();drawSlots()}const openN=it.rnd&&pickSfx&&pickSfx!=='-';closeSheet();if(openN){openEnh(k);setTimeout(()=>{const ni=$('shBody').querySelector('[data-esv]');if(ni)ni.focus()},50)}}}
   else if(sheetKind==='enh'){const b=e.target.closest('[data-en]');if(!b)return;const f=b.dataset.ef,id=b.dataset.en,k=sheetSlot;enh[k]=enh[k]||{};if(id)enh[k][f]=id;else delete enh[k][f];if(!Object.keys(enh[k]).length)delete enh[k];saveChar();drawSlots();drawEnh()}});
 function anaPicks(u){const L=[],add=(it,sc,f)=>{let o=L.find(x=>x.it.id===it.id);if(!o){o={tier:tierOf(it),it,sc};L.push(o)}Object.assign(o,f)};
-  add(u.it,u.sc,{top:1});if(u.rec)add(u.rec.it,u.rec.sc,{rec:u.rec});if(u.dun)add(u.dun.it,u.dun.sc,{dun:u.dun});u.opts.forEach(o=>add(o.it,o.sc,{}));return L}
+  add(u.it,u.sc,{top:1});if(u.rec)add(u.rec.it,u.rec.sc,{rec:u.rec});if(u.dun)add(u.dun.it,u.dun.sc,{dun:u.dun});[...u.opts].sort((a,b)=>rq(b.it)-rq(a.it)).forEach(o=>add(o.it,o.sc,{}));if(u.soon)add(u.soon.it,u.soon.sc,{soon:u.soon});return L}
 function openAna(){sheetKind='ana';sheetSlot=null;openSheet('Build analysis');drawAna()}
 function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p class="pempty">Pick a class first.</p>';return}
   if(!sugOn){$('shBody').innerHTML=`<div class="ana aask"><svg viewBox="0 0 24 24" aria-hidden="true" width="44" height="44"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><h4 class="eh" style="margin:0">Want gear suggestions?</h4><p style="margin:0">I can read your talents (${esc(A.noTal?'none spent yet':C.trees.map((t,i)=>A.pts[i]+' '+t.name).join(' · '))}) and point out slots that are empty, low level, or have stats your build doesn't use, with a best-now pick and easier options. Your talents are never changed.</p><p class="bnote" style="margin:0">You can turn this off any time with the Suggestions switch next to the triangle.</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-sugon="1">Yes, turn on suggestions</button><button class="btn" data-sugno="1">Not now</button></div></div>`;return}
@@ -1768,7 +1773,7 @@ function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p cl
    <h4 class="eh" style="margin:0">Suggested gear ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length} slot${rows.length===1?'':'s'})</span>`:''}</h4>
    <p class="bnote" style="margin:0">Only slots that are empty, low level for you, or have stats this build doesn't want. Each shows the best item at your level, then easier options. Difficulty is a guess from rarity.</p>
    ${rows.length?rows.map(([k,u])=>`<div class="arec"><div class="arh"><span class="aslot">${esc(k)}</span><span class="awhy">${esc(u.why)}</span></div>
-     ${anaPicks(u).map(o=>`<div class="prow${o.top?' atop':''}${o.rec?' arecr':''}${o.dun&&!o.rec?' adunr':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest" title="The strongest item you can use at your level for this talent tree and its rotation, no matter how hard it is to get.">★ Best available</span>':''}${o.dun?'<span class="alab d" title="For when you don\'t mind running a dungeon two or three times, even with its quests already turned in. Picks the strongest drop with a good drop chance.">⚔ Dungeon run</span>':''}${o.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time. Skips items that barely help, like a long quest chain for a tiny gain.">♦ Recommended</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${o.rec?`<span class="ahow">${esc(o.rec.how)}</span><br>`:''}${o.dun&&!o.rec?`<span class="ahow d">${esc(o.dun.how)}</span><br>`:''}${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
+     ${anaPicks(u).map(o=>`<div class="prow${o.top?' atop':''}${o.rec?' arecr':''}${o.dun&&!o.rec?' adunr':''}${o.soon?' asoonr':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest" title="The strongest item you can use at your level for this talent tree and its rotation, no matter how hard it is to get.">★ Best available</span>':''}${o.soon?'<span class="alab s" title="A bit above your level, so you can\'t equip it yet. Worth planning for: by the time you finish the quest or grind, you\'ll be able to wear it.">⏳ Coming up</span>':''}${o.dun?'<span class="alab d" title="For when you don\'t mind running a dungeon two or three times, even with its quests already turned in. Picks the strongest drop with a good drop chance.">⚔ Dungeon run</span>':''}${o.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time. Skips items that barely help, like a long quest chain for a tiny gain.">♦ Recommended</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${o.rec?`<span class="ahow">${esc(o.rec.how)}</span><br>`:''}${o.dun&&!o.rec?`<span class="ahow d">${esc(o.dun.how)}</span><br>`:''}${o.soon?`<span class="ahow s">${esc(o.soon.how)}</span><br>`:''}${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · Req ${rq(o.it)}${level>=15&&rq(o.it)<level-5?' <span class="aold">(you\'ll outgrow it soon)</span>':''} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
    ${ob.filter(([k])=>!ups[k]).length?`<h4 class="eh" style="margin:0">Items that don't suit this build</h4><div class="plist">${ob.filter(([k])=>!ups[k]).map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, but nothing better for this build is available at your level.`,'')}).join('')}</div>`:''}
   </div>`}
 $('anaBtn').addEventListener('click',openAna);
