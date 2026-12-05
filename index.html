@@ -70,11 +70,33 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px max(2vw,12px) 40px;max-width:1600px;margin:0 auto}
 .card{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);box-shadow:inset 0 0 0 1px #0006}
 @media(min-width:1000px){.top{position:sticky;top:0;z-index:20}}
+.top{position:relative}@media(min-width:1000px){.top{position:sticky}}
+.repbtn{position:absolute;top:12px;right:max(max(2vw,12px),calc((100% - 1600px)/2 + max(2vw,12px)));display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:12px;border:1px solid #f3cf6a;background:linear-gradient(180deg,#3a2c0c,#1d1606);color:#f3cf6a;cursor:pointer;box-shadow:0 0 0 1px #0008,0 0 16px #f3cf6a44;text-align:left;font:700 15px/1.15 "Source Sans 3",sans-serif}
+.repbtn:hover{box-shadow:0 0 0 1px #0008,0 0 22px #f3cf6a77;background:linear-gradient(180deg,#4a380f,#251c07)}
+.repbtn svg{width:22px;height:22px;flex:none}.repbtn small{display:block;font-weight:400;font-size:12px;color:#e8d9a8}
+@media(max-width:999px){.repbtn{position:static;margin:8px auto 0;justify-content:center}}
+.repdlg{border:1px solid #f3cf6a88;border-radius:14px;padding:0;background:#0d1426;color:#f3ecdc;width:min(560px,94vw);max-height:92vh}
+.repdlg::backdrop{background:#060b16cc;backdrop-filter:blur(3px)}
+.repdlg form{display:grid;gap:10px;padding:18px 20px}
+.repdlg h2{margin:0;font-family:Cinzel,serif;color:#f3cf6a;font-size:21px}
+.repdlg p{margin:0;font-size:14px;color:#b3bdd0;line-height:1.4}
+.repdlg label.f{display:grid;gap:4px;font-size:13px;color:#d9d2c2}
+.repdlg select,.repdlg input[type=email],.repdlg textarea{font:inherit;font-size:15px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);padding:7px 10px}
+.repdlg textarea{min-height:110px;resize:vertical}
+.repdrop{display:grid;gap:8px;justify-items:center;padding:14px;border:2px dashed #f3cf6a66;border-radius:10px;background:#111b30;text-align:center;font-size:14px;color:#d9d2c2}
+.repdrop.on{border-color:#f3cf6a;background:#1d1a10}
+.repdrop .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.repthumbs{display:flex;flex-wrap:wrap;gap:8px}.repthumbs div{position:relative}.repthumbs img{width:96px;height:64px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+.repthumbs button{position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:1px solid #f3cf6a;background:#1d1606;color:#f3cf6a;cursor:pointer;line-height:1}
+.repdlg .acts{display:flex;gap:8px;justify-content:flex-end;align-items:center;flex-wrap:wrap}
+.repmsg{min-height:1.3em;font-size:14px}.repmsg.err{color:#ff9a7a}.repmsg.ok{color:#8fe388}
+.repchk{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:#d9d2c2}
 </style>
 <header class="top">
   <div class="row1">
     <div><h1>Forever Complete Builder</h1><div class="sub">World of Warcraft: Forever · talents, gear, enchants and buffs</div></div>
   </div>
+  <button type="button" class="repbtn" id="repOpen" title="Found a wrong number or a bug? Tell us, with screenshots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6v3.8M8 11.6v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Report a problem<small>Wrong stats? Send a screenshot</small></span></button>
   <nav class="classes" id="classes" aria-label="Class" hidden></nav>
   <div class="hpick">
     <div class="field pfield">Profile<details class="cmenu"><summary class="btn">Manage</summary><div class="cmbox">
@@ -593,7 +615,24 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     </section>
   </div>
   <p class="foot" id="dataFoot">Loading the Forever talent trees…</p>
-  <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · Fan-made tool, not affiliated with or endorsed by Blizzard Entertainment.</p>
+  <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · <a href="#" id="repFoot" style="color:inherit">Contact us / report a problem</a> · Fan-made tool, not affiliated with or endorsed by Blizzard Entertainment.</p>
+<dialog class="repdlg" id="repDlg" aria-labelledby="repTitle"><form id="repForm" novalidate>
+  <h2 id="repTitle">Report a problem</h2>
+  <p>A wrong stat, a missing item, a bug or an idea: tell us here. Screenshots help a lot, especially of your in-game character sheet next to ours.</p>
+  <label class="f">What's it about?<select id="repKind"><option>A stat or number is wrong</option><option>Item, talent, enchant or buff data is wrong or missing</option><option>Something is broken</option><option>The game addon</option><option>An idea</option><option>Something else</option></select></label>
+  <label class="f">What happened?<textarea id="repText" placeholder="For example: my health shows 2,340 here but 2,357 in game (level 34 Paladin)." required></textarea></label>
+  <div class="repdrop" id="repDrop"><div><b>Add screenshots</b> (up to 3)</div><div>Paste with <b>Ctrl+V</b>, drag images here, or:</div>
+   <div class="row"><button type="button" class="btn" id="repPick">Choose images</button><button type="button" class="btn" id="repShot">Take a screenshot</button><input type="file" id="repFile" accept="image/*" multiple hidden></div>
+   <small style="color:var(--dim)">Tip: in Windows, <b>Windows + Shift + S</b> snips part of the screen, then paste it here.</small></div>
+  <div class="repthumbs" id="repThumbs"></div>
+  <label class="repchk"><input type="checkbox" id="repBuild" checked> Include my current character (class, race, level, talents and gear) so we can see the same numbers</label>
+  <label class="f">Your email (optional, only if you want a reply)<input type="email" id="repMail" placeholder="you@example.com" autocomplete="email"></label>
+  <input type="text" id="repHp" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px">
+  <div class="repmsg" id="repMsg" role="status"></div>
+  <div class="acts"><button type="button" class="btn" id="repCancel">Cancel</button><button type="submit" class="btn pri" id="repSend">Send</button></div>
+  <p style="font-size:12px">Sent to contact@wowforevercompletebuilder.com through the FormSubmit email service.</p>
+</form></dialog>
+<iframe name="repSink" id="repSink" title="Report sender" hidden></iframe>
 </section>
 </main>
 <style>
@@ -2159,6 +2198,43 @@ $('charDel').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.s
 const slimGear=g=>Object.fromEntries(Object.entries(g||{}).map(([k,v])=>[k,v.id]));
 $('charExp').addEventListener('click',()=>{saveCharNow();const c=CHARS.find(x=>x.id===curChar);const o={...c,gear:slimGear(c.gear)};delete o.id;delete o.kind;
   copy('FT1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),'Character code copied. Paste it into a note or file to keep it.')});
+/* ---- report a problem: emails contact@ through FormSubmit, with up to 3 screenshots ---- */
+{const REP_TO='https://formsubmit.co/contact@wowforevercompletebuilder.com',MAXN=3,dlg=$('repDlg');let shots=[],sending=false,waitT=null;
+ const msg=(t,c)=>{const m=$('repMsg');m.textContent=t||'';m.className='repmsg'+(c?' '+c:'')};
+ const thumbs=()=>{$('repThumbs').innerHTML=shots.map((s,i)=>`<div><img src="${s.url}" alt="Screenshot ${i+1}"><button type="button" data-repx="${i}" aria-label="Remove screenshot ${i+1}">×</button></div>`).join('')};
+ // shrink big images to a JPEG so the email stays small
+ const shrink=blob=>new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
+ async function addImgs(list){for(const f of list){if(!f||!/^image\//.test(f.type))continue;if(shots.length>=MAXN){msg(`Up to ${MAXN} screenshots.`,'err');break}
+   try{const b=await shrink(f),file=new File([b],`screenshot-${shots.length+1}.jpg`,{type:'image/jpeg'});shots.push({file,url:URL.createObjectURL(b)})}catch{msg('That image could not be read.','err')}}thumbs()}
+ function open(){msg('');if(!dlg.open)dlg.showModal();setTimeout(()=>$('repText').focus(),30)}
+ $('repOpen').addEventListener('click',open);$('repFoot').addEventListener('click',e=>{e.preventDefault();open()});
+ $('repCancel').addEventListener('click',()=>dlg.close());
+ $('repPick').addEventListener('click',()=>$('repFile').click());
+ $('repFile').addEventListener('change',e=>{addImgs([...e.target.files]);e.target.value=''});
+ $('repThumbs').addEventListener('click',e=>{const b=e.target.closest('[data-repx]');if(!b)return;const [s]=shots.splice(+b.dataset.repx,1);URL.revokeObjectURL(s.url);thumbs()});
+ dlg.addEventListener('paste',e=>{const f=[...(e.clipboardData?.items||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile());if(f.length){e.preventDefault();addImgs(f)}});
+ const dz=$('repDrop');['dragenter','dragover'].forEach(t=>dz.addEventListener(t,e=>{e.preventDefault();dz.classList.add('on')}));['dragleave','drop'].forEach(t=>dz.addEventListener(t,()=>dz.classList.remove('on')));
+ dz.addEventListener('drop',e=>{e.preventDefault();addImgs([...(e.dataTransfer?.files||[])])});
+ $('repShot').addEventListener('click',async()=>{if(!navigator.mediaDevices?.getDisplayMedia){msg('Your browser can\'t take screenshots here. Use Windows + Shift + S, then paste.','err');return}
+   let st;try{dlg.close();st=await navigator.mediaDevices.getDisplayMedia({video:true,audio:false,preferCurrentTab:true})}catch{open();return}
+   try{const v=document.createElement('video');v.srcObject=st;v.muted=true;await v.play();await new Promise(r=>setTimeout(r,400));const c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;c.getContext('2d').drawImage(v,0,0);
+     const b=await new Promise(r=>c.toBlob(r,'image/png'));await addImgs([b])}finally{st.getTracks().forEach(t=>t.stop());open()}});
+ $('repSink').addEventListener('load',()=>{if(!sending)return;clearTimeout(waitT);sending=false;$('repSend').disabled=false;let ok=false;try{ok=/sent\.html$/.test($('repSink').contentWindow.location.pathname)}catch{}
+   if(ok){msg('Thanks! Your report was sent.','ok');shots.forEach(s=>URL.revokeObjectURL(s.url));shots=[];thumbs();$('repText').value='';setTimeout(()=>dlg.close(),1600)}
+   else msg('It may not have gone through. Please email contact@wowforevercompletebuilder.com directly.','err')});
+ $('repForm').addEventListener('submit',e=>{e.preventDefault();if(sending)return;const txt=$('repText').value.trim();if(!txt){msg('Please describe the problem first.','err');$('repText').focus();return}
+   if($('repHp').value)return;
+   const mail=$('repMail').value.trim();if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){msg('That email address doesn\'t look right.','err');return}
+   const f=document.createElement('form');f.method='POST';f.action=REP_TO;f.enctype='multipart/form-data';f.target='repSink';f.hidden=true;
+   const add=(n,v)=>{const i=document.createElement('input');i.type='hidden';i.name=n;i.value=v;f.appendChild(i)};
+   add('_subject','Complete Builder report: '+$('repKind').value);add('_captcha','false');add('_template','table');add('_next',location.origin+'/sent.html');add('_honey','');
+   add('Type',$('repKind').value);add('Message',txt);if(mail){add('email',mail);add('_replyto',mail)}
+   if($('repBuild').checked&&C){add('Character',`Level ${level} ${race} ${C.name}`);add('Talents',location.origin+'/#'+code());
+     try{saveCharNow();const c=CHARS.find(x=>x.id===curChar);if(c){const o={...c,gear:slimGear(c.gear)};delete o.id;delete o.kind;add('Character code','FT1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))))}}catch{}}
+   add('Page',location.href.split('#')[0]);add('Browser',navigator.userAgent);
+   shots.forEach((s,i)=>{const inp=document.createElement('input');inp.type='file';inp.name=i?'attachment'+(i+1):'attachment';const dt=new DataTransfer();dt.items.add(s.file);inp.files=dt.files;f.appendChild(inp)});
+   document.body.appendChild(f);sending=true;$('repSend').disabled=true;msg('Sending…');f.submit();f.remove();
+   waitT=setTimeout(()=>{if(sending){sending=false;$('repSend').disabled=false;msg('No answer from the email service. Please try again, or email contact@wowforevercompletebuilder.com.','err')}},30000)})}
 function importCode(txt){try{const m=String(txt).trim().match(/FT1:([A-Za-z0-9+/=]+)/);if(!m)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
   const g={};Object.entries(o.gear||{}).forEach(([k,id])=>{const it=itemById(id);if(it)g[k]=it});saveCharNow();newChar({...o,gear:g,id:newId()});
   toast(`Imported ${o.name||'a character'}.`);$('charImpTxt').value='';document.querySelector('.cmenu').open=false}catch{toast("That code didn't work. Copy the whole code, starting with FT1:")}}
