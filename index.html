@@ -1525,9 +1525,12 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
     <button class="btn pri" data-rot="on">Yes, show me</button></div>`;return}
   const A=analyze(),auto=A&&!A.noTal?A.top:{Warrior:0,Paladin:2,Hunter:1,Rogue:1,Priest:1,Shaman:1,Mage:1,Warlock:0,Druid:1}[C.name];
   const rolesOf=x=>x.heal?['healer']:x.role==='tank'?['tank']:(C.name==='Druid'&&x.f==='Feral')?['dps','tank']:['dps'];
-  const RL={healer:'Healer',tank:'Tank',dps:'DPS'},can=r=>S.some(x=>rolesOf(x).includes(r));
+  const RL={healer:'Healer',tank:'Tank',dps:'DPS'};
+  // only specs your talents support: with points spent, a tree needs at least 30% of them (the top tree always counts)
+  const tot=A?A.tot:0,okSpec=i=>!tot||i===auto||(A.pts[i]||0)>=tot*.3;
+  const classCan=r=>S.some(x=>rolesOf(x).includes(r)),can=r=>S.some((x,i)=>okSpec(i)&&rolesOf(x).includes(r));
   let role=rotRole&&can(rotRole)?rotRole:rolesOf(S[auto])[0];
-  const inRole=S.map((x,i)=>i).filter(i=>rolesOf(S[i]).includes(role));
+  const inRole=S.map((x,i)=>i).filter(i=>okSpec(i)&&rolesOf(S[i]).includes(role));
   const si=rotSpec!=null&&inRole.includes(rotSpec)?rotSpec:inRole.includes(auto)?auto:inRole[0];
   let sp=S[si];
   if(C.name==='Druid'&&sp.f==='Feral'){const bear=role==='tank';sp={...sp,role:bear?'tank':'melee',g:sp.g.filter(([h])=>bear?h.startsWith('Bear'):h.startsWith('Cat')),mac:bear?['Primal Bite','Lacerate','Swipe']:['Claw','Shred','Rake'],tips:[bear?'Bear Form is your tanking form — build Rage by taking hits.':'Cat Form is your damage form — stay behind the target.']}}
@@ -1536,10 +1539,11 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
   box.innerHTML=`<div class="rhd"><h2>Starter rotation</h2><button class="lnk" data-rot="off">Hide</button></div>
    <p class="rnote">A relaxed starting point: easy to follow, forgiving while you learn, and meant to grow into your own style over time.</p>
    <div class="rctl">
-    <div class="field">Role<div class="seg rrole">${['healer','tank','dps'].map(r=>`<button type="button" data-rrole="${r}" aria-pressed="${r===role}"${can(r)?'':` disabled title="${esc(C.name)}s can't ${r==='healer'?'heal':r==='tank'?'tank':'deal damage'}"`}>${RL[r]}</button>`).join('')}</div></div>
+    <div class="field">Role<div class="seg rrole">${['healer','tank','dps'].map(r=>`<button type="button" data-rrole="${r}" aria-pressed="${r===role}"${can(r)?'':` disabled title="${esc(!classCan(r)?`${C.name}s can't ${r==='healer'?'heal':r==='tank'?'tank':'deal damage'}`:`Your talents are in ${C.trees[auto].name}, so this role isn't realistic with this build`)}"`}>${RL[r]}</button>`).join('')}</div></div>
     ${inRole.length>1?`<label class="field">Play as<select id="rotSpec">${inRole.map(i=>`<option value="${i}"${i===si?' selected':''}>${esc(S[i].f)}${i===auto&&!(A&&A.noTal)?' (your talents)':''}</option>`).join('')}</select></label>`:`<div class="field">Spec<span class="rspec">${esc(S[si].f)}${si===auto&&!(A&&A.noTal)?' (your talents)':''}</span></div>`}
     <div class="field">How you play<div class="seg"><button type="button" data-rstyle="solo" aria-pressed="${style==='solo'}">Solo / leveling</button><button type="button" data-rstyle="team" aria-pressed="${style==='team'}">In a group</button></div></div>
    </div>
+   ${tot?`<p class="bnote" style="margin:0">Options follow your talents (${esc(C.trees.map((t,i)=>A.pts[i]+' '+t.name).join(' · '))}). Reset or move points to try other roles.</p>`:''}
    <div class="rgrid">
     ${sp.g.map(([h,l])=>`<div class="rcard"><h4>${esc(h)}</h4><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}
     ${sp.noaoe?`<div class="rcard"><h4>AoE</h4><p>${esc(sp.noaoe)}</p></div>`:''}
