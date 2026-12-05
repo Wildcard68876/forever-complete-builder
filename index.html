@@ -315,6 +315,12 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .ribi .rr{font-size:12.5px;line-height:1.3;color:var(--dim)}.ribi .rr .a{color:var(--ink)}.ribi .rr .d{color:#1eff00;font-weight:700}.ribi .rr .ar{color:var(--gold2);margin:0 4px}
 .ribi.cons{border-color:#6a5aa8}
 .rot{padding:14px 16px;display:grid;gap:10px}.rot h2{font-size:20px}
+.trec{margin:0 0 12px}.trec .rhd p{margin:4px 0 0}
+.recout{display:grid;gap:8px}.recout p{margin:0;line-height:1.45;max-width:900px}
+.recsum{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.recsum b{font-size:18px;color:var(--gold2)}.recsum span{font-size:13px;color:var(--dim)}
+.reckey{padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}.reckey h4{margin:0 0 6px;font:700 13px/1.2 "Source Sans 3",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2)}
+.reckey ul{margin:0;padding-left:18px;display:grid;gap:3px;font-size:14px}.reckey span{color:var(--dim);font-size:13px}
+.recout .row{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
 .rq{display:grid;gap:8px;justify-items:start}.rq p{margin:0;max-width:820px;line-height:1.45}
 .rnote{margin:0;font-size:13px;color:#f5e3a0}.rnote b{color:#f5c518}
 .rhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
@@ -516,6 +522,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <section class="talpane" aria-label="Talents">
   <details class="rsnote"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.2v4.4M8 10.6v1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Already reset your talents and now it's expensive? Just wait, the price comes back down.</summary>
   <div>Resetting talents at your class trainer costs 1 gold the first time, then 5 gold, then 5 gold more each time, up to 50 gold. If you stop resetting, the price slowly drops back toward 1 gold over time. Blizzard hasn't posted the exact speed; one guide says it steps down about once a week. With Dual Specialization (50 gold at level 40), each spec keeps its own reset price. Tip: plan the build here first so you only pay once.</div></details>
+  <section class="card rot trec" id="recBox" aria-label="Talent build suggestion"></section>
   <div class="treetabs" id="treetabs"></div>
   <div class="trees" id="trees"></div>
 
@@ -1852,7 +1859,7 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
    <div class="rctl">
     <div class="field">Role<div class="seg rrole">${['healer','tank','dps'].map(r=>`<button type="button" data-rrole="${r}" aria-pressed="${r===role}"${can(r)?'':` disabled title="${esc(!classCan(r)?`${C.name}s can't ${r==='healer'?'heal':r==='tank'?'tank':'deal damage'}`:`Your talents are in ${C.trees[auto].name}, so this role isn't realistic with this build`)}"`}>${RL[r]}</button>`).join('')}</div></div>
     ${inRole.length>1?`<label class="field">Play as<select id="rotSpec">${inRole.map(i=>`<option value="${i}"${i===si?' selected':''}>${esc(S[i].f)}${i===auto&&!(A&&A.noTal)?' (your talents)':''}</option>`).join('')}</select></label>`:`<div class="field">Spec<span class="rspec">${esc(S[si].f)}${si===auto&&!(A&&A.noTal)?' (your talents)':''}</span></div>`}
-    <div class="field">How you play<div class="seg"><button type="button" data-rstyle="solo" aria-pressed="${style==='solo'}">Solo / leveling</button><button type="button" data-rstyle="team" aria-pressed="${style==='team'}">In a group</button></div></div>
+    <div class="field">Tips for when<div class="seg"><button type="button" data-rstyle="solo" aria-pressed="${style==='solo'}">Solo</button><button type="button" data-rstyle="team" aria-pressed="${style==='team'}">Group</button></div></div>
    </div>
    ${tot?`<p class="bnote" style="margin:0">Options follow your talents (${esc(C.trees.map((t,i)=>A.pts[i]+' '+t.name).join(' · '))}). Reset or move points to try other roles.</p>`:''}
    <div class="rgrid">
@@ -1889,7 +1896,105 @@ $('rotBox').addEventListener('change',e=>{const t=e.target;
   else if(t.dataset.cmkind!=null){const i=+t.dataset.cmkind;CM.kinds[i]=t.value===spKind(CM.spells[i])?'':t.value;drawRot()}});
 $('rotBox').addEventListener('input',e=>{const t=e.target;if(0){}});
 
-{const _ds=drawStats;drawStats=function(){_ds();try{drawRib()}catch(e){console.error(e)}try{drawRot()}catch(e){console.error(e)}}}
+/* ---- talent build suggestion: picks a tree for the role, then scores every talent by what its text does ---- */
+// which tree (index in ROT order) fits a damage role best, by [solo|group][max|flow]
+const RECDPS={Warrior:{solo:[0,0],group:[1,0]},Hunter:{solo:[0,0],group:[1,0]},Rogue:{solo:[1,1],group:[0,1]},Shaman:{solo:[1,1],group:[0,1]},Mage:{solo:[2,2],group:[1,2]},Warlock:{solo:[0,0],group:[2,0]},Druid:{solo:[1,1],group:[1,0]}};
+const RECHEAL={Priest:{solo:[0,0],group:[1,0]}};
+const SPECWHY={'Warrior|Arms':'Arms hits hard with Mortal Strike and keeps going between fights, which makes it the steadiest Warrior on your own.','Warrior|Fury':'Fury does the most damage when a tank holds the enemy and you can stay in Berserker Stance.','Warrior|Protection':'Protection is the Warrior tank tree: shield talents, more armor and the threat to hold enemies.',
+ 'Paladin|Holy':'Holy is the Paladin healing tree: cheaper, stronger heals and Holy Shock.','Paladin|Protection':'Protection is the Paladin tank tree: block, armor and Consecration threat.','Paladin|Retribution':'Retribution is the Paladin damage tree: seals, Judgement and strong melee hits.',
+ 'Hunter|Beast Mastery':'Beast Mastery makes your pet strong enough to hold enemies for you, so you take very little damage.','Hunter|Marksmanship':'Marksmanship puts the damage in your own shots, which shines when a tank keeps enemies off you.','Hunter|Survival':'Survival adds traps, melee tricks and toughness.',
+ 'Rogue|Assassination':'Assassination builds around poisons and big finishing moves for top single-target damage.','Rogue|Combat':'Combat is the easiest Rogue to play: steady damage, more dodge and Blade Flurry for two enemies.','Rogue|Subtlety':'Subtlety is about openers from Stealth and tricks.',
+ 'Priest|Discipline':'Discipline prevents damage with shields before it lands, which is forgiving and saves mana.','Priest|Holy':'Holy has the biggest heals and the best group healing.','Priest|Shadow':'Shadow is the Priest damage tree: damage over time, Mind Blast and healing yourself as you fight.',
+ 'Shaman|Elemental':'Elemental hits hard from range with Lightning Bolt and Chain Lightning.','Shaman|Enhancement':'Enhancement fights in melee with Stormstrike and Maelstrom Weapon, and it is tough to kill.','Shaman|Restoration':'Restoration is the Shaman healing tree: Chain Heal, Riptide and healing totems.',
+ 'Mage|Arcane':'Arcane trades mana for big bursts of damage.','Mage|Fire':'Fire has the biggest critical hits when nothing is hitting you.','Mage|Frost':'Frost slows and freezes enemies so they rarely reach you, the safest Mage.',
+ 'Warlock|Affliction':'Affliction drains enemies with damage over time and keeps you topped up while you fight.','Warlock|Demonology':'Demonology makes your demon stronger and tougher.','Warlock|Destruction':'Destruction hits hardest up front with Fire and Shadow spells.',
+ 'Druid|Balance':'Balance casts from range with Moonfire, Wrath and Starfire: easy to play and helpful to the group.','Druid|Feral':'Feral turns you into a cat for damage or a bear for tanking, in the same tree.','Druid|Restoration':'Restoration is the Druid healing tree: heals over time, Swiftmend and Wild Growth.'};
+const RTAG=[['dmg',/increases? (the |your |all )?(melee |ranged |spell |periodic |physical )?(damage|critical strike damage)|damage (done|dealt|caused) by|more damage|attack power|spell (power|damage)|weapon damage|bonus damage/,'more damage'],
+ ['crit',/critical (strike|effect)? ?chance|chance to (critically|crit)/,'more critical hits'],['hit',/chance to hit|hit chance/,'fewer misses'],
+ ['speed',/cast time|casting (time|speed)|attack speed|haste|global cooldown/,'faster casts and swings'],
+ ['cost',/(reduces?|lowers?|decreases?)[^.]{0,50}(mana|rage|energy) cost|(mana|rage|energy) cost[^.]{0,30}(reduced|lowered|decreased)|reduces? the cost|cost[^.]{0,20}reduced/,'cheaper abilities'],
+ ['regen',/regenerat|restores? \d|gain (an additional )?\d+ (rage|energy|mana)|instantly gain|mana back|returns? .{0,20}(mana|energy|rage)/,'more mana, rage or energy'],
+ ['cd',/cooldown (of|by|is)|reduces? the cooldown/,'shorter cooldowns'],
+ ['surv',/stamina|\barmor\b|dodge|parry|\bblock|maximum health|(?<!(target's|enemy's|their|target|enemies|victim's) )damage taken|damage you take|reduces? (all )?(physical )?damage (taken|you)|your resistances?/,'harder to kill'],
+ ['move',/movement speed|run speed/,'faster movement'],['cc',/stun|root|immobiliz|snare|slow|fear|daze|interrupt|silence|incapacitat|knock/,'controls enemies'],
+ ['pet',/your pets?\b|\bpet's|your (summoned )?demon|\bimp\b|voidwalker|succubus|felhunter/,'a stronger pet'],
+ ['party',/party|raid|group members|allies/,'helps your whole group'],['heal',/heal/,'stronger healing'],
+ ['tup',/(increases|more|additional|high amount of) threat|threat (caused|generated) .{0,20}increased/,'holds aggro better'],['tdown',/(reduces|less) threat|threat (caused|generated) .{0,20}reduced/,'less aggro'],
+ ['dur',/duration|lasts? \d/,'longer-lasting effects']];
+const RW={dps:{dmg:3,crit:2.4,hit:2.2,speed:1.8,cost:1,regen:1,cd:1,surv:.4,move:.4,cc:.3,pet:1,party:.5,heal:-1.6,tup:-.6,tdown:.6,dur:.4,act:1.6},
+ tank:{surv:3,tup:3,dmg:1.1,crit:.8,hit:1.5,speed:.8,cost:1,regen:1.5,cd:1,cc:.6,move:.3,party:.8,heal:-1,tdown:-3,dur:.5,act:1.6,pet:0},
+ healer:{heal:3,cost:2,regen:2.2,speed:1.5,crit:1,party:1.2,surv:.4,dmg:-1,tdown:.8,cd:1,dur:.6,act:1.8,hit:-.5,tup:-1,cc:0,move:.2,pet:0}};
+const RW_PLAY={solo:{surv:1.2,regen:.8,cc:1,move:.6,pet:1.2,party:-.4},group:{party:1.5,tdown:.6,surv:-.2,pet:-.3}};
+const RW_FOC={max:{dmg:1,crit:.8,hit:.6,speed:.6,heal:1},flow:{cost:1,regen:1,cd:.6,dur:.6,move:.4,surv:.4,speed:.3,act:-.6}};
+let recOn=false,recRole=null,recPlay='solo',recFoc='flow',recPrev=null,recCls=null;
+try{recOn=localStorage.getItem('ft.recOn')==='1';recPlay=localStorage.getItem('ft.recPlay')||'solo';recFoc=localStorage.getItem('ft.recFoc')||'flow'}catch{}
+function recTags(t){const x=rankText(t,t[4]).toLowerCase(),tags=RTAG.filter(([,re])=>re.test(x)).map(([k])=>k);
+  if(tags.includes('heal')&&tags.includes('dmg')&&!/healing/.test(x.replace(/damage and healing|healing and damage/g,'')))tags.splice(tags.indexOf('heal'),1);
+  if(!/^(increases|reduces|gives|your|when|while|allows|improves|after|each|you|the|all|grants|decreases|reduce|increase|causes|critical|if|chance|whenever|now|has|lowers|adds|makes)/i.test(x.trim()))tags.push('act');
+  return tags}
+function recScore(t,role,play,foc){const tg=recTags(t);let s=0;const W=RW[role];
+  for(const k of tg)s+=(W[k]||0)+(RW_PLAY[play][k]||0)+(RW_FOC[foc][k]||0);
+  if(role!=='healer'&&tg.includes('heal')&&!tg.includes('dmg')&&!tg.includes('surv'))s-=1;
+  return {s,tg}}
+function recBuild(role,play,foc){const S=ROT[C.name];if(!S)return null;
+  const rolesOf=x=>x.heal?['healer']:x.role==='tank'?['tank']:(C.name==='Druid'&&x.f==='Feral')?['dps','tank']:['dps'];
+  let main=S.findIndex(x=>rolesOf(x).includes(role));if(main<0)return null;
+  const pi=foc==='max'?0:1;if(role==='dps'&&RECDPS[C.name])main=RECDPS[C.name][play][pi];if(role==='healer'&&RECHEAL[C.name])main=RECHEAL[C.name][play][pi];
+  const av=avail();if(!av)return {main,none:true};
+  const R=C.trees.map(t=>t.t.map(()=>0)),below=(i,row)=>C.trees[i].t.reduce((a,t,k)=>a+(t[2]<row?R[i][k]:0),0);
+  const ok=(i,k)=>{const t=C.trees[i].t[k];if(R[i][k]>=t[4])return false;if(t[2]*5>below(i,t[2]))return false;if(t[6]){const q=C.trees[i].t.findIndex(x=>x[0]===t[6]);if(q>=0&&R[i][q]<C.trees[i].t[q][4])return false}return true};
+  const SC=C.trees.map(tr=>tr.t.map(t=>recScore(t,role,play,foc)));
+  const deep=Math.max(...C.trees[main].t.map(t=>t[2]));
+  const val=(i,k)=>{const t=C.trees[i].t[k];let v=SC[i][k].s;if(i===main){v+=t[2]*.25;if(t[2]===deep)v+=6;if(t[4]===1&&t[2]>=4)v+=1.5}return v};
+  let used=0;const pick=cands=>{let b=null;for(const [i,k] of cands){if(!ok(i,k))continue;const v=val(i,k);if(!b||v>b[2])b=[i,k,v]}if(!b)return false;R[b[0]][b[1]]++;used++;return true};
+  const all=i=>C.trees[i].t.map((_,k)=>[i,k]);
+  // 1) go deep in the main tree until its last talent is taken
+  const capK=C.trees[main].t.findIndex(t=>t[2]===deep);
+  while(used<av&&R[main][capK]<1&&pick(all(main)));
+  // 2) one second tree: the one with the most to offer near the top
+  const others=[0,1,2].filter(i=>i!==main),pot=i=>C.trees[i].t.reduce((a,t,k)=>a+(t[2]<=3?Math.max(0,SC[i][k].s)*t[4]:0),0);
+  const sec=others.sort((a,b)=>pot(b)-pot(a))[0];
+  while(used<av){const c=[...all(main),...all(sec)].filter(([i,k])=>ok(i,k));if(!c.length)break;
+    const best=c.map(([i,k])=>[i,k,val(i,k)+(i===main?.4:0)]).sort((a,b)=>b[2]-a[2])[0];R[best[0]][best[1]]++;used++}
+  const key=[];R.forEach((r,i)=>r.forEach((n,k)=>{if(n){const t=C.trees[i].t[k];key.push({t,i,n,s:SC[i][k].s+(t[2]===deep&&i===main?5:0)+(t[4]===1&&t[2]>=3?1:0)+(i===main?2:0),tg:SC[i][k].tg})}}));
+  key.sort((a,b)=>b.s-a.s);
+  return {main,sec,R,used,key:key.filter(x=>x.s>0).slice(0,5),pts:R.map(r=>r.reduce((a,b)=>a+b,0))}}
+const RTAGL=Object.fromEntries(RTAG.map(([k,,l])=>[k,l]));RTAGL.act='a new ability';
+function recWhy(x,role,play,foc){const W=RW[role],P=RW_PLAY[play],F=RW_FOC[foc];const best=x.tg.slice().sort((a,b)=>((W[b]||0)+(P[b]||0)+(F[b]||0))-((W[a]||0)+(P[a]||0)+(F[a]||0)));return best.slice(0,2).map(k=>RTAGL[k]).filter(Boolean).join(', ')}
+function drawRec(){const box=$('recBox');if(!box||!C)return;if(recCls!==C.name){recCls=C.name;recRole=null}const S=ROT[C.name];if(!S){box.hidden=true;return}box.hidden=false;
+  if(!recOn){box.innerHTML=`<div class="rhd"><div><h2>Need a talent build?</h2><p class="rnote">Pick your role and how you like to play, and get a suggested ${esc(C.name)} layout with a short explanation.</p></div><button class="btn pri" data-rec="on">Suggest a build</button></div>`;return}
+  const rolesOf=x=>x.heal?['healer']:x.role==='tank'?['tank']:(C.name==='Druid'&&x.f==='Feral')?['dps','tank']:['dps'];
+  const can=r=>S.some(x=>rolesOf(x).includes(r));const RL={healer:'Healer',tank:'Tank',dps:'DPS'};
+  const role=recRole&&can(recRole)?recRole:['dps','tank','healer'].find(can);
+  const play=recPlay==='group'?'group':'solo',foc=recFoc==='max'?'max':'flow';
+  const B=recBuild(role,play,foc);
+  const seg=(attr,cur,opts)=>`<div class="seg">${opts.map(([v,l,dis,tip])=>`<button type="button" ${attr}="${v}" aria-pressed="${v===cur}"${dis?` disabled title="${esc(tip)}"`:''}>${l}</button>`).join('')}</div>`;
+  let body='';
+  if(!B)body='<p class="rnote">No suggestion for this class yet.</p>';
+  else if(B.none)body=`<p class="rnote">Talent points start at level 10. Raise your level (or Legacy: Talented) to see a build.</p>`;
+  else{const mt=C.trees[B.main].name,spec=S[B.main]?.f||mt,why=SPECWHY[C.name+'|'+spec]||'';
+    const playTxt=play==='solo'?'For solo play it leans toward staying alive, keeping your resource up, and controlling enemies.':'For groups it leans toward talents that help the whole party'+(role==='tank'?' and hold aggro.':role==='healer'?' and keep your mana going through long fights.':', and lowers your aggro so the tank keeps enemies.');
+    const focTxt=foc==='max'?'Maxing puts points where the numbers are highest: damage, crits and hit'+(role==='healer'?', and stronger heals.':role==='tank'?', on top of toughness.':'.'):'Flow of play favors a smooth, forgiving rotation: cheaper abilities, more resource, shorter cooldowns and fewer things to track.';
+    const split=B.pts.map((p,i)=>`${p} ${C.trees[i].name}`).join(' / ');
+    body=`<div class="recout"><div class="recsum"><b>${esc(split)}</b><span>${B.used} point${B.used===1?'':'s'} for a level ${level} ${esc(C.name)}${level<60?' (it grows as you level)':''}</span></div>
+     <p>${esc(why)} ${esc(playTxt)} ${esc(focTxt)}</p>
+     ${B.key.length?`<div class="reckey"><h4>Key talents</h4><ul>${B.key.map(x=>`<li><b>${esc(x.t[0])}</b> ${x.n>1?`(${x.n}/${x.t[4]}) `:''}<span>${esc(C.trees[x.i].name)}${recWhy(x,role,play,foc)?' · '+esc(recWhy(x,role,play,foc)):''}</span></li>`).join('')}</ul></div>`:''}
+     <div class="row"><button class="btn pri" data-recuse="1">Use this build</button>${recPrev?'<button class="btn" data-recback="1">Back to my talents</button>':''}<span class="rnote">A starting point, not the only right answer. Change any point you like.</span></div></div>`}
+  box.innerHTML=`<div class="rhd"><h2>Suggested talent build</h2><button class="lnk" data-rec="off">Hide</button></div>
+   <div class="rctl"><div class="field">Role${seg('data-recrole',role,['dps','tank','healer'].map(r=>[r,RL[r],!can(r),`${C.name}s can't ${r==='healer'?'heal':r==='tank'?'tank':'deal damage'}`]))}</div>
+    <div class="field">Focus${seg('data-recplay',play,[['solo','Solo'],['group','Group']])}</div>
+    <div class="field">Style${seg('data-recfoc',foc,[['max','Maxing'],['flow','Flow of play']])}</div></div>${body}`}
+$('recBox').addEventListener('click',e=>{const t=e.target;
+  const o=t.closest('[data-rec]');if(o){recOn=o.dataset.rec==='on';rsave('ft.recOn',recOn?'1':'0');drawRec();return}
+  const r=t.closest('[data-recrole]');if(r&&!r.disabled){recRole=r.dataset.recrole;drawRec();return}
+  const p=t.closest('[data-recplay]');if(p){recPlay=p.dataset.recplay;rsave('ft.recPlay',recPlay);drawRec();return}
+  const f=t.closest('[data-recfoc]');if(f){recFoc=f.dataset.recfoc;rsave('ft.recFoc',recFoc);drawRec();return}
+  if(t.closest('[data-recuse]')){const S=ROT[C.name],role=recRole||['dps','tank','healer'].find(x=>S.some(s=>(s.heal?'healer':s.role==='tank'?'tank':'dps')===x||(C.name==='Druid'&&s.f==='Feral'&&x==='tank')));
+    const B=recBuild(role,recPlay==='group'?'group':'solo',recFoc==='max'?'max':'flow');if(!B||B.none)return;
+    if(!recPrev)recPrev=code();const cd=[C.slug,level,...B.R.map(r=>r.join('').replace(/0+$/,'')||'0')].join('-');load(cd,true);toast('Suggested build loaded. Your old talents are one click away.');return}
+  if(t.closest('[data-recback]')){const p=recPrev;recPrev=null;if(p)load(p,true);toast('Your talents are back.')}});
+
+{const _ds=drawStats;drawStats=function(){_ds();try{drawRib()}catch(e){console.error(e)}try{drawRot()}catch(e){console.error(e)}try{drawRec()}catch(e){console.error(e)}}}
 
 document.querySelector('.bpane').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.gb){const n=t.dataset.gb;if(t.checked){const b=ENH.buffs.find(x=>x.name===n);EXCL.forEach(g=>{if(g.includes(n))g.forEach(o=>{if(o!==n)delete bsel[o]})});bsel[n]=b.ranks[b.ranks.length-1].lvl}else delete bsel[n];afterBuff()}
