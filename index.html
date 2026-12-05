@@ -361,6 +361,15 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .enb.ph{visibility:hidden;pointer-events:none}
 .weap .sw,.weap .sw:first-child{flex-direction:column;align-items:center}.weap .il{display:block;min-height:16px;line-height:16px}.weap .sw:first-child .il{order:0;text-align:center}
 .enb .ls{display:none}
+/* round + enhancement button */
+.enb{width:34px;height:34px;min-height:0;padding:0;justify-content:center;border-radius:50%;border:2px solid #f3cf6a;background:radial-gradient(circle at 35% 30%,#ffe9a6,#d4a73c 55%,#8a6a1c);color:#1d180a;box-shadow:0 0 0 2px #0009,0 0 12px #f3cf6a99;animation:enbPulse 2.4s ease-in-out infinite}
+.enb svg{width:16px;height:16px}
+.enb:hover:not(:disabled){transform:scale(1.12);box-shadow:0 0 0 2px #0009,0 0 20px #ffe9a6}
+.enb.on{border-color:#7dff73;background:radial-gradient(circle at 35% 30%,#d6ffd0,#2fd23a 55%,#0f6b17);color:#062b0a;box-shadow:0 0 0 2px #0009,0 0 12px #1eff0099;animation:none}
+.enb:disabled{background:#1a2338;border-color:#3d5277;color:#5d6b88;box-shadow:none;animation:none;filter:none}
+@keyframes enbPulse{0%,100%{box-shadow:0 0 0 2px #0009,0 0 8px #f3cf6a77}50%{box-shadow:0 0 0 2px #0009,0 0 18px #ffe9a6dd}}
+@media(max-width:599px){.slots .sw .enb,.weap .enb{width:26px;height:26px;min-height:0;padding:0;font-size:0}.slots .sw .enb svg,.weap .enb svg{width:12px;height:12px}.slots .sw .enb{width:26px}}
+
 @media(max-width:599px){.enb .lf{display:none}.enb .ls{display:inline}.weap .sw:first-child{flex-direction:column}.weap .sw:first-child .il{order:0}.weap{gap:6px}.slots .sw{flex-wrap:wrap;justify-content:center;max-width:64px;gap:2px}.slots .sw .enb{order:9;width:100%;justify-content:center;min-height:22px;padding:2px 3px;font-size:9.5px;gap:2px}.slots .sw .enb svg{width:9px;height:9px}.weap .enb{min-height:22px;padding:2px 4px;font-size:9.5px}.weap .enb svg{width:9px;height:9px}}
 .slot .edot{position:absolute;right:2px;bottom:2px;width:8px;height:8px;border-radius:50%;background:#1eff00;box-shadow:0 0 4px #1eff00}
 .sheet{position:fixed;inset:0;z-index:80;background:#02060ecc;display:grid;place-items:center;padding:16px}
@@ -393,6 +402,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .clist li small{display:block;color:#1eff00;font-size:12px}.clist .bi{width:28px;height:28px;border-radius:4px;border:1px solid #ffffff30}
 .clist .rsel{display:block;margin-top:4px;min-height:34px;max-width:100%;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:14px;padding:2px 6px}
 .clist button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:#13203a;color:var(--ink);padding:0}
+@media(max-width:599px){.doll .slots .sw .enb,.weap .sw .enb{width:26px;height:26px;min-height:0;padding:0;border-radius:50%;flex:none}}
 </style>
 <div class="sheet" id="sheet" hidden><div class="shbox" role="dialog" aria-modal="true" aria-labelledby="shTitle"><div class="shhead"><h3 id="shTitle"></h3><button class="btn" id="shClose">Close</button></div><div class="shbody" id="shBody"></div></div></div>
 <div class="tip" id="tip" hidden role="tooltip"></div>
@@ -514,7 +524,7 @@ function drawHead(){if(!C)return;$('charTitle').innerHTML=`Level <span class="lv
 let wHover=null;
 function drawWcap(){const it=gear[wHover||'Main hand']||(!wHover&&gear['Off hand']);$('wcap').textContent=it?`${it.name}${it.dmg?` (${it.dmg[0]}-${it.dmg[1]})`:''}`:''}
 const slotIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
-const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z" fill="currentColor"/></svg><span class="lf">Enhancements</span><span class="ls">Enhance</span></button>`:`<span class="enb ph" aria-hidden="true"><svg viewBox="0 0 16 16"></svg><span class="lf">Enhancements</span><span class="ls">Enhance</span></span>`}</div>`;
+const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button>`:`<span class="enb ph" aria-hidden="true"></span>`}</div>`;
 $('slotsL').innerHTML=SLOTS_L.map(slotHtml).join('');$('slotsR').innerHTML=SLOTS_R.map(slotHtml).join('');$('slotsB').innerHTML=SLOTS_B.map(slotHtml).join('');
 
 let D=null,C=null,cur=0,level=60,ranks=[[],[],[]],order=[],undo=[],sel=null,race='',filterAll=false;
