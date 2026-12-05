@@ -86,8 +86,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 @media(max-width:599px){.toprow{grid-template-columns:minmax(0,1fr);gap:12px}.charpane,.itempane{padding:10px}.doll{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.slot{width:40px;height:40px}.weap{gap:6px}.charhead h2{font-size:16px}.itempane h2{font-size:16px}.ifil,.ifil2{grid-template-columns:minmax(0,1fr)!important}.statf{grid-template-columns:minmax(0,1fr) 60px 36px}.igrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));max-height:430px}.gtot{grid-template-columns:minmax(0,1fr)}}
 .charpane{padding:16px;container-type:inline-size}
 .charhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:12px}
-.cname{display:block;width:100%;max-width:360px;border:0;border-bottom:1px dashed transparent;background:none;padding:0 0 2px;font:700 22px/1.15 Cinzel,Georgia,serif;color:#f39ac0}
-.cname:hover,.cname:focus{border-bottom-color:var(--line);outline:none}.cname::placeholder{color:#f39ac099}
+.cname{display:block;width:100%;max-width:380px;min-height:46px;margin-bottom:6px;padding:6px 12px;border-radius:10px;border:1px solid #4a6ea8;background:linear-gradient(180deg,#1c3157,#12213c);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 14px #3d7bd955;font:700 22px/1.15 Cinzel,Georgia,serif;color:var(--cc,#f39ac0);text-shadow:0 1px 2px #000c;transition:border-color .2s,box-shadow .2s}
+.cname:hover{border-color:#6f97d6}.cname:focus{outline:none;border-color:var(--cc,#f39ac0);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 18px #3d7bd9aa}
+.cname::placeholder{color:var(--cc,#f39ac0);opacity:.55}
 .csub{font-weight:700;font-size:16px;color:var(--ink)}.csub .lv{color:var(--gold2)}
 .field{display:grid;gap:3px;font-size:12px;color:var(--dim)}
 .field select,.field input{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);padding:4px 10px;font-size:16px;color:var(--ink);width:100%}
@@ -577,7 +578,7 @@ function findUpgrades(){
       if(ARMOR_SLOTS.includes(k)&&!pkf.type&&it.type!==armorFor(cl))continue;
       if(!best||sc(it)>sc(best))best=it}
     if(best&&best.id!==cur?.id&&(best.ilvl||0)>(cur?(cur.ilvl||0):-1)){ups[k]=best;taken.add(best.id)}}}
-function drawHead(){if(!C)return;$('charTitle').innerHTML=`Level <span class="lv">${level}</span> <span style="color:${esc(C.color)}">${esc(C.name)}</span>`}
+function drawHead(){if(!C)return;$('cname').style.setProperty('--cc',C.color);$('charTitle').innerHTML=`Level <span class="lv">${level}</span> <span style="color:${esc(C.color)}">${esc(C.name)}</span>`}
 let wHover=null;
 function drawWcap(){const it=gear[wHover||'Main hand']||(!wHover&&gear['Off hand']);$('wcap').textContent=it?`${it.name}${it.dmg?` (${it.dmg[0]}-${it.dmg[1]})`:''}`:''}
 const slotIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
