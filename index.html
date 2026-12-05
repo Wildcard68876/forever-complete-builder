@@ -422,6 +422,12 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .rk.over{color:#ff5050}.rk i{font-style:normal}.rk .rh{color:var(--green)}.rk .rx{color:#ff5050}
 .budget b.over{color:#c7ccd6}
 @media(max-width:599px){.treetabs{display:flex}.trees{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto;width:100%}.tree:not(.cur){display:none}}
+.ahc{display:inline-flex;align-items:center;gap:4px;margin-top:3px;padding:1px 8px;border-radius:999px;border:1px solid #f3cf6a55;background:#f3cf6a14;color:#f3cf6a;font-size:11.5px;font-weight:600;cursor:pointer;line-height:1.6;white-space:nowrap}
+.ahc svg{width:12px;height:12px}
+.ahc:hover,.ahc:focus-visible{background:#f3cf6a2e;border-color:#f3cf6a;outline:none}
+.ahc.done{border-color:#1eff0088;color:#b8ffb0;background:#1eff0014}
+.ahc.btn{display:inline-flex!important;flex-direction:row;margin:0;padding:6px 12px;border-radius:8px;font-size:13px}
+.ahh{color:#c9b98a;font-size:12px}
 .rsnote{max-width:760px;margin:0 auto 8px;text-align:center;font-size:12.5px;color:#c9b98a}
 .rsnote summary{cursor:pointer;list-style:none;display:inline-block;padding:2px 10px;border-radius:999px;background:#0d1426b3;text-shadow:0 1px 2px #000}
 .rsnote summary::-webkit-details-marker{display:none}
@@ -1196,6 +1202,13 @@ window.addEventListener('pointerup',e=>{if(!drag)return;clearTimeout(drag.timer)
   document.querySelectorAll('.slot.ok,.slot.hot').forEach(s=>s.classList.remove('ok','hot'));
   if(d.g){d.g.remove();const s=document.elementFromPoint(e.clientX,e.clientY)?.closest('.slot[data-slot]');if(s&&d.it)equip(d.it,s.dataset.slot);return}
   if(d.it&&Math.hypot(e.clientX-d.x,e.clientY-d.y)<10){hideTip();equip(d.it)}});
+/* ---- Auction House copy: bind-on-equip items can be traded ---- */
+const isBoE=it=>it&&it.bind==='Binds when equipped';
+const ahChip=(name)=>`<span class="ahc" role="button" tabindex="0" data-ahcopy="${esc(name)}" title="Copy the name to paste into the Auction House search"><svg viewBox="0 0 16 16" aria-hidden="true"><rect x="4.5" y="2.5" width="8" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3 5v8.5h7" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Auction House</span>`;
+async function ahCopy(name){let ok=false;try{await navigator.clipboard.writeText(name);ok=true}catch{try{const t=document.createElement('textarea');t.value=name;t.style.cssText='position:fixed;opacity:0';document.body.appendChild(t);t.select();ok=document.execCommand('copy');t.remove()}catch{}}
+  toast(ok?`Copied “${name}”. Paste it into the Auction House search.`:`Couldn't copy. Search the Auction House for: ${name}`)}
+document.addEventListener('click',e=>{const c=e.target.closest('[data-ahcopy]');if(!c)return;e.preventDefault();e.stopPropagation();ahCopy(c.dataset.ahcopy);c.classList.add('done');setTimeout(()=>c.classList.remove('done'),1400)},true);
+document.addEventListener('keydown',e=>{const c=e.target.closest?.('[data-ahcopy]');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();c.click()}},true);
 /* ---- item tooltip: hover on a computer, tap on a phone ---- */
 const tipEl=$('tip');let lastPT='mouse',tipPinned=null;
 window.addEventListener('pointerdown',e=>{lastPT=e.pointerType},true);
@@ -1205,7 +1218,7 @@ function tipHtml(it,pinned,slot){
   const st=it.stats||{},L=[];
   L.push(`<div class="tn q${it.q|0}">${esc(it.name)}</div>`);
   if(it.ilvl)L.push(`<div class="y">Item Level ${it.ilvl}</div>`);
-  if(it.bind)L.push(`<div>${esc(it.bind)}</div>`);
+  if(it.bind)L.push(`<div>${esc(it.bind)}${isBoE(it)&&!pinned?' <span class="ahh">· tradeable, check the Auction House</span>':''}</div>`);
   if(it.uniq)L.push(`<div>${esc(it.uniq)}</div>`);
   const sl={'One-hand':'One-Hand','Two-hand':'Two-Hand','Main hand':'Main Hand','Off hand':'Off Hand','Held in off-hand':'Held In Off-hand','Shield':'Off Hand'}[it.slot]||it.slot;
   L.push(`<div class="r"><span>${esc(sl)}</span><span>${esc(it.sub||(it.type==='Jewelry'||it.type==='Other'?'':it.type))}</span></div>`);
@@ -1226,7 +1239,7 @@ function tipHtml(it,pinned,slot){
     L.push(`<div class="set">${esc(it.set.name)} (${have}/${it.set.n})</div>`);it.set.bonus.forEach(b=>{const n=+(b.match(/\((\d+)\)/)||[0,99])[1];L.push(`<div class="${have>=n?'g':'sb'}">${esc(b)}</div>`)})}
   if(it.sell)L.push(`<div>Sell Price: ${money(it.sell)}</div>`);
   if(it.src)L.push(`<div class="d">Dropped by: ${esc(it.src)}${it.srcp!=null?` (${it.srcp}%)`:''}</div>`);
-  if(pinned)L.push(`<div class="tb">${slot?'':`<button class="btn pri" data-tipeq>Equip</button>`}<a class="btn" href="https://www.wowhead.com/forever/item=${encodeURIComponent(it.id)}" target="_blank" rel="noopener">Wowhead</a><button class="btn" data-tipx>Close</button></div>`);
+  if(pinned)L.push(`<div class="tb">${slot?'':`<button class="btn pri" data-tipeq>Equip</button>`}${isBoE(it)?ahChip(it.name).replace('class="ahc"','class="ahc btn"'):''}<a class="btn" href="https://www.wowhead.com/forever/item=${encodeURIComponent(it.id)}" target="_blank" rel="noopener">Wowhead</a><button class="btn" data-tipx>Close</button></div>`);
   return it.ix!=null?`<div class="tw"><span class="tico" style="${icoStyle(it)}"></span><div>${L.join('')}</div></div>`:L.join('')}
 function placeTip(x,y){const r=tipEl.getBoundingClientRect(),W=innerWidth,H=innerHeight;
   let l=x+16,t=y+16;if(l+r.width>W-8)l=Math.max(8,x-r.width-16);if(t+r.height>H-8)t=Math.max(8,H-r.height-8);tipEl.style.left=l+'px';tipEl.style.top=t+'px'}
@@ -1714,7 +1727,7 @@ function drawPicker(){const k=sheetSlot,qw=pickQ.trim().toLowerCase().split(/\s+
   const cur=gear[k];
   $('pkInfo').textContent=`${pickSfx!=='-'?'Showing only random-stat items (the ones that can have a suffix). ':''}${L.length} item${L.length===1?'':'s'} ${pickAll?`a ${race} ${C.name} can use at any level`:`a level ${level} ${race} ${C.name} can use`}${L.length>150?', showing the top 150':''}${A?`, best fit for your ${esc(A.noTal?'class':A.tree+' talents')} first`:', highest item level first'}. Tap one to equip it.`;
   $('pkList').innerHTML=(cur?`<button class="prow" data-premove="1"><span class="pi" style="border-color:#ff5050;color:#ff5050">×</span><span><span class="pn">Remove ${esc(cur.name)}</span><small>Leave this slot empty</small></span><span></span></button>`:'')+
-   (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}${rq(it)>level?' hi':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&pickSfx&&pickSfx!=='-'?' of '+esc(pickSfx):''}</span>${it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&pickSfx==='-'?'<br>Random “of …” stats (none picked)':''}${it.set?`<br><span class="setn">Set: ${esc(it.set.name)} (${it.set.n} pieces)</span>`:''}${rq(it)>level?`<br><span class="red">Needs level ${rq(it)} · you're ${level}</span>`:''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)}</span></button>`).join(''):(pickSet?`<p class="pempty">No ${esc(pickSet)} piece for this slot matches. Try another rarity or Usable at: All.</p>`:'<p class="pempty">Nothing matches. Try another name or rarity.</p>'))}
+   (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}${rq(it)>level?' hi':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&pickSfx&&pickSfx!=='-'?' of '+esc(pickSfx):''}</span>${it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&pickSfx==='-'?'<br>Random “of …” stats (none picked)':''}${it.set?`<br><span class="setn">Set: ${esc(it.set.name)} (${it.set.n} pieces)</span>`:''}${isBoE(it)?'<br>'+ahChip(it.name+(it.rnd&&pickSfx&&pickSfx!=='-'?' of '+pickSfx:'')):''}${rq(it)>level?`<br><span class="red">Needs level ${rq(it)} · you're ${level}</span>`:''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)}</span></button>`).join(''):(pickSet?`<p class="pempty">No ${esc(pickSet)} piece for this slot matches. Try another rarity or Usable at: All.</p>`:'<p class="pempty">Nothing matches. Try another name or rarity.</p>'))}
 $('shBody').addEventListener('click',e=>{
   if(sheetKind==='pick'){
     if(e.target.closest('[data-premove]')){const it=gear[sheetSlot];delete gear[sheetSlot];delete enh[sheetSlot];saveGear();drawSlots();closeSheet();if(it)toast(`Removed ${it.name}.`);return}
@@ -1737,7 +1750,7 @@ function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p cl
    <h4 class="eh" style="margin:0">Suggested gear ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length} slot${rows.length===1?'':'s'})</span>`:''}</h4>
    <p class="bnote" style="margin:0">Only slots that are empty, low level for you, or have stats this build doesn't want. Each shows the best item at your level, then easier options. Difficulty is a guess from rarity.</p>
    ${rows.length?rows.map(([k,u])=>`<div class="arec"><div class="arh"><span class="aslot">${esc(k)}</span><span class="awhy">${esc(u.why)}</span></div>
-     ${[{tier:tierOf(u.it),it:u.it,sc:u.sc,top:1},...u.opts].map(o=>`<div class="prow${o.top?' atop':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest">★ Best now</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>Item level ${o.it.ilvl||'?'} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
+     ${[{tier:tierOf(u.it),it:u.it,sc:u.sc,top:1},...u.opts].map(o=>`<div class="prow${o.top?' atop':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest">★ Best now</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
    ${ob.filter(([k])=>!ups[k]).length?`<h4 class="eh" style="margin:0">Items that don't suit this build</h4><div class="plist">${ob.filter(([k])=>!ups[k]).map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, but nothing better for this build is available at your level.`,'')}).join('')}</div>`:''}
   </div>`}
 $('anaBtn').addEventListener('click',openAna);
