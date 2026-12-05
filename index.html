@@ -50,7 +50,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .lvl #level{font-family:Cinzel,serif;font-size:18px;color:var(--gold2);min-width:90px}
 .budget{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;font-size:14px;color:var(--dim)}
 .budget b{font-family:Cinzel,serif;font-size:20px;color:var(--gold2);font-weight:700}
-.budget .warn{color:var(--red)}
+.budget .warn{color:#f5c518}
 .notice{margin-top:6px;padding:6px 10px;border-radius:8px;background:#3a1420;border:1px solid #8a2a36;color:#f4c9b8;font-size:14px;display:none}
 .notice.on{display:block}
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px max(2vw,12px) 40px;max-width:1600px;margin:0 auto}
@@ -74,6 +74,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <label class="field">Class<select id="clsSel"></select></label>
     <label class="field">Race<select id="race"></select></label>
     <label class="field">Level<select id="level"></select></label>
+    <label class="field" title="The Talented legacy talent: each rank starts your talent points one level earlier (rank 5 = from level 5). The cap stays 51.">Legacy: Talented<select id="legacy"><option value="0">None</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label>
   </div>
   <div class="budget"><span><b id="spent">0</b> / <span id="avail">51</span> spent</span><span id="reqtext">No points spent.</span><span id="racesTop"></span></div>
   <div class="notice" id="notice" role="status"></div>
@@ -299,6 +300,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .rk button:hover:not(:disabled){border-color:var(--gold);color:var(--gold2)}
 .rk button:disabled{opacity:.3;cursor:default}
 .rk.bk span{background:#13203a;border-radius:4px}.rk.open{color:var(--ink)}.rk.part{color:var(--green)}.rk.max{color:var(--gold2)}
+.tal.over{border-color:#7d8597;box-shadow:none;filter:grayscale(1) brightness(.8)}
+.tal.mix{box-shadow:0 0 0 1px #0008,0 0 0 3px #7d859755}
+.rk.over{color:#9aa3b5}.rk i{font-style:normal}.rk .rh{color:var(--green)}.rk .rx{color:#9aa3b5}
+.budget b.over{color:#c7ccd6}
 @media(max-width:599px){.treetabs{display:flex}.trees{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto;width:100%}.tree:not(.cur){display:none}}
 </style>
 <section class="talpane" aria-label="Talents">
@@ -388,6 +393,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .hpick{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:8px 0 4px}
 .hpick .field{font-size:12px}.hpick select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);padding:4px 10px;font-size:16px;color:var(--ink)}
 .hpick #charSel{min-width:190px;max-width:62vw}.hpick #clsSel{min-width:120px}
+.hpick #level{width:78px}.hpick #legacy{width:96px}
 .cmenu{position:relative}.cmenu summary{list-style:none;display:inline-grid;place-items:center}.cmenu summary::-webkit-details-marker{display:none}
 .cmbox{position:absolute;z-index:45;top:calc(100% + 6px);left:0;width:min(330px,90vw);display:grid;gap:8px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1424fa;box-shadow:0 10px 28px #000b}
 .cmbox textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid var(--line);background:#0b1322;color:var(--ink);font-size:14px;padding:6px}
@@ -664,7 +670,9 @@ const toastEl=$('toast');let tt;
 function toast(m){toastEl.textContent=m;toastEl.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>toastEl.classList.remove('on'),2600)}
 function notice(m){const n=$('notice');n.textContent=m||'';n.classList.toggle('on',!!m)}
 
-const avail=()=>Math.max(0,Math.min(51,level-9));
+let legacy=0;
+const avail=()=>Math.max(0,Math.min(51,level-9+legacy));
+function extraMap(){const av=avail(),ex={};order.slice(av).forEach(([i,k])=>{const key=i+','+k;ex[key]=(ex[key]||0)+1});return ex}
 const total=()=>ranks.reduce((a,t)=>a+t.reduce((x,y)=>x+y,0),0);
 const treePts=i=>ranks[i].reduce((a,b)=>a+b,0);
 const ptsBelow=(i,row)=>C.trees[i].t.reduce((a,t,k)=>a+(t[2]<row?ranks[i][k]:0),0);
@@ -680,7 +688,6 @@ function addBlock(i,k,ignoreBudget){
   if(t[2]*5>ptsBelow(i,t[2]))return `Requires ${t[2]*5} points in ${C.trees[i].name}.`;
   if(t[6]){const q=tIdx(i,t[6]);if(ranks[i][q]<C.trees[i].t[q][4])return `Requires ${C.trees[i].t[q][4]} points in ${t[6]}.`}
   if(!ignoreBudget&&total()>=51)return 'All 51 talent points are spent.';
-  if(!ignoreBudget&&total()>=avail())return `No points left at level ${level}. Raise the level to keep going.`;
   return null}
 // tree valid? returns name of a talent that breaks the rules, or null
 function treeBreak(i){
@@ -695,7 +702,8 @@ function removeBlock(i,k){
   return b?`${b} depends on this point.`:null}
 
 function snapshot(){undo.push(JSON.stringify({ranks,order}));if(undo.length>100)undo.shift()}
-function add(i,k){const b=addBlock(i,k);if(b){toast(b);return false}snapshot();ranks[i][k]++;order.push([i,k]);sel=[i,k];notice('');render();return true}
+function add(i,k){const b=addBlock(i,k);if(b){toast(b);return false}snapshot();ranks[i][k]++;order.push([i,k]);sel=[i,k];notice('');render();
+  const av=avail(),sp=total();if(sp===av+1)toast(`That's more than the ${av} talent point${av===1?'':'s'} a level ${level} character${legacy?` with Talented ${legacy}/5`:''} has in game. Extra points show in gray.`);return true}
 function remove(i,k){const b=removeBlock(i,k);if(b){toast(b);return false}snapshot();ranks[i][k]--;
   for(let j=order.length-1;j>=0;j--)if(order[j][0]===i&&order[j][1]===k){order.splice(j,1);break}
   sel=[i,k];notice('');render();return true}
@@ -733,10 +741,11 @@ function treeHtml(tr,i){
     if(q[2]===t[2]){const y=t[2]*RH+6+IS/2,x1=q[3]*CW+12+IS+2,x2=t[3]*CW+12-3;return `<line x1="${x1}" y1="${y}" x2="${x2-9}" y2="${y}" stroke="${col}" stroke-width="5"/><path d="M${x2-11} ${y-9} L${x2} ${y} L${x2-11} ${y+9}Z" fill="${col}"/>`}
     const x=q[3]*CW+50,y1=q[2]*RH+6+IS,y2=t[2]*RH+6-3;return `<line x1="${x}" y1="${y1}" x2="${x}" y2="${y2-10}" stroke="${col}" stroke-width="5"/><path d="M${x-9} ${y2-12} L${x} ${y2} L${x+9} ${y2-12}Z" fill="${col}"/>`}).join('');
   const under=new Set(tr.t.filter(t=>t[6]&&tr.t[tIdx(i,t[6])][2]!==t[2]).map(t=>t[6]));
-  const cells=tr.t.map((t,k)=>{const r=ranks[i][k],open=!addBlock(i,k,true)||r>0,st=r>=t[4]?'max':r>0?'part':open?'open':'';
+  const EX=extraMap();
+  const cells=tr.t.map((t,k)=>{const r=ranks[i][k],x=Math.min(r,EX[i+','+k]||0),open=!addBlock(i,k,true)||r>0,st=(r>=t[4]?'max':r>0?'part':open?'open':'')+(r&&x>=r?' over':x?' mix':'');
     const L=(t[3]*CW+12)/4,T=(t[2]*RH+6)/8.05,LX=(t[3]*CW+50)/4,LY=(t[2]*RH+84)/8.05;
-    const lab=`${t[0]}, ${r} of ${t[4]}.`;
-    return `<button class="tal ${st}${sel&&sel[0]===i&&sel[1]===k?' sel':''}" data-i="${i}" data-k="${k}" style="left:${L}%;top:${T}%;${iconStyle(t[1])}" aria-label="${esc(lab)}"></button><div class="rk ${st}${under.has(t[0])?' bk':''}" style="left:${LX}%;top:${LY}%"><button data-rm="1" data-i="${i}" data-k="${k}" aria-label="Remove a point from ${esc(t[0])}" ${r?'':'disabled'}>−</button><span>${r}/${t[4]}</span><button data-add="1" data-i="${i}" data-k="${k}" aria-label="Add a point to ${esc(t[0])}" ${addBlock(i,k)?'disabled':''}>+</button></div>`}).join('');
+    const lab=`${t[0]}, ${r} of ${t[4]}${x?`, ${x} past your in-game points`:''}.`;
+    return `<button class="tal ${st}${sel&&sel[0]===i&&sel[1]===k?' sel':''}" data-i="${i}" data-k="${k}" style="left:${L}%;top:${T}%;${iconStyle(t[1])}" aria-label="${esc(lab)}"></button><div class="rk ${st}${under.has(t[0])?' bk':''}" style="left:${LX}%;top:${LY}%"><button data-rm="1" data-i="${i}" data-k="${k}" aria-label="Remove a point from ${esc(t[0])}" ${r?'':'disabled'}>−</button><span>${x&&x<r?`<i class="rh">${r-x}</i><i class="rx">+${x}</i>`:r}/${t[4]}</span><button data-add="1" data-i="${i}" data-k="${k}" aria-label="Add a point to ${esc(t[0])}" ${addBlock(i,k)?'disabled':''}>+</button></div>`}).join('');
   return `<section class="card tree${i===curTree?' cur':''}" aria-label="${esc(tr.name)}"><div class="thead"><span class="ico" style="${iconStyle(tr.icon)};background-color:#000"></span><div><h3>${esc(tr.name)}</h3><div class="pts">${pts} point${pts===1?'':'s'}</div></div><button class="btn" data-reset="${i}" ${pts?'':'disabled'}>Reset</button></div><div class="grid"><svg class="arrows" viewBox="0 0 400 805" aria-hidden="true">${arrows}</svg>${cells}</div></section>`}
 let curTree=0;
 function render(){
@@ -748,7 +757,9 @@ function render(){
   const sp=total(),av=avail();
   $('spent').textContent=sp;$('avail').textContent=av;
   const rt=$('reqtext');rt.classList.toggle('warn',sp>av);
-  rt.textContent=sp===0?`No points spent. ${av} point${av===1?'':'s'} available.`:sp>av?`Over budget by ${sp-av}. This build needs level ${sp+9}.`:`Needs level ${sp+9}. ${av-sp} point${av-sp===1?'':'s'} left.`;
+  const need=Math.max(1,sp+9-legacy);
+  rt.textContent=sp===0?`No points spent. ${av} point${av===1?'':'s'} available in game.`:sp>av?`${sp-av} point${sp-av===1?'':'s'} past what you have in game (gray). This build needs level ${need}${legacy?` with Talented ${legacy}/5`:''}.`:`Needs level ${need}. ${av-sp} point${av-sp===1?'':'s'} left.`;
+  $('spent').classList.toggle('over',sp>av);$('legacy').value=String(legacy);
   $('racesTop').textContent=`Alliance: ${C.races.join(', ')}`;
   $('treetabs').innerHTML=C.trees.map((t,i)=>`<button data-tab="${i}" aria-pressed="${i===curTree}">${esc(t.name)}<b>${treePts(i)}</b></button>`).join('');
   $('trees').innerHTML=C.trees.map(treeHtml).join('');
@@ -816,8 +827,9 @@ $('classes').addEventListener('click',e=>{const b=e.target.closest('[data-c]');i
   memo[C.slug]=code();curTree=0;notice('');
   if(memo[D.classes[ci].slug]){const m=memo[D.classes[ci].slug].split('-');m[1]=level;load(m.join('-'),true)}else{setClass(ci);render()}});
 const memo={};
-$('level').innerHTML=Array.from({length:60},(_,i)=>60-i).map(n=>`<option value="${n}">${n}${n<10?' (no talents yet)':''}</option>`).join('');
+$('level').innerHTML=Array.from({length:60},(_,i)=>60-i).map(n=>`<option value="${n}">${n}</option>`).join('');
 $('level').addEventListener('change',e=>{level=+e.target.value;render();gridList();drawBuffs()});
+$('legacy').addEventListener('change',e=>{legacy=+e.target.value;render();saveChar()});
 document.body.style.setProperty('--scene','url(bg-clash2.jpg)');
 $('race').addEventListener('change',e=>{race=e.target.value;drawHead();drawStats();drawBuffs();saveChar()});
 $('undo').addEventListener('click',()=>{const s=undo.pop();if(!s)return;const o=JSON.parse(s);ranks=o.ranks;order=o.order;render()});
@@ -1184,7 +1196,7 @@ function drawEnh(){const k=sheetSlot,it=gear[k],o=enhFor(k,it),e=enh[k]||{};
 /* ----- characters ----- */
 let charT=null,dbT=null;
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,gear,sfx,enh,bsel,ssel,csel,t:Date.now()}}
+function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,legacy,gear,sfx,enh,bsel,ssel,csel,t:Date.now()}}
 function charLabel(c){const p=String(c.code||'').split('-'),cl=D?.classes.find(x=>x.slug===p[0]);return `${c.name||'Unnamed'} — ${p[1]||'?'} ${c.race||''} ${cl?.name||''}`.replace(/\s+/g,' ').trim()}
 function drawCharSel(){const s=$('charSel');s.innerHTML=CHARS.map(c=>`<option value="${esc(c.id)}"${c.id===curChar?' selected':''}>${esc(charLabel(c))}</option>`).join('')+'<option value="__new">+ New character</option>'}
 function saveChar(){if(!C||!curChar||loadingChar)return;clearTimeout(charT);charT=setTimeout(()=>{const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;
@@ -1192,7 +1204,7 @@ function saveChar(){if(!C||!curChar||loadingChar)return;clearTimeout(charT);char
 let loadingChar=false;
 function loadChar(id){const c=CHARS.find(x=>x.id===id);if(!c)return;loadingChar=true;curChar=id;curTree=0;
   if(c.code)load(c.code,true);
-  if(c.race&&C.races.includes(c.race))race=c.race;
+  if(c.race&&C.races.includes(c.race))race=c.race;legacy=+c.legacy||0;
   gear=c.gear||{};sfx=c.sfx||{};enh=c.enh||{};bsel=c.bsel||{};ssel=c.ssel||{};csel=c.csel||[];$('cname').value=c.name||'';freshGear();
   loadingChar=false;store.set('ft.cur',curChar);render();drawBuffs();drawCharSel()}
 function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],t:Date.now()},base||{});c.id=c.id||newId();CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
