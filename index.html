@@ -246,6 +246,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
             <button type="button" class="bbtn camp" id="openCamp" aria-describedby="campTip"><svg viewBox="0 0 16 16" aria-hidden="true" class="fire"><path d="M8 1.5c.6 2.6 3.5 3.6 3.5 7a3.5 3.5 0 0 1-7 0c0-1.6.8-2.6 1.6-3.4.1 1.2.7 1.9 1.4 2.1C7 5.5 7.4 3.4 8 1.5z" fill="currentColor"/></svg><span>Campfire</span><b class="bcnt" id="campCnt"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="btip" id="campTip" role="tooltip"></span></button>
             <button type="button" class="bbtn wbuf" id="openWorld" aria-describedby="worldTip"><svg viewBox="0 0 16 16" aria-hidden="true" class="fire"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 8h12M8 1.8c2 2 2 10.4 0 12.4M8 1.8c-2 2-2 10.4 0 12.4" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>World buffs</span><b class="bcnt" id="worldCnt"></b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></svg><span class="btip" id="worldTip" role="tooltip"></span></button>
           </div>
+          <button type="button" class="bclr" id="bReset" hidden title="Turn off every buff, consumable, campfire and world buff">↺ Reset all buffs &amp; consumables</button>
         </div>
         <div class="slots" id="slotsR"></div>
       </div>
@@ -274,6 +275,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .racbox h4{margin:0 0 2px;font:700 12px/1.2 "Source Sans 3",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:var(--gold2)}
 .racbox .rac{font-size:13px;padding:3px 0;line-height:1.25}.racbox .rac small{font-size:11.5px}.racbox .rac:last-child{border-bottom:0}.racbox .bnote{margin:0}
 .bbtns{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.bclr{justify-self:center;margin-top:6px;padding:3px 10px;border-radius:999px;border:1px solid #ff6b6b66;background:#2a1216cc;color:#ff9a9a;font-size:12px;font-weight:600;cursor:pointer}.bclr:hover{border-color:#ff6b6b;color:#ffc0c0}
 .bbtn{position:relative;display:flex;align-items:center;justify-content:center;gap:4px;min-height:38px;padding:4px 5px;border-radius:8px;border:1px solid #d4a73c;background:linear-gradient(180deg,#3d3214,#1d180a);color:#f3cf6a;font:700 12px/1.1 "Source Sans 3",sans-serif;box-shadow:0 0 0 1px #0008,0 0 10px #d4a73c55,inset 0 1px 0 #ffe9a655;cursor:pointer;transition:box-shadow .2s,transform .2s}
 .bbtn svg{width:12px;height:12px;flex:none}
 .bbtn.camp{border-color:#e07a2e;color:#ffc48a;background:linear-gradient(180deg,#3d2412,#1d1009);box-shadow:0 0 0 1px #0008,0 0 10px #e07a2e55,inset 0 1px 0 #ffd2a655}
@@ -1550,6 +1552,7 @@ function afterBuff(){saveChar();drawBuffs();drawStats()}
 let bMode='all';try{bMode=localStorage.getItem('ft.bMode')||'all'}catch{}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-bmode]');if(!b)return;bMode=b.dataset.bmode;try{localStorage.setItem('ft.bMode',bMode)}catch{}drawBuffs();const i=$('bSearch');if(i){i.value='';i.placeholder=bMode==='self'?'Search your self buffs…':bMode==='others'?'Search buffs from others, e.g. fortitude…':'Search buffs, e.g. fortitude or stamina…'}});
 let bsFrom=null;
+$('bReset').addEventListener('click',()=>{const L=activeList();if(!L.length)return;L.forEach(x=>x.rm());try{kings=false}catch{}saveChar();drawBuffs();drawStats();toast(`Cleared ${L.length} buff${L.length===1?'':'s'} and consumable${L.length===1?'':'s'}.`)});
 function openBSheet(kind){$('bshTitle').textContent=kind==='c'?'Consumables':kind==='f'?'Campfire':kind==='w'?'World buffs':'Buffs';$('bBuffCol').hidden=kind!=='b';$('bConsCol').hidden=kind!=='c';$('bCampCol').hidden=kind!=='f';$('bWorldCol').hidden=kind!=='w';if(kind==='f')drawCamp();if(kind==='w')drawWorld();$('bsheet').hidden=false;document.body.style.overflow='hidden';bsFrom=kind;const f=kind==='c'?$('cSearch'):kind==='b'?$('bSearch'):null;if(f&&innerWidth>599)setTimeout(()=>f.focus(),30)}
 function closeBSheet(){$('bsheet').hidden=true;document.body.style.overflow='';const b=bsFrom==='c'?$('openCons'):bsFrom==='f'?$('openCamp'):bsFrom==='w'?$('openWorld'):$('openBuffs');bsFrom=null;b.focus({preventScroll:true})}
 $('openBuffs').addEventListener('click',e=>{if(e.target.closest('.btip'))return;openBSheet('b')});
@@ -1595,7 +1598,7 @@ function activeList(){const L=[];if(!ENH||!C)return L;
   for(const o of CAMP)if(camp.includes(o.id))L.push({kind:'f',name:o.n,sub:'Campfire · '+o.p,ico:'',fire:1,rm:()=>{camp=camp.filter(x=>x!==o.id)}});
   for(const w of WB)if(wbsel.includes(w.id))L.push({kind:'w',name:w.n,sub:'World buff · not in raids',ico:'',world:1,rm:()=>{wbsel=wbsel.filter(x=>x!==w.id)}});
   return L}
-function drawRib(){if(!C||!ENH)return;const now=snapStats(),L=activeList();
+function drawRib(){if(!C||!ENH)return;const now=snapStats(),L=activeList();{const r=$('bReset');if(r){r.hidden=!L.length;r.textContent=`↺ Reset all buffs & consumables (${L.length})`}}
   $('bRib').innerHTML=L.length?L.map(x=>{const df=x.low?null:statDiff(now,without(x.rm));
     return `<div class="ribi${x.kind==='c'?' cons':x.kind==='f'?' campi':x.kind==='w'?' wbi':''}">${x.world?'<span class="bi cico wico">✦</span>':x.fire?'<span class="bi cico">🔥</span>':`<span class="bi" style="${x.ico}"></span>`}<div><div class="rn"><span${x.q!=null?` class="q${x.q|0}"`:''}>${esc(x.name)}</span><small>${esc(x.sub)}</small></div><div class="rr">${x.low?`<span style="color:#ff5050">Needs level ${x.low}</span>`:diffHtml(df)}</div></div></div>`}).join(''):'<p class="ribempty">Nothing added yet. Use the Buffs and Consumables buttons under your character.</p>';
   for(const [kind,btn,tip,cnt,lab] of [['b','openBuffs','buffsTip','buffsCnt','Buffs'],['c','openCons','consTip','consCnt','Consumables'],['f','openCamp','campTip','campCnt','Campfire'],['w','openWorld','worldTip','worldCnt','World buffs']]){const my=L.filter(x=>x.kind===kind);
