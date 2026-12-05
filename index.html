@@ -269,6 +269,25 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .ribi .rn{font-weight:700;font-size:14px;line-height:1.2}.ribi .rn small{font-weight:400;color:var(--dim);font-size:11.5px;margin-left:5px}
 .ribi .rr{font-size:12.5px;line-height:1.3;color:var(--dim)}.ribi .rr .a{color:var(--ink)}.ribi .rr .d{color:#1eff00;font-weight:700}.ribi .rr .ar{color:var(--gold2);margin:0 4px}
 .ribi.cons{border-color:#6a5aa8}
+.rot{padding:14px 16px;display:grid;gap:10px}.rot h2{font-size:20px}
+.rq{display:grid;gap:8px;justify-items:start}.rq p{margin:0;max-width:820px;line-height:1.45}
+.rnote{margin:0;font-size:13px;color:#f5e3a0}.rnote b{color:#f5c518}
+.rhd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.rctl{display:flex;flex-wrap:wrap;gap:12px;align-items:end}.rctl select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;padding:4px 10px}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.rcard{padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--panel2)}
+.rcard h4{margin:0 0 6px;font:700 13px/1.2 "Source Sans 3",sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--gold2)}
+.rcard ol,.rcard ul{margin:0;padding-left:20px;display:grid;gap:4px;font-size:14px;line-height:1.35}.rcard p{margin:0;font-size:14px;color:var(--dim)}
+.rcard.team{border-color:#4a9eff88;background:#0f1d33}
+.rmac{display:grid;gap:8px;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1322}.rmac h4{margin:0;color:var(--gold2);font-family:Cinzel,serif;font-size:16px}
+.ropt{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start;font-size:13px;color:var(--dim)}
+.rchk{display:inline-flex;align-items:center;gap:6px;color:var(--ink);font-size:14px;white-space:nowrap}.rchk input{width:18px;height:18px;accent-color:var(--gold)}
+@media(max-width:599px){.ropt{grid-template-columns:minmax(0,1fr)}}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:8px}
+.mac{border:1px solid #ffffff18;border-radius:8px;background:#060b14;overflow:hidden}
+.mac .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 10px;background:#13203a}.mac .mh .btn{min-height:30px;padding:2px 10px;font-size:13px}
+.mac pre{margin:0;padding:8px 10px;font:13px/1.45 ui-monospace,Consolas,monospace;color:#cfe3ff;white-space:pre-wrap;word-break:break-word}
+.rsrc{margin:0;font-size:12px;color:var(--dim)}.rsrc a{color:#8fc1ff}
 .ribempty{color:var(--dim);font-size:14px;margin:0}
 .sug{position:absolute;left:0;right:0;top:100%;z-index:40;margin:4px 0 0;padding:4px;list-style:none;background:#0b1424fa;border:1px solid var(--line);border-radius:8px;max-height:340px;overflow:auto;box-shadow:0 10px 28px #000b;font-size:14px;color:var(--ink)}
 .sug li{display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:6px;cursor:pointer;min-height:42px}
@@ -318,6 +337,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <p class="bnote">What each one actually adds to your character right now, after talents, Kings and everything else are counted.</p>
   <div class="ribl" id="bRib"></div>
 </section>
+<section class="card rot" id="rotBox" aria-label="Starter rotation"></section>
 
 
 
@@ -1211,7 +1231,194 @@ function drawRib(){if(!C||!ENH)return;const now=snapStats(),L=activeList();
     if(!my.length){$(tip).innerHTML=`<b>${lab}</b><span class="tn">None selected. Click to add ${kind==='c'?'flasks, elixirs, food and more':'buffs from others and your own spells'}.</span>`;continue}
     const tot=statDiff(now,without(()=>my.forEach(x=>x.rm())));
     $(tip).innerHTML=`<b>${lab} (${my.length})</b><div class="tn">${my.map(x=>esc(x.name)).join(' · ')}</div><div style="margin-top:6px">Together they add:</div><div class="tg">${tot.length?tot.map(x=>esc(x.txt)).join('<br>'):'No stat change at this level'}</div>`}}
-{const _ds=drawStats;drawStats=function(){_ds();try{drawRib()}catch(e){console.error(e)}}}
+/* ---- starter rotation: simplified from Icy Veins' WoW Forever rotation guides (Dec 2026) ---- */
+const IV='https://www.icy-veins.com/wow-forever/';
+const ROT={
+ Warrior:[
+  {f:'Arms',role:'melee',url:IV+'arms-warrior-melee-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Keep Battle Shout up','Stack Sunder Armor to 5 if nobody else does','Mortal Strike on cooldown — keep 30 Rage ready for it','Overpower whenever it lights up','Execute once the target is under 20%','Slam as a filler while standing still']],
+    ['AoE (3+ enemies)',['Whirlwind in Berserker Stance','Cleave with spare Rage']]],
+   tips:['Reckless Swings costs health for Rage — use it while you are healthy.'],mac:['Mortal Strike','Overpower','Whirlwind']},
+  {f:'Fury',role:'melee',url:IV+'fury-warrior-melee-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Keep Battle Shout up; Sunder Armor and Demoralizing Shout when needed','Whirlwind on cooldown','Bloodthirst on cooldown','Execute under 20%','Overpower after a dodge when Rage is low']],
+    ['AoE (2+ enemies)',['Whirlwind hits up to four enemies','Cleave a second target with spare Rage']]],
+   tips:['Save Death Wish for burst moments — it is a 3-minute cooldown.'],mac:['Bloodthirst','Whirlwind','Execute']},
+  {f:'Protection',role:'tank',url:IV+'protection-warrior-tank-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Shield Block on cooldown — it does not use the global cooldown','Shield Slam (save Rage for it)','Revenge whenever it lights up','Thunder Clap when ready','Sunder Armor between big hits; Heroic Strike only with spare Rage']],
+    ['AoE',['Thunder Clap hits up to four nearby enemies','Tab between targets with Revenge, Shield Slam and Sunder Armor to hold them']]],
+   tips:['Shield Wall is your "oh no" button: 60% less damage for 12 seconds (Defensive Stance + shield).'],mac:['Shield Slam','Revenge','Sunder Armor']}],
+ Paladin:[
+  {f:'Holy',role:'healer',url:IV+'holy-paladin-healer-pve-rotation-cooldowns-abilities',g:[
+    ['Healing',['Flash of Light is your everyday heal','Holy Light on an Infusion of Light proc or heavy damage','Light\'s Vigil right before group damage, then Holy Shock on that target']],
+    ['Solo / damage',['Judgement and Holy Shock on cooldown, melee in between']]],
+   tips:['Casting pauses mana regen for 5 seconds — stop casting when nobody needs healing.','Blessing of Wisdom keeps healers going.'],mac:['Flash of Light','Holy Light','Holy Shock'],heal:1},
+  {f:'Protection',role:'tank',url:IV+'protection-paladin-tank-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Judgement on cooldown (off the global cooldown; taunts with Seal of Fury)','Holy Strike on cooldown','Consecration when you have the mana','Hammer of Wrath / Holy Wrath when they help']],
+    ['AoE',['Keep Consecration down for threat','Holy Wrath against Undead and Demons']]],
+   tips:['Consecration is mana hungry — watch your mana bar on long pulls.'],mac:['Holy Strike','Judgement','Consecration']},
+  {f:'Retribution',role:'melee',url:IV+'retribution-paladin-melee-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Judgement with Seal of the Crusader if its debuff is missing, then Seal of Command','Consecration on cooldown','Judgement on cooldown','Holy Strike on cooldown','Hammer of Wrath under 20%; Exorcism on Undead and Demons']],
+    ['AoE',['Consecration on cooldown','Holy Wrath on cooldown against Undead and Demons']]],
+   tips:['Seal swapping is advanced — start by keeping one seal up and judging on cooldown.','Divine Shield is for surviving, not damage.'],mac:['Holy Strike','Judgement','Consecration']}],
+ Hunter:[
+  {f:'Beast Mastery',role:'ranged',url:IV+'beast-mastery-hunter-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Hunter\'s Mark before the pull','Send your pet in first (abilities on auto-cast)','Keep Serpent Sting up','Summon Hawk on cooldown, keeping 2 hawks out','Aimed Shot on cooldown; Arcane Shot in between','Stand still so Auto Shot keeps firing']],
+    ['AoE',['Multi-Shot on cooldown','Explosive Trap, then Volley']]],
+   tips:['Bestial Wrath (2 minutes) makes your pet hit 50% harder — use it often.'],mac:['Arcane Shot','Serpent Sting','Multi-Shot']},
+  {f:'Marksmanship',role:'ranged',url:IV+'marksmanship-hunter-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Hunter\'s Mark before the pull','Sniper Shot on cooldown','Aimed Shot on cooldown','Keep Serpent Sting up','Arcane Shot on cooldown','Immolation Trap when they reach melee']],
+    ['AoE',['Explosive Trap on cooldown','Sniper Shot and Arcane Shot (3 or fewer targets)','Channel Volley']]],
+   tips:['Rapid Fire is your big cooldown — line it up with trinkets.'],mac:['Aimed Shot','Arcane Shot','Sniper Shot']},
+  {f:'Survival',role:'ranged',url:IV,g:[
+    ['Single target (general Hunter basics)',['Hunter\'s Mark before the pull','Send your pet in first','Keep Serpent Sting up','Arcane Shot on cooldown','Stand still so Auto Shot keeps firing']],
+    ['AoE',['Multi-Shot on cooldown','Explosive Trap']]],
+   tips:['Icy Veins has no Forever Survival rotation page yet, so these are general Hunter basics.'],mac:['Arcane Shot','Serpent Sting','Multi-Shot']}],
+ Rogue:[
+  {f:'Assassination',role:'melee',url:IV+'assassination-rogue-melee-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Poisons on both weapons','Open from Stealth with Garrote','Keep Slice and Dice and Rupture up','Shank on cooldown (not when Energy is nearly full)','Mutilate to build Combo Points','Eviscerate at 5 Combo Points']]],
+   noaoe:'Assassination has no real AoE — stay on the most dangerous target.',
+   tips:['Cold Blood + a 5-point Eviscerate is your burst.'],mac:['Mutilate','Shank','Eviscerate']},
+  {f:'Combat',role:'melee',url:IV+'combat-rogue-melee-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Poisons on; keep Slice and Dice and Rupture up','Open from Stealth with Garrote','Shank on cooldown if it won\'t cap your Energy','Sinister Strike to build Combo Points','Eviscerate at 5 Combo Points']],
+    ['AoE',['Blade Flurry whenever a second enemy is close']]],
+   tips:['Adrenaline Rush once your opening Energy is spent.'],mac:['Sinister Strike','Shank','Eviscerate']},
+  {f:'Subtlety',role:'melee',url:IV+'subtlety-rogue-melee-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Instant Poison main hand, Deadly Poison off hand','Open with Premeditation + Ambush','Keep Slice and Dice, Rupture and Death Mark up with 5 Combo Points','Shank at 0–3 Combo Points; Ghostly Strike on cooldown','Hemorrhage to build Combo Points']]],
+   noaoe:'Subtlety has no real AoE — stay on the most dangerous target.',
+   tips:['Use Death Mark as often as you can.'],mac:['Hemorrhage','Shank','Ghostly Strike']}],
+ Priest:[
+  {f:'Discipline',role:'healer',url:IV+'discipline-priest-healer-pve-rotation-cooldowns-abilities',g:[
+    ['Healing',['Power Word: Shield to buy time','Penance for fast healing','Heal for steady damage; Renew for chip damage','Flash Heal in emergencies']],
+    ['Group healing',['Prayer of Healing when several people are hurt','Holy Nova on a Searing Light proc when nobody is in danger']]],
+   tips:['Keep Inner Fire up.'],mac:['Power Word: Shield','Penance','Flash Heal'],heal:1},
+  {f:'Holy',role:'healer',url:IV+'holy-priest-healer-pve-rotation-cooldowns-abilities',g:[
+    ['Healing',['Power Word: Shield to buy time','Heal for steady damage; Greater Heal right after a big hit','Renew for chip damage','Flash Heal in emergencies']],
+    ['Group healing',['Prayer of Healing when several people are hurt']],
+    ['Solo / damage',['Holy Fire on the pull, then Smite']]],
+   tips:['Keep Power Word: Fortitude and Inner Fire up before you pull.'],mac:['Heal','Renew','Flash Heal'],heal:1},
+  {f:'Shadow',role:'caster',url:IV+'shadow-priest-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Keep Shadow Word: Pain and Devouring Plague up','Mind Blast on cooldown','Shadow Word: Death on cooldown','Keep Vampiric Embrace up','Mind Flay as a filler — let it finish']]],
+   noaoe:'Shadow has no dedicated AoE in the guide — focus one target at a time.',
+   tips:['Shadow Word: Death hurts you if it doesn\'t kill — watch your health.','Refresh DoTs after they fall off, not early.'],mac:['Mind Blast','Shadow Word: Pain','Mind Flay']}],
+ Shaman:[
+  {f:'Elemental',role:'caster',url:IV+'elemental-shaman-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Drop totems with Call of the Elements before the pull','Keep Flame Shock up','Lightning Mastery with trinkets and racials','Lightning Bolt as your filler']],
+    ['AoE (3+ enemies)',['Fire Nova on cooldown','Chain Lightning on cooldown']]],
+   tips:['Lightning Mastery removes Chain Lightning\'s cooldown for 15 seconds.'],mac:['Lightning Bolt','Flame Shock','Chain Lightning']},
+  {f:'Enhancement',role:'melee',url:IV+'enhancement-shaman-melee-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Magma Totem if it isn\'t down','Keep Flame Shock up','Rage of the Farseer with trinkets','Stormstrike on cooldown','Lightning Bolt at 5 Maelstrom Weapon stacks','Earth Shock; Fire Nova with a Fire totem down']],
+    ['AoE',['Build around Fire Nova on cooldown']]],
+   tips:['Mana is tight early — don\'t overspend in long fights.'],mac:['Stormstrike','Earth Shock','Lightning Bolt']},
+  {f:'Restoration',role:'healer',url:IV+'restoration-shaman-healer-pve-guide',g:[
+    ['Healing',['Healing Wave for single targets (Lesser Healing Wave when fast)','Riptide, then Chain Heal for groups','Healing Stream Totem for steady party healing','Keep buff totems down for your party']]],
+   tips:['Bring water — long fights drain mana.'],mac:['Healing Wave','Chain Heal','Riptide'],heal:1}],
+ Mage:[
+  {f:'Arcane',role:'caster',url:IV+'arcane-mage-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Open with Pyroblast, then Arcane Blast to 4 stacks','Fire Blast on cooldown until Heating Up hits 3, then Pyroblast','Arcane Wrath on cooldown','Arcane Missiles on a Missile Barrage proc','Keep 4 Arcane Blast stacks up']],
+    ['AoE',['Arcane Explosion']]],
+   tips:['Arcane Power is your burst.','Frost Nova is one of your best "get off me" tools.'],mac:['Arcane Blast','Arcane Wrath','Arcane Missiles']},
+  {f:'Fire',role:'caster',url:IV+'fire-mage-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Open with Pyroblast, then Scorch to 5 Improved Scorch','Pyroblast at 3 Heating Up stacks','Fire Blast on cooldown','Frostfire Bolt as your filler','Scorch again before Improved Scorch drops']],
+    ['AoE',['Flamestrike, then Blink in','Blast Wave on cooldown; Cone of Cold','Recast Flamestrike before it ends']]],
+   tips:['Fire Mage can also run a Combustion build — this is the simpler Frostfire Bolt one.'],mac:['Frostfire Bolt','Fire Blast','Pyroblast']},
+  {f:'Frost',role:'caster',url:IV+'frost-mage-ranged-dps-pve-guide',g:[
+    ['Single target',['Start from max range','Frostbolt until Frostbite freezes them','Ice Lance on frozen targets','Frost Nova to set up a freeze when it is safe']],
+    ['AoE (3+ enemies)',['Blizzard','Cone of Cold when they are close']]],
+   tips:['Frost is the safest Mage to learn — slows keep enemies off you.'],mac:['Frostbolt','Ice Lance','Frost Nova']}],
+ Warlock:[
+  {f:'Affliction',role:'caster',url:IV+'affliction-warlock-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Demon Armor up and a demon out','Keep Corruption, Siphon Life and Immolate up','Shadow Bolt on a Nightfall proc','Life Tap for mana (great while moving)','Wrack as your filler']],
+    ['AoE (3+ enemies)',['Hellfire once they are close']]],
+   tips:['Shadow Ward before Shadow damage; make a Healthstone before dangerous pulls.'],mac:['Corruption','Immolate','Shadow Bolt']},
+  {f:'Demonology',role:'caster',url:IV+'demonology-warlock-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Buffs and debuffs up','Searing Pain when Demonic Brand is missing','Keep Immolate and Corruption up','Life Tap for mana','Shadow Bolt as your filler']],
+    ['AoE (3+ enemies)',['Hellfire, or Rain of Fire if you can\'t get close']]],
+   tips:['Keep your Succubus on your main target so Lash of Pain uses Demonic Brand.'],mac:['Shadow Bolt','Searing Pain','Immolate']},
+  {f:'Destruction',role:'caster',url:IV+'destruction-warlock-ranged-dps-pve-rotation-cooldowns-abilities',g:[
+    ['Single target',['Keep Immolate and Corruption up','Conflagrate on cooldown while Immolate is on','Shadowburn when Shadow and Flame is missing or almost over','Incinerate as your filler','Life Tap when your health allows']],
+    ['AoE',['3+ enemies: Hellfire, or Rain of Fire from range','2 enemies: single target, DoTs on both']]],
+   tips:['Life Tap trades health for mana — don\'t tap yourself into danger.'],mac:['Incinerate','Conflagrate','Immolate']}],
+ Druid:[
+  {f:'Balance',role:'caster',url:IV+'balance-druid-ranged-dps-pve-guide',g:[
+    ['Single target',['Keep Moonfire and Insect Swarm up','Wrath as your filler','Mix in Starfire once you have it — Eclipse rewards alternating']]],
+   noaoe:'No Forever Balance AoE guide was found — keep your DoTs on extra targets.',
+   tips:['Faerie Fire on bosses helps your whole group.'],mac:['Wrath','Moonfire','Insect Swarm']},
+  {f:'Feral',role:'melee',url:IV+'feral-druid-melee-dps-and-tank-pve-rotation-cooldowns-abilities',g:[
+    ['Cat Form — single target',['Mark of the Wild and Thorns up; keep Faerie Fire on','Rake and Rip (5 points) when missing; Claw to build points','Shred on Omen of Clarity procs','Shifting Power at about 50 Energy or less','Ferocious Bite at 5 points when Rip has 4+ seconds left']],
+    ['Bear Form — single target',['Primal Bite on cooldown, Lacerate in between','Keep Faerie Fire and Demoralizing Roar up','Maul at 35+ Rage']],
+    ['Bear Form — AoE',['Primal Bite on cooldown, Swipe in between','Spread Faerie Fire; keep Demoralizing Roar up']]],
+   tips:['Cat for damage, Bear when you need to take hits.'],mac:['Claw','Shred','Primal Bite']},
+  {f:'Restoration',role:'healer',url:IV+'restoration-druid-healer-pve-guide',g:[
+    ['Healing',['Mark of the Wild on everyone, Thorns on the tank','Keep Rejuvenation on the tank','Regrowth for bigger heals; Healing Touch for long, steady damage','Swiftmend on someone with Rejuvenation who drops fast']],
+    ['Group healing',['Tranquility for big group damage (long cooldown)']]],
+   tips:['Innervate on cooldown after level 40; sip water between pulls.'],mac:['Rejuvenation','Regrowth','Swiftmend'],heal:1}]};
+const PETCLS=['Hunter','Warlock'];
+const SOLO={melee:['Pull one enemy at a time when you can','Eat between fights instead of starting hurt','Save a defensive or escape for when you drop under 30%'],
+ ranged:['Let your pet take the hits; you stay at range','Don\'t let enemies reach you — slow, trap or step back','Feed and heal your pet between fights'],
+ caster:['Open from max range so they take longer to reach you','Drink before you are empty, not after','Keep a slow, root or fear ready for when something gets close'],
+ healer:['Solo, lead with your damage spells and heal yourself before 50%','Shield or heal-over-time first, then fight','Drink between pulls'],
+ tank:['Take on two or three enemies at once to practice holding them','Use your AoE threat move first, then single-target','Eat between pulls — tanks take the most damage']};
+const TEAM={melee:['Attack the same target as the tank and wait a second or two after the pull so they build threat','Stand behind the enemy — attacks from the front can be parried','Interrupt or stun casters when you can'],
+ ranged:['Wait for the tank to grab the pull before your first big shot','Keep your pet off targets the group is crowd-controlling, and turn Growl off if a tank is with you','Call out when you trap or crowd-control something'],
+ caster:['Give the tank a moment before big casts so you don\'t pull threat','Stay at range and out of cleave and fire on the ground','Use crowd control on what the leader marks'],
+ healer:['Stand where you can see the whole group, but out of the tank\'s pull','Watch your mana and say so when you need to drink','Heal the tank first, then whoever is taking unexpected damage'],
+ tank:['Mark targets (skull first) so everyone attacks the same one','Pull at a pace your healer\'s mana can keep up with','Turn enemies away from the group so cleaves and breaths only hit you']};
+const UTIL={Warrior:['Keep Battle Shout up for the whole party','One warrior keeps 5 Sunder Armor stacks on the boss'],
+ Paladin:['Give everyone the Blessing they need (Might for melee, Wisdom for casters and healers)','Use an Aura that suits the group'],
+ Hunter:['Mark the kill target with Hunter\'s Mark','Use Tranquilizing Shot on enraged enemies if your group needs it'],
+ Rogue:['Apply Expose Armor if no warrior is covering armor reduction','Sap or Blind an extra enemy before the pull'],
+ Priest:['Keep Power Word: Fortitude on the group','Dispel harmful magic and remove disease'],
+ Shaman:['Drop totems that fit the group (Strength of Earth for melee, Mana Spring for casters)','Purge enemy buffs'],
+ Mage:['Arcane Intellect for everyone with mana; conjure food and water','Polymorph what the leader marks; remove curses'],
+ Warlock:['Put your assigned Curse on the boss (Elements, Recklessness, Tongues or Weakness)','Hand out Healthstones and keep a Soulstone on the healer'],
+ Druid:['Mark of the Wild and Thorns on the group','Remove poisons and curses; save Rebirth and Innervate for when they matter']};
+let rotOn=false,rotStyle='solo',rotTot=true,rotPet=true,rotSpec=null;
+try{rotOn=localStorage.getItem('ft.rotOn')==='1';rotStyle=localStorage.getItem('ft.rotStyle')||'solo';rotTot=localStorage.getItem('ft.rotTot')!=='0';rotPet=localStorage.getItem('ft.rotPet')!=='0'}catch{}
+const rsave=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+function macroFor(spell,sp){const cls=C.name,tot=rotTot,pet=rotPet&&PETCLS.includes(cls),help=!!sp.heal;
+  const cond=tot?(help?'[@targettarget,help,nodead][] ':'[@targettarget,harm,nodead][] '):'';
+  const L=['#showtooltip',`/cast ${cond}${spell}`];
+  if(!help){if(sp.role==='melee'||sp.role==='tank')L.push(`/startattack${tot?' [@targettarget,harm,nodead][]':''}`);
+    if(cls==='Hunter')L.push(`/cast ${tot?'[@targettarget,harm,nodead][] ':''}!Auto Shot`);
+    if(pet)L.push(`/petattack${tot?' [@targettarget,harm,nodead][]':''}`)}
+  return L.join('\n')}
+let rotCls=null;
+function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){rotCls=C.name;rotSpec=null}const S=ROT[C.name];if(!S)return;
+  if(!rotOn){box.innerHTML=`<div class="rq"><h2>Want a suggested starter rotation?</h2>
+    <p>Pick your talents and how you want to play, and you'll get an easy starting rotation for single target and AoE (when your spec has AoE), quick tips, ready-to-copy macros, and how to be a good teammate in a group.</p>
+    <p class="rnote"><b>This isn't a meta build.</b> It's a "stop dying all the time and learn your character" starting point, so you can have fun while you make the rotation your own.</p>
+    <button class="btn pri" data-rot="on">Yes, show me</button></div>`;return}
+  const A=analyze(),auto=A&&!A.noTal?A.top:{Warrior:0,Paladin:2,Hunter:1,Rogue:1,Priest:1,Shaman:1,Mage:1,Warlock:0,Druid:1}[C.name],si=rotSpec??auto,sp=S[si];
+  const pet=PETCLS.includes(C.name);
+  const style=rotStyle==='team'?'team':'solo',tipsP=(style==='team'?TEAM:SOLO)[sp.role]||[];
+  box.innerHTML=`<div class="rhd"><h2>Starter rotation</h2><button class="lnk" data-rot="off">Hide</button></div>
+   <p class="rnote"><b>Not a meta build.</b> A "stop dying and learn your character" starting point. Have fun and make it your own as you go.</p>
+   <div class="rctl">
+    <label class="field">Play as<select id="rotSpec">${S.map((x,i)=>`<option value="${i}"${i===si?' selected':''}>${esc(x.f)}${i===auto&&!(A&&A.noTal)?' (your talents)':''}</option>`).join('')}</select></label>
+    <div class="field">How you play<div class="seg"><button type="button" data-rstyle="solo" aria-pressed="${style==='solo'}">Solo / leveling</button><button type="button" data-rstyle="team" aria-pressed="${style==='team'}">In a group</button></div></div>
+   </div>
+   <div class="rgrid">
+    ${sp.g.map(([h,l])=>`<div class="rcard"><h4>${esc(h)}</h4><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}
+    ${sp.noaoe?`<div class="rcard"><h4>AoE</h4><p>${esc(sp.noaoe)}</p></div>`:''}
+    <div class="rcard"><h4>Quick tips</h4><ul>${[...sp.tips,...(style==='solo'?tipsP:[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Some abilities come later or from talents — skip what you don't have yet.</li></ul></div>
+    ${style==='team'?`<div class="rcard team"><h4>Being a good teammate</h4><ul>${[...tipsP,...(UTIL[C.name]||[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Say what you can bring (buffs, crowd control, dispels) when the group forms.</li></ul></div>`:''}
+   </div>
+   <div class="rmac"><h4>Macros</h4>
+    <div class="ropt"><label class="rchk"><input type="checkbox" id="rotTot"${rotTot?' checked':''}> <b>Target of target</b></label><span>${sp.heal?'Target an enemy and your heal lands on whoever that enemy is attacking (usually the tank). Target a friend and it heals them as normal.':'Target a friend (like the tank) and the attack goes to whatever they are attacking, so you can assist without switching targets. Target an enemy and it works as normal.'}</span></div>
+    ${pet?`<div class="ropt"><label class="rchk"><input type="checkbox" id="rotPet"${rotPet?' checked':''}> <b>Pet attack</b></label><span>Adds a line that sends your pet at the same target every time you press the button, so you never need a separate pet key.${rotTot?' With target of target on, your pet follows the tank\'s target too.':''}</span></div>`:''}
+    <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>
+    <p class="rnote">In game: type <b>/macro</b>, click New, paste, and drag it to your bar.</p></div>
+   <p class="rsrc">Simplified from <a href="${esc(sp.url)}" target="_blank" rel="noopener">Icy Veins' WoW Forever ${esc(sp.f)} ${esc(C.name)} guide</a> (December 2026).</p>`}
+$('rotBox').addEventListener('click',e=>{const t=e.target;
+  const r=t.closest('[data-rot]');if(r){rotOn=r.dataset.rot==='on';rsave('ft.rotOn',rotOn?'1':'0');drawRot();return}
+  const st=t.closest('[data-rstyle]');if(st){rotStyle=st.dataset.rstyle;rsave('ft.rotStyle',rotStyle);drawRot();return}
+  const c=t.closest('[data-copy]');if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Macro copied.'),()=>{const ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Macro copied.')}catch{toast('Select the macro text and copy it.')}ta.remove()})}});
+$('rotBox').addEventListener('change',e=>{const t=e.target;
+  if(t.id==='rotSpec'){rotSpec=+t.value;drawRot()}
+  else if(t.id==='rotTot'){rotTot=t.checked;rsave('ft.rotTot',rotTot?'1':'0');drawRot()}
+  else if(t.id==='rotPet'){rotPet=t.checked;rsave('ft.rotPet',rotPet?'1':'0');drawRot()}});
+
+{const _ds=drawStats;drawStats=function(){_ds();try{drawRib()}catch(e){console.error(e)}try{drawRot()}catch(e){console.error(e)}}}
 
 document.querySelector('.bpane').addEventListener('change',e=>{const t=e.target;
   if(t.dataset.gb){const n=t.dataset.gb;if(t.checked){const b=ENH.buffs.find(x=>x.name===n);EXCL.forEach(g=>{if(g.includes(n))g.forEach(o=>{if(o!==n)delete bsel[o]})});bsel[n]=b.ranks[b.ranks.length-1].lvl}else delete bsel[n];afterBuff()}
