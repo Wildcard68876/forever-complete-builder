@@ -309,6 +309,13 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .mac{border:1px solid #ffffff18;border-radius:8px;background:#060b14;overflow:hidden}
 .mac .mh{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 6px 4px 10px;background:#13203a}.mac .mh .btn{min-height:30px;padding:2px 10px;font-size:13px}
 .mac pre{margin:0;padding:8px 10px;font:13px/1.45 ui-monospace,Consolas,monospace;color:#cfe3ff;white-space:pre-wrap;word-break:break-word}
+.ropt{display:flex;flex-wrap:wrap;align-items:center;gap:8px 6px}.ropt .rchk{margin-left:6px}.ropt .rchk:first-child{margin-left:0}
+.rmac .rhd h4{display:inline-flex;align-items:center;gap:8px}
+.qhelp{position:relative;display:inline-grid;place-items:center;width:20px;height:20px;padding:0;border-radius:50%;border:1px solid #f3cf6a;background:#1d180a;color:#f3cf6a;font:800 12px/1 "Source Sans 3",sans-serif;cursor:help;margin-right:10px}
+.qhelp .qt{display:none;position:absolute;left:50%;transform:translateX(-50%);bottom:calc(100% + 8px);z-index:40;width:min(300px,78vw);padding:10px 12px;border-radius:8px;border:1px solid #d4a73c;background:#0b1424fa;box-shadow:0 10px 28px #000b;color:var(--ink);font:400 13px/1.45 "Source Sans 3",sans-serif;text-align:left;white-space:normal;letter-spacing:0;text-transform:none}
+.qhelp .qt>b:first-child{display:block;color:#f3cf6a;margin-bottom:4px}
+@media(hover:hover){.qhelp:not(.shut):hover .qt{display:block}}
+.qhelp.open .qt,.qhelp:focus-visible .qt{display:block}
 .rsrc{margin:0;font-size:12px;color:var(--dim)}.rsrc a{color:#8fc1ff}
 .ribempty{color:var(--dim);font-size:14px;margin:0}
 .sug{position:absolute;left:0;right:0;top:100%;z-index:40;margin:4px 0 0;padding:4px;list-style:none;background:#0b1424fa;border:1px solid var(--line);border-radius:8px;max-height:340px;overflow:auto;box-shadow:0 10px 28px #000b;font-size:14px;color:var(--ink)}
@@ -699,6 +706,9 @@ function drawDps(s){const d=dpsCalc(s),t=TARGETS[dpsTarget];
    <div class="dfoot"><label>Target <select id="dpsT" aria-label="DPS target">${Object.entries(TARGETS).map(([k,v])=>`<option value="${k}"${k===dpsTarget?' selected':''}>${v.name}</option>`).join('')}</select></label><span class="dbase">Think of this as your base DPS.</span></div>`}
 $('dpsBox').addEventListener('click',e=>{const b=e.target.closest('.dt');if(!b)return;const on=b.classList.contains('open');b.classList.toggle('open',!on);b.classList.toggle('shut',on)});
 $('dpsBox').addEventListener('mouseleave',e=>{const b=$('dpsBox').querySelector('.dt');if(b)b.classList.remove('shut')},true);
+document.addEventListener('click',e=>{const q=e.target.closest('.qhelp');if(!q)return;const on=q.classList.contains('open');document.querySelectorAll('.qhelp.open').forEach(x=>x.classList.remove('open'));q.classList.toggle('open',!on);q.classList.toggle('shut',on)});
+document.addEventListener('mouseout',e=>{const q=e.target.closest&&e.target.closest('.qhelp');if(q&&!q.contains(e.relatedTarget))q.classList.remove('shut')});
+document.addEventListener('pointerdown',e=>{document.querySelectorAll('.qhelp.open').forEach(q=>{if(!q.contains(e.target))q.classList.remove('open')})},true);
 /* one popup at a time: a click anywhere else closes the Profile menu and the DPS note */
 document.addEventListener('pointerdown',e=>{
   document.querySelectorAll('details.cmenu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
@@ -1494,8 +1504,8 @@ const UTIL={Warrior:['Keep Battle Shout up for the whole party','One warrior kee
  Mage:['Arcane Intellect for everyone with mana; conjure food and water','Polymorph what the leader marks; remove curses'],
  Warlock:['Put your assigned Curse on the boss (Elements, Recklessness, Tongues or Weakness)','Hand out Healthstones and keep a Soulstone on the healer'],
  Druid:['Mark of the Wild and Thorns on the group','Remove poisons and curses; save Rebirth and Innervate for when they matter']};
-let rotOn=false,rotStyle='solo',rotTot=true,rotPet=true,rotSpec=null;
-try{rotOn=localStorage.getItem('ft.rotOn')==='1';rotStyle=localStorage.getItem('ft.rotStyle')||'solo';rotTot=localStorage.getItem('ft.rotTot')!=='0';rotPet=localStorage.getItem('ft.rotPet')!=='0'}catch{}
+let rotOn=false,rotStyle='solo',rotTot=true,rotPet=true,rotSpec=null,rotMac=false;
+try{rotOn=localStorage.getItem('ft.rotOn')==='1';rotStyle=localStorage.getItem('ft.rotStyle')||'solo';rotTot=localStorage.getItem('ft.rotTot')!=='0';rotPet=localStorage.getItem('ft.rotPet')!=='0';rotMac=localStorage.getItem('ft.rotMac')==='1'}catch{}
 const rsave=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 function macroFor(spell,sp){const cls=C.name,tot=rotTot,pet=rotPet&&PETCLS.includes(cls),help=!!sp.heal;
   const cond=tot?(help?'[@targettarget,help,nodead][] ':'[@targettarget,harm,nodead][] '):'';
@@ -1508,13 +1518,13 @@ let rotCls=null;
 function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){rotCls=C.name;rotSpec=null}const S=ROT[C.name];if(!S)return;
   if(!rotOn){box.innerHTML=`<div class="rq"><h2>Want a suggested starter rotation?</h2>
     <p>Pick your talents and how you want to play, and you'll get an easy starting rotation for single target and AoE (when your spec has AoE), quick tips, ready-to-copy macros, and how to be a good teammate in a group.</p>
-    <p class="rnote"><b>This isn't a meta build.</b> It's a "stop dying all the time and learn your character" starting point, so you can have fun while you make the rotation your own.</p>
+    <p class="rnote">A relaxed starting point: easy to follow, forgiving while you learn, and meant to grow into your own style over time.</p>
     <button class="btn pri" data-rot="on">Yes, show me</button></div>`;return}
   const A=analyze(),auto=A&&!A.noTal?A.top:{Warrior:0,Paladin:2,Hunter:1,Rogue:1,Priest:1,Shaman:1,Mage:1,Warlock:0,Druid:1}[C.name],si=rotSpec??auto,sp=S[si];
   const pet=PETCLS.includes(C.name);
   const style=rotStyle==='team'?'team':'solo',tipsP=(style==='team'?TEAM:SOLO)[sp.role]||[];
   box.innerHTML=`<div class="rhd"><h2>Starter rotation</h2><button class="lnk" data-rot="off">Hide</button></div>
-   <p class="rnote"><b>Not a meta build.</b> A "stop dying and learn your character" starting point. Have fun and make it your own as you go.</p>
+   <p class="rnote">A relaxed starting point: easy to follow, forgiving while you learn, and meant to grow into your own style over time.</p>
    <div class="rctl">
     <label class="field">Play as<select id="rotSpec">${S.map((x,i)=>`<option value="${i}"${i===si?' selected':''}>${esc(x.f)}${i===auto&&!(A&&A.noTal)?' (your talents)':''}</option>`).join('')}</select></label>
     <div class="field">How you play<div class="seg"><button type="button" data-rstyle="solo" aria-pressed="${style==='solo'}">Solo / leveling</button><button type="button" data-rstyle="team" aria-pressed="${style==='team'}">In a group</button></div></div>
@@ -1525,14 +1535,15 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
     <div class="rcard"><h4>Quick tips</h4><ul>${[...sp.tips,...(style==='solo'?tipsP:[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Some abilities come later or from talents — skip what you don't have yet.</li></ul></div>
     ${style==='team'?`<div class="rcard team"><h4>Being a good teammate</h4><ul>${[...tipsP,...(UTIL[C.name]||[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Say what you can bring (buffs, crowd control, dispels) when the group forms.</li></ul></div>`:''}
    </div>
-   <div class="rmac"><h4>Macros</h4>
-    <div class="ropt"><label class="rchk"><input type="checkbox" id="rotTot"${rotTot?' checked':''}> <b>Target of target</b></label><span>${sp.heal?'Target an enemy and your heal lands on whoever that enemy is attacking (usually the tank). Target a friend and it heals them as normal.':'Target a friend (like the tank) and the attack goes to whatever they are attacking, so you can assist without switching targets. Target an enemy and it works as normal.'}</span></div>
-    ${pet?`<div class="ropt"><label class="rchk"><input type="checkbox" id="rotPet"${rotPet?' checked':''}> <b>Pet attack</b></label><span>Adds a line that sends your pet at the same target every time you press the button, so you never need a separate pet key.${rotTot?' With target of target on, your pet follows the tank\'s target too.':''}</span></div>`:''}
-    <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>
-    <p class="rnote">In game: type <b>/macro</b>, click New, paste, and drag it to your bar.</p></div>
+   <div class="rmac">${!rotMac?`<h4>Recommended macros?</h4><p class="rnote" style="color:var(--ink)">Want ready-to-copy macros built from this rotation? You can choose whether they use target of target and pet attack.</p><div><button class="btn pri" data-rmac="on">Yes, show macros</button></div>`:`
+    <div class="rhd"><h4>Macros <button type="button" class="qhelp" aria-label="How to add a macro in game">?<span class="qt" role="tooltip"><b>Adding a macro in game</b>Press <b>Esc</b> → <b>Macros</b> → <b>New</b>. Give it a name and pick an icon (the question mark is fine, it'll show the spell), paste the text, click Save, then drag it to your action bar. You can also type <b>/macro</b> to open the same window.</span></button></h4><button class="lnk" data-rmac="off">Hide macros</button></div>
+    <div class="ropt"><label class="rchk"><input type="checkbox" id="rotTot"${rotTot?' checked':''}> Target of target</label><button type="button" class="qhelp" aria-label="What is target of target?">?<span class="qt" role="tooltip"><b>Target of target</b>${sp.heal?'Target an enemy and your heal lands on whoever it is attacking, usually the tank. Target a friend and it heals them like normal.':'Target a friend, like the tank, and your attack goes to whatever they are fighting, so you can help without switching targets. Target an enemy and it works like normal.'}</span></button>
+    ${pet?`<label class="rchk"><input type="checkbox" id="rotPet"${rotPet?' checked':''}> Pet attack</label><button type="button" class="qhelp" aria-label="What is pet attack?">?<span class="qt" role="tooltip"><b>Pet attack</b>Adds a line that sends your pet after the same target every time you press the button, so you don't need a separate pet key.${rotTot?' With target of target on, your pet follows the tank\'s target too.':''}</span></button>`:''}</div>
+    <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>`}</div>
    <p class="rsrc">Simplified from <a href="${esc(sp.url)}" target="_blank" rel="noopener">Icy Veins' WoW Forever ${esc(sp.f)} ${esc(C.name)} guide</a> (December 2026).</p>`}
 $('rotBox').addEventListener('click',e=>{const t=e.target;
   const r=t.closest('[data-rot]');if(r){rotOn=r.dataset.rot==='on';rsave('ft.rotOn',rotOn?'1':'0');drawRot();return}
+  const rm=t.closest('[data-rmac]');if(rm){rotMac=rm.dataset.rmac==='on';rsave('ft.rotMac',rotMac?'1':'0');drawRot();return}
   const st=t.closest('[data-rstyle]');if(st){rotStyle=st.dataset.rstyle;rsave('ft.rotStyle',rotStyle);drawRot();return}
   const c=t.closest('[data-copy]');if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Macro copied.'),()=>{const ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Macro copied.')}catch{toast('Select the macro text and copy it.')}ta.remove()})}});
 $('rotBox').addEventListener('change',e=>{const t=e.target;
