@@ -36,8 +36,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <div class="bgfill" aria-hidden="true"></div><div class="bgfit" aria-hidden="true"></div>
 
 <style>
-.top{background:linear-gradient(#0f1a2eb8,#0b1424a6);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(2vw,12px) 8px}
-.top .row1{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.top{background:linear-gradient(#0f1a2eb8,#0b1424a6);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);padding:10px max(2vw,12px) 8px;padding-inline:max(max(2vw,12px),calc((100% - 1600px)/2 + max(2vw,12px)))}
+.top .row1{display:flex;align-items:center;gap:12px;justify-content:center;text-align:center}
+.top .hpick,.top .budget{justify-content:center}
+.top .notice{text-align:center}
 .top h1{font-size:24px}
 .top .sub{color:var(--dim);font-size:13px}
 .classes{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:5px;padding:8px 0 4px}
