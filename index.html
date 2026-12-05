@@ -417,7 +417,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .treetabs button{flex:1;min-height:42px;border-radius:8px;border:1px solid var(--line);background:var(--panel);font-size:15px}
 .treetabs button b{color:var(--gold2);margin-left:4px}
 .treetabs button[aria-pressed=true]{border-color:var(--gold);background:#22304d}
-.trees{display:grid;grid-template-columns:repeat(3,minmax(0,400px));justify-content:center;gap:14px}
+.trees{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tree .grid{max-width:440px;margin-inline:auto}
 .tree{padding:10px 10px 12px;container-type:inline-size}
 .thead{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .thead .ico{width:32px;height:32px;border-radius:6px;flex:none}
@@ -487,13 +488,15 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .defbig span{font-size:12px;color:#c3c9d6}.defbig b{font-size:22px;color:#7fc0ff;line-height:1.2}.defbig small{font-size:11px;color:var(--dim)}
 .defb dd.warn{color:#ff8a5a}.defb .defnote{margin:2px 0 0;font-size:11px;color:var(--dim)}
 .tmgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.tmgrid h5{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#c9b98a}.tmgrid ul{margin:0}.team .tmnote{margin:6px 0 0;font-size:12.5px;color:var(--dim)}
-.rsnote{max-width:760px;margin:0 auto 8px;text-align:center;font-size:12.5px;color:#c9b98a}
-.rsnote summary{cursor:pointer;list-style:none;display:inline-block;padding:2px 10px;border-radius:999px;background:#0d1426b3;text-shadow:0 1px 2px #000}
+.rsnote{max-width:860px;margin:0 auto 4px;text-align:center;font-size:14.5px;color:#ffe08a}
+.rsnote summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;border:1px solid #f3cf6a99;background:linear-gradient(180deg,#3a2c0ccc,#1d1606cc);box-shadow:0 0 0 1px #0008,0 0 14px #f3cf6a33;font-weight:600;text-shadow:0 1px 2px #000}
+.rsnote summary::after{content:'Show details ▾';font-size:12px;font-weight:700;color:#1d1500;background:#f3cf6a;border-radius:999px;padding:1px 8px;white-space:nowrap;flex:none}
+.rsnote[open] summary::after{content:'Hide ▴'}
 .rsnote summary::-webkit-details-marker{display:none}
-.rsnote summary:hover{color:#f3cf6a}
-.rsnote svg{width:14px;height:14px;vertical-align:-2px;margin-right:5px;color:#f3cf6a}
+.rsnote summary:hover{border-color:#f3cf6a;box-shadow:0 0 0 1px #0008,0 0 18px #f3cf6a55}
+.rsnote svg{width:18px;height:18px;flex:none;color:#f3cf6a}
 .rsnote[open] summary{color:#f3cf6a}
-.rsnote>div{margin:6px auto 0;padding:8px 12px;border:1px solid #f3cf6a44;border-radius:8px;background:#0d1426cc;color:#d8dbe2;text-align:left;line-height:1.45}
+.rsnote>div{margin:8px auto 0;padding:10px 14px;font-size:14px;border:1px solid #f3cf6a66;border-radius:8px;background:#0d1426cc;color:#d8dbe2;text-align:left;line-height:1.45}
 </style>
 <section class="talpane" aria-label="Talents">
   <details class="rsnote"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.2v4.4M8 10.6v1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Already reset your talents and now it's expensive? Just wait, the price comes back down.</summary>
