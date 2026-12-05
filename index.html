@@ -2206,6 +2206,10 @@ $('charExp').addEventListener('click',()=>{saveCharNow();const c=CHARS.find(x=>x
  const shrink=blob=>new Promise((res,rej)=>{const u=URL.createObjectURL(blob),im=new Image();im.onload=()=>{const s=Math.min(1,1600/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(),'image/jpeg',.85)};im.onerror=()=>{URL.revokeObjectURL(u);rej()};im.src=u});
  async function addImgs(list){for(const f of list){if(!f||!/^image\//.test(f.type))continue;if(shots.length>=MAXN){msg(`Up to ${MAXN} screenshots.`,'err');break}
    try{const b=await shrink(f),file=new File([b],`screenshot-${shots.length+1}.jpg`,{type:'image/jpeg'});shots.push({file,url:URL.createObjectURL(b)})}catch{msg('That image could not be read.','err')}}thumbs()}
+ const stack=files=>Promise.all(files.map(f=>new Promise((res,rej)=>{const u=URL.createObjectURL(f),im=new Image();im.onload=()=>{URL.revokeObjectURL(u);res(im)};im.onerror=rej;im.src=u}))).then(ims=>new Promise((res,rej)=>{
+   const W=Math.min(1600,Math.max(...ims.map(i=>i.width))),gap=12,hs=ims.map(i=>Math.round(i.height*W/i.width)),c=document.createElement('canvas');c.width=W;c.height=hs.reduce((a,b)=>a+b,0)+gap*(ims.length-1);
+   const g=c.getContext('2d');g.fillStyle='#f3cf6a';g.fillRect(0,0,c.width,c.height);let y=0;ims.forEach((im,i)=>{g.drawImage(im,0,y,W,hs[i]);y+=hs[i]+gap});
+   c.toBlob(b=>b?res(new File([b],'screenshots.jpg',{type:'image/jpeg'})):rej(),'image/jpeg',.82)}));
  function open(){msg('');if(!dlg.open)dlg.showModal();setTimeout(()=>$('repText').focus(),30)}
  $('repOpen').addEventListener('click',open);$('repFoot').addEventListener('click',e=>{e.preventDefault();open()});
  $('repCancel').addEventListener('click',()=>dlg.close());
@@ -2232,8 +2236,11 @@ $('charExp').addEventListener('click',()=>{saveCharNow();const c=CHARS.find(x=>x
    if($('repBuild').checked&&C){add('Character',`Level ${level} ${race} ${C.name}`);add('Talents',location.origin+'/#'+code());
      try{saveCharNow();const c=CHARS.find(x=>x.id===curChar);if(c){const o={...c,gear:slimGear(c.gear)};delete o.id;delete o.kind;add('Character code','FT1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))))}}catch{}}
    add('Page',location.href.split('#')[0]);add('Browser',navigator.userAgent);
-   shots.forEach((s,i)=>{const inp=document.createElement('input');inp.type='file';inp.name=i?'attachment'+(i+1):'attachment';const dt=new DataTransfer();dt.items.add(s.file);inp.files=dt.files;f.appendChild(inp)});
-   document.body.appendChild(f);sending=true;$('repSend').disabled=true;msg('Sending…');f.submit();f.remove();
+   sending=true;$('repSend').disabled=true;msg('Sending…');
+   // the email service keeps only one attachment, so several screenshots are stacked into one image
+   (shots.length>1?stack(shots.map(s=>s.file)):Promise.resolve(shots[0]?.file)).then(file=>{
+     if(file){const inp=document.createElement('input');inp.type='file';inp.name='attachment';const dt=new DataTransfer();dt.items.add(file);inp.files=dt.files;f.appendChild(inp);if(shots.length>1)add('Screenshots',`${shots.length}, stacked top to bottom in one image`)}
+     document.body.appendChild(f);f.submit();f.remove()}).catch(()=>{sending=false;$('repSend').disabled=false;msg('The screenshots could not be prepared. Try removing one.','err')});
    waitT=setTimeout(()=>{if(sending){sending=false;$('repSend').disabled=false;msg('No answer from the email service. Please try again, or email contact@wowforevercompletebuilder.com.','err')}},30000)})}
 function importCode(txt){try{const m=String(txt).trim().match(/FT1:([A-Za-z0-9+/=]+)/);if(!m)throw 0;const o=JSON.parse(decodeURIComponent(escape(atob(m[1]))));
   const g={};Object.entries(o.gear||{}).forEach(([k,id])=>{const it=itemById(id);if(it)g[k]=it});saveCharNow();newChar({...o,gear:g,id:newId()});
