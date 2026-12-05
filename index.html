@@ -87,6 +87,26 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .charpane{padding:16px;container-type:inline-size}
 .charhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:12px}
 .cname{display:block;width:100%;max-width:380px;min-height:46px;margin-bottom:6px;padding:6px 12px;border-radius:10px;border:1px solid #4a6ea8;background:linear-gradient(180deg,#1c3157,#12213c);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 14px #3d7bd955;font:700 22px/1.15 Cinzel,Georgia,serif;color:var(--cc,#f39ac0);text-shadow:0 1px 2px #000c;transition:border-color .2s,box-shadow .2s}
+.anab{position:relative;align-self:flex-start;flex:none;width:44px;height:44px;margin-left:auto;padding:6px;border-radius:10px;border:1px solid #f5c51866;background:#2a220c;cursor:pointer;transition:box-shadow .2s,transform .2s}
+.anab svg{width:100%;height:100%;display:block}
+.anab:hover,.anab:focus-visible{box-shadow:0 0 0 1px #000a,0 0 14px #f5c518aa;transform:translateY(-1px);outline:none}
+.anab.hot{animation:anaglow 2.4s ease-in-out infinite}
+@keyframes anaglow{0%,100%{box-shadow:0 0 0 1px #000a,0 0 4px #f5c51844}50%{box-shadow:0 0 0 1px #000a,0 0 16px #f5c518cc}}
+.anat{display:none;position:absolute;right:0;top:calc(100% + 6px);z-index:30;white-space:nowrap;padding:6px 10px;border-radius:8px;border:1px solid #f5c518;background:#0b1424fa;color:#f5c518;font:700 13px/1.3 "Source Sans 3",sans-serif;text-align:left}
+.anat small{display:block;color:var(--dim);font-weight:400}
+.anab:hover .anat,.anab:focus-visible .anat{display:block}
+.ana{display:grid;gap:10px}
+.ana .abld{font-size:15px;line-height:1.4}.ana .abld b{font-family:Cinzel,serif}
+.ana .afoc{display:inline-block;padding:3px 10px;border-radius:999px;border:1px solid #f5c518;background:#2a220c;color:#f5e3a0;font-weight:700;font-size:13px}
+.apri{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0;margin:0;list-style:none;counter-reset:pr}
+.apri li{counter-increment:pr;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#13203a;border:1px solid var(--line);font-size:13px;font-weight:600}
+.apri li::before{content:counter(pr);display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f5c518;color:#1d1500;font:800 11px/1 "Source Sans 3",sans-serif}
+.apri li:nth-child(n+4){opacity:.8}
+.actl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
+.actl select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;padding:2px 8px}
+.prow .aslot{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
+.prow .awarn{color:#f5c518;font-weight:700}
+.prow .ago{padding:6px 12px;border-radius:7px;border:1px solid #1eff0088;background:#14351a;color:#b8ffb0;font-weight:700;font-size:13px;white-space:nowrap}
 .cname:hover{border-color:#6f97d6}.cname:focus{outline:none;border-color:var(--cc,#f39ac0);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 18px #3d7bd9aa}
 .cname::placeholder{color:var(--cc,#f39ac0);opacity:.55}
 .csub{font-weight:700;font-size:16px;color:var(--ink)}.csub .lv{color:var(--gold2)}
@@ -106,8 +126,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .slot svg{width:28px;height:28px;opacity:.45}.slot.has svg{opacity:1}
 .slot .ico{position:absolute;inset:1px;border-radius:3px}
 .slot .x{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;border:1px solid var(--line);background:#13203a;color:var(--ink);font:700 13px/1 sans-serif;display:grid;place-items:center;padding:0}
-.slot .up{position:absolute;left:-5px;bottom:-5px;width:18px;height:18px;border-radius:50%;background:#2a0b10;border:1px solid #e0505a;display:grid;place-items:center}
-.slot .up svg{width:12px;height:12px;opacity:1}
+.slot .up{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#3fd94a,#168a1f);border:1px solid #b8ffb0;box-shadow:0 0 0 1px #000a,0 0 8px #1eff0099;display:grid;place-items:center;pointer-events:none}
+.slot .up svg{width:13px;height:13px}
+.slot.hasup:not(.has)>svg{opacity:.25}
 .fig{position:relative;aspect-ratio:3/4.2;border:1px solid var(--line);border-radius:8px;background:radial-gradient(ellipse at 50% 35%,#3a5a8a 0%,#1a2a48 45%,#0b1322 80%)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 .weap{display:flex;gap:14px;justify-content:center;align-items:flex-start;margin-top:10px}
@@ -151,6 +172,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .dps .dv{padding:6px 8px;border-radius:8px;background:#0b1322b3;border:1px solid #ffffff14}
 .dps .dv span{display:block;font-size:12px;color:var(--dim)}.dps .dv b{display:block;font:800 26px/1.1 Cinzel,serif;color:#fff}.dps .dv small{display:block;font-size:11px;color:var(--dim);line-height:1.3}
 .dps .dv.na b{color:#5d6b88;font-size:18px}
+.dps .dfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.dps .dbase{font:italic 600 13px/1.3 "Source Sans 3",sans-serif;color:#f3cf6a}
 .dps label{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--dim)}
 .dps select{min-height:32px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:14px;padding:2px 6px}
 .buff{display:flex;align-items:center;gap:8px;justify-content:center;min-height:36px;font-size:14px;color:var(--ink);cursor:pointer}.buff input{width:20px;height:20px;accent-color:var(--gold)}.buff small{color:var(--dim)}
@@ -167,6 +190,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <section class="card charpane" aria-label="Character">
   <div class="charhead">
     <div style="flex:1;min-width:180px"><input id="cname" class="cname" placeholder="Name your character" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Character name"><div class="csub" id="charTitle"></div></div>
+    <button type="button" class="anab" id="anaBtn" aria-label="Build analysis: gear that fits your talents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><span class="anat" role="tooltip">Build analysis<small>Gear that fits your talents</small></span></button>
   </div>
   <div class="cbody">
     <div>
@@ -374,7 +398,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .enb.on{border-color:#1eff00;color:#b8ffb0;background:linear-gradient(180deg,#14351a,#0a1d0d);box-shadow:0 0 0 1px #0008,0 0 12px #1eff0066,inset 0 1px 0 #b8ffb055}
 .enb:disabled{opacity:.35;box-shadow:none;cursor:default;filter:grayscale(.6)}
 .weap .enb{order:9;margin-top:2px}
-#slotsR .enb{order:0}
+#slotsR .enb{order:-1}#slotsR .il{order:1}
+@media(max-width:599px){#slotsR .sw .enb{order:9}}
 .enb.ph{visibility:hidden;pointer-events:none}
 .weap .sw,.weap .sw:first-child{flex-direction:column;align-items:center}.weap .il{display:block;min-height:16px;line-height:16px}.weap .sw:first-child .il{order:0;text-align:center}
 .enb .ls{display:none}
@@ -401,6 +426,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .prow .pi{width:40px;height:40px;border-radius:5px;border:2px solid;background-color:#13203a;display:grid;place-items:center;font:700 16px/1 Cinzel,serif}
 .prow .pn{display:block;font-weight:600;line-height:1.2}.prow small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
 .dl{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:flex-end;max-width:170px;font-size:12px;font-weight:700}.dl .up{color:#1eff00}.dl .dn{color:#ff5050}
+.prow .afit{color:#f5c518;font-weight:700}
 .eh{font-size:15px;margin:4px 0 0;color:var(--gold2);font-family:Cinzel,serif}
 .pempty{color:var(--dim);font-size:14px;margin:4px 0}
 @media(max-width:599px){.sheet{place-items:end stretch;padding:0}.shbox{width:100%;max-height:88vh;border-radius:14px 14px 0 0}.shctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.shctl input{grid-column:1/-1}.dl{max-width:96px}.prow{grid-template-columns:36px minmax(0,1fr) auto;gap:8px}.prow .pi{width:36px;height:36px}}
@@ -541,7 +567,7 @@ function drawDps(s){const d=dpsCalc(s),t=TARGETS[dpsTarget];
      const tipC=[`Crit chance vs ${t.name.toLowerCase()}: ${crit.toFixed(1)}%${t.lvl&&t.lvl>level?` (your sheet shows ${s.crit.toFixed(1)}%; higher-level targets lower it by ${(t.lvl-level).toFixed(0)}%)`:''}`,`Average crit hit: ${Math.round(ch)} (double a normal hit${m.dr?', after armor':''})`,`About ${share.toFixed(0)}% of your main-hand auto attack damage comes from crits.`,d.ranged&&d.ranged.label.indexOf('Wand')<0?`Ranged crit chance: ${d.ranged.tb.crit.toFixed(1)}%`:''].filter(Boolean).join('\n');
      return `<div class="dv" title="${esc(tipC)}"><span>Crit (melee)</span><b>${crit.toFixed(1)}%</b><small>Avg crit hit ${Math.round(ch).toLocaleString('en-US')} · ${share.toFixed(0)}% of damage</small></div>`})()}
    ${d.ranged?`<div class="dv" title="${esc(tip(d.ranged))}"><span>${esc(d.ranged.label)}</span><b>${d.ranged.dps.toFixed(1)}</b><small>${esc(gear['Ranged / relic'].name)}</small></div>`:`<div class="dv na"><span>Ranged / wand</span><b>—</b><small>No ranged weapon equipped</small></div>`}</div>
-   <label>Target <select id="dpsT" aria-label="DPS target">${Object.entries(TARGETS).map(([k,v])=>`<option value="${k}"${k===dpsTarget?' selected':''}>${v.name}</option>`).join('')}</select></label>`}
+   <div class="dfoot"><label>Target <select id="dpsT" aria-label="DPS target">${Object.entries(TARGETS).map(([k,v])=>`<option value="${k}"${k===dpsTarget?' selected':''}>${v.name}</option>`).join('')}</select></label><span class="dbase">Think of this as your base DPS.</span></div>`}
 document.querySelector('.scol').addEventListener('change',e=>{if(e.target.id==='dpsT'){dpsTarget=e.target.value;try{localStorage.setItem('ft.dpsT',dpsTarget)}catch{}drawStats()}});
 try{dpsTarget=localStorage.getItem('ft.dpsT')||'boss';if(!TARGETS[dpsTarget])dpsTarget='boss'}catch{}
 function drawStats(){
@@ -566,18 +592,64 @@ function drawStats(){
   const miss=Object.keys(gear).filter(k=>gear[k].rnd&&!sfxOf(k)?.n).length;
   $('sfxWarn').hidden=!miss;$('sfxWarn').innerHTML=miss?`${miss} equipped item${miss>1?'s have':' has'} random “of the …” stats that aren't counted yet. <button class="lnk" data-gostab="eq">Set ${miss>1?'them':'it'} in Equipment</button>`:''}
 let ups={},kings=false,ENH=null,enh={},bsel={},ssel={},csel=[],CHARS=[],curChar=null;
+/* ---- build analysis: reads the talents you picked and ranks gear for them. It never suggests talent changes. ---- */
+const MELEE=(o)=>Object.assign({str:1,ap:.5,agi:.55,crit:14,hit:14,sta:.3,armor:.002,wdps:12},o);
+const CASTER=(o)=>Object.assign({sp:1,crit:10,hit:12,int:.45,spi:.1,sta:.2,mp5:1},o);
+const HEALER=(o)=>Object.assign({heal:1,int:.9,spi:.4,mp5:2.2,crit:8,sta:.2},o);
+const TANK=(o)=>Object.assign({sta:1,def:1.3,armor:.06,dodge:12,parry:11,block:6,blockval:.4,str:.4,agi:.5,hit:4,wdps:2},o);
+const P_MEL=['Strength','Crit','Hit','Agility','Weapon DPS','Attack Power','Stamina'];
+const SPECS={
+ Warrior:[{f:'Melee damage',w:MELEE(),p:P_MEL},{f:'Melee damage',w:MELEE({wdps:13}),p:P_MEL},{f:'Tanking',w:TANK(),p:['Stamina','Defense','Armor','Dodge / Parry / Block','Strength','Hit']}],
+ Paladin:[{f:'Healing',w:HEALER({spi:.2}),p:['Healing power','Intellect','Crit','Mana per 5','Stamina']},{f:'Tanking',w:TANK({int:.35,sp:.5,str:.3}),p:['Stamina','Defense','Armor','Spell damage','Intellect','Block']},{f:'Melee damage',w:MELEE({int:.2,sp:.15,agi:.45}),p:['Strength','Crit','Hit','Weapon DPS','Agility','Attack Power','Intellect']}],
+ Hunter:[0,1,2].map(()=>({f:'Ranged damage',w:{agi:1,ap:.45,rap:.45,crit:13,hit:14,int:.3,sta:.3,str:.02,rdps:12},p:['Agility','Hit','Crit','Ranged weapon DPS','Attack Power','Intellect','Stamina']})),
+ Rogue:[0,1,2].map(()=>({f:'Melee damage',w:{agi:1,str:.5,ap:.5,crit:14,hit:16,sta:.3,wdps:12},p:['Agility','Hit','Crit','Weapon DPS','Strength','Attack Power','Stamina']})),
+ Priest:[{f:'Healing',w:HEALER({spi:.6}),p:['Healing power','Intellect','Spirit','Mana per 5','Crit','Stamina']},{f:'Healing',w:HEALER({spi:.65}),p:['Healing power','Intellect','Spirit','Mana per 5','Crit','Stamina']},{f:'Spell damage (Shadow)',w:CASTER({sch:{Shadow:1},crit:6,sta:.4,spi:.3}),p:['Shadow damage','Hit','Intellect','Stamina','Crit','Spirit']}],
+ Shaman:[{f:'Spell damage (Nature & Fire)',w:CASTER({sch:{Nature:1,Fire:.6},mp5:1.5}),p:['Spell damage','Crit','Hit','Intellect','Mana per 5','Stamina']},{f:'Melee damage',w:MELEE({agi:.7,int:.2}),p:['Strength','Crit','Hit','Agility','Weapon DPS','Attack Power','Intellect']},{f:'Healing',w:HEALER({spi:.15,mp5:2.5}),p:['Healing power','Mana per 5','Intellect','Crit','Stamina']}],
+ Mage:[{f:'Spell damage (Arcane)',w:CASTER({sch:{Arcane:1,Frost:.5,Fire:.5},int:.6,spi:.2}),p:['Spell damage','Hit','Crit','Intellect','Spirit','Stamina']},{f:'Spell damage (Fire)',w:CASTER({sch:{Fire:1}}),p:['Fire damage','Hit','Crit','Intellect','Stamina']},{f:'Spell damage (Frost)',w:CASTER({sch:{Frost:1},crit:8}),p:['Frost damage','Hit','Crit','Intellect','Stamina']}],
+ Warlock:[{f:'Spell damage (Shadow)',w:CASTER({sch:{Shadow:1},crit:6,sta:.5,int:.35,spi:.25}),p:['Shadow damage','Hit','Stamina','Intellect','Crit','Spirit']},{f:'Spell damage (Shadow)',w:CASTER({sch:{Shadow:1,Fire:.4},crit:7,sta:.55,int:.35}),p:['Shadow damage','Hit','Stamina','Intellect','Crit']},{f:'Spell damage (Shadow & Fire)',w:CASTER({sch:{Shadow:1,Fire:.6},crit:9,sta:.4,int:.35}),p:['Spell damage','Hit','Crit','Stamina','Intellect']}],
+ Druid:[{f:'Spell damage (Nature & Arcane)',w:CASTER({sch:{Nature:1,Arcane:1},spi:.25}),p:['Spell damage','Crit','Hit','Intellect','Spirit','Stamina']},{f:'Feral (cat & bear)',w:{agi:1,str:1.05,ap:.5,crit:13,hit:13,sta:.6,armor:.02,def:.4,dodge:6},p:['Agility','Strength','Hit','Crit','Stamina','Attack Power']},{f:'Healing',w:HEALER({spi:.6}),p:['Healing power','Intellect','Spirit','Mana per 5','Crit','Stamina']}]};
+const DEF_SPEC={Warrior:0,Paladin:2,Hunter:1,Rogue:1,Priest:1,Shaman:1,Mage:1,Warlock:0,Druid:1};
+function analyze(){if(!C)return null;const sp=SPECS[C.name];if(!sp)return null;
+  const pts=C.trees.map((t,i)=>treePts(i)),tot=pts.reduce((a,b)=>a+b,0);
+  let mix=pts.map(p=>p*p);const sum=mix.reduce((a,b)=>a+b,0);if(!sum){mix=pts.map((_,i)=>i===DEF_SPEC[C.name]?1:0)}else mix=mix.map(m=>m/sum);
+  const W={},sch={};mix.forEach((m,i)=>{if(!m)return;const w=sp[i].w;Object.entries(w).forEach(([k,v])=>{if(k==='sch')Object.entries(v).forEach(([s2,v2])=>sch[s2]=(sch[s2]||0)+v2*m);else W[k]=(W[k]||0)+v*m})});W.sch=sch;
+  const top=mix.indexOf(Math.max(...mix));const second=mix.map((m,i)=>[m,i]).filter(([m,i])=>i!==top&&m>=.25).map(x=>x[1]);
+  return {W,pts,tot,top,second,spec:sp[top],tree:C.trees[top].name,noTal:!tot}}
+const SCH_RE=/Increases damage done by (Shadow|Fire|Frost|Arcane|Nature|Holy) spells and effects by up to (\d+)/i,DMG_RE=/^Equip: Increases damage done by magical spells and effects by up to (\d+)/i;
+function spX(it){if(it._sx)return it._sx;const o={sch:{},dmg:0};(it.fx||[]).forEach(f=>{let m=f.match(SCH_RE);if(m){o.sch[m[1]]=(o.sch[m[1]]||0)+(+m[2])}else if((m=f.match(DMG_RE))&&!(it.stats||{}).sp)o.dmg+=+m[1]});return it._sx=o}
+const isMeleeW=it=>it.type==='Weapon'&&['Main hand','One-hand','Two-hand','Off hand'].includes(it.slot);
+const isRangedW=it=>it.type==='Weapon'&&['Ranged','Thrown'].includes(it.slot)&&it.sub!=='Wand';
+function fitScore(it,A,slotKey){if(!it||!A)return 0;const W=A.W,st=it.stats||{};let s=0;
+  for(const k in W){if(k==='sch'||k==='wdps'||k==='rdps')continue;s+=(+st[k]||0)*W[k]}
+  const x=spX(it);s+=x.dmg*(W.sp||0);for(const k in x.sch)s+=x.sch[k]*(W.sp||0)*(W.sch[k]||0);
+  if(W.wdps&&it.dps&&isMeleeW(it))s+=W.wdps*it.dps*(it.slot==='Off hand'||slotKey==='Off hand'?.5:1);
+  if(W.rdps&&it.dps&&isRangedW(it))s+=W.rdps*it.dps;
+  return Math.round(s*10)/10}
+const PRIM=['str','agi','int','spi','ap','sp','heal'];
+function offBuild(it,A){if(!it||!A)return null;const st=it.stats||{};let all=0,bad=0;const badK={};
+  PRIM.forEach(k=>{const v=+st[k]||0;if(!v)return;const wt=(k==='sp'||k==='heal'?Math.max(A.W.sp||0,A.W.heal||0):A.W[k]||0);all+=v;if(wt<.3){bad+=v;badK[k==='heal'?'sp':k]=1}});
+  return all>=8&&bad/all>=.6?Object.keys(badK).map(statName):null}
+let anaQ=9;try{anaQ=+(localStorage.getItem('ft.anaQ')||9)}catch{}
+let AN=null,offs={};
 function findUpgrades(){
-  ups={};const cl=cls();if(!cl||!ITEMS.length)return;
-  const pool=ITEMS.filter(it=>ilvlOk(it)&&rq(it)<=level&&(it.q??0)>=+pkf.q&&(!pkf.type||it.type===pkf.type)&&pkf.stats.every(f=>(it.stats?.[f.k]||0)>=(+f.min||0)));
-  const sc=it=>(it.ilvl||0)*1000+Object.values(it.stats||{}).reduce((a,b)=>a+(+b||0),0)/100;
-  const taken=new Set(Object.values(gear).map(i=>i.id));
+  ups={};offs={};AN=analyze();const cl=cls();if(!cl||!ITEMS.length||!AN)return;
+  const pool=ITEMS.filter(it=>!it.rnd&&rq(it)<=level&&(it.q??0)<=anaQ&&(it.q??0)>=1);
+  const taken=new Set(Object.values(gear).map(i=>i.id));const best={};
+  const pick=(k,ex)=>{let b=null,bs=-1;for(const it of pool){if(!accepts(k,it)||!canUse(it,k)||(ex&&ex.has(it.id)))continue;
+      if(ARMOR_SLOTS.includes(k)&&it.type!==armorFor(cl))continue;
+      if(k==='Main hand'&&it.slot==='Two-hand'&&cl.block&&AN.spec.f==='Tanking')continue;
+      const sc=fitScore(it,AN,k);if(sc>bs||(sc===bs&&b&&(it.ilvl||0)>(b.ilvl||0))){b=it;bs=sc}}return b&&bs>0?[b,bs]:null};
+  const used=new Set();
   for(const k of [...SLOTS_L,...SLOTS_R,...SLOTS_B]){if(k==='Shirt'||k==='Tabard')continue;
-    if(k==='Off hand'&&((ups['Main hand']||gear['Main hand'])?.slot==='Two-hand'))continue;
-    const cur=gear[k];let best=null;
-    for(const it of pool){if(!accepts(k,it)||!canUse(it,k)||(taken.has(it.id)&&it.id!==cur?.id))continue;
-      if(ARMOR_SLOTS.includes(k)&&!pkf.type&&it.type!==armorFor(cl))continue;
-      if(!best||sc(it)>sc(best))best=it}
-    if(best&&best.id!==cur?.id&&(best.ilvl||0)>(cur?(cur.ilvl||0):-1)){ups[k]=best;taken.add(best.id)}}}
+    const cur=gear[k];if(cur){const ob=offBuild(withSfx(k),AN);if(ob)offs[k]=ob}
+    if(k==='Off hand'&&((best['Main hand']?.[0])||gear['Main hand'])?.slot==='Two-hand')continue;
+    const ex=new Set([...used,...[...taken].filter(id=>id!==cur?.id)]);
+    let b=pick(k,ex);if(!b)continue;
+    if(k==='Main hand'&&b[0].slot==='Two-hand'&&cl.weap){const one=(()=>{let bb=null,bs=-1;for(const it of pool){if(it.slot==='Two-hand'||!accepts(k,it)||!canUse(it,k)||ex.has(it.id))continue;const sc=fitScore(it,AN,k);if(sc>bs){bb=it;bs=sc}}return bb?[bb,bs]:null})();
+      const oh=pick('Off hand',new Set([...ex,one?.[0]?.id]));if(one&&oh&&one[1]+oh[1]>b[1])b=one}
+    best[k]=b;used.add(b[0].id);
+    const cs=cur?fitScore(withSfx(k),AN,k):0;
+    if(b[0].id!==cur?.id&&b[1]>cs*1.05+.5)ups[k]={it:b[0],sc:b[1],cs}}}
 function drawHead(){if(!C)return;$('cname').style.setProperty('--cc',C.color);$('charTitle').innerHTML=`Level <span class="lv">${level}</span> <span style="color:${esc(C.color)}">${esc(C.name)}</span>`}
 let wHover=null;
 function drawWcap(){const it=gear[wHover||'Main hand']||(!wHover&&gear['Off hand']);$('wcap').textContent=it?`${it.name}${it.dmg?` (${it.dmg[0]}-${it.dmg[1]})`:''}`:''}
@@ -823,12 +895,14 @@ function drawSlots(){
   findUpgrades();
   document.querySelectorAll('.slot[data-slot]').forEach(b=>{const k=b.dataset.slot,it=gear[k],up=ups[k];
     b.className='slot'+(it?' has qb'+(it.q|0)+' q'+(it.q|0):'')+(pkf.slot&&k.replace(/ \d$/,'')===pkf.slot?' cur':'');
-    b.innerHTML=(it&&it.ix!=null?`<span class="ico" style="${icoStyle(it)}"></span>`:gly(k))+(it?`<span class="x" data-unequip="${esc(k)}" aria-label="Unequip ${esc(it.name)}">×</span>`:'')+(up?`<span class="up" title="Upgrade: ${esc(up.name)} (${up.ilvl})"><svg viewBox="0 0 12 12"><path d="M6 11 1.5 5.5h3V1h3v4.5h3z" fill="#e0505a"/></svg></span>`:'');
-    b.title=(it?'':`${k}: empty — tap to search this slot`)+(up?`${it?'':'\n'}Upgrade available: ${up.name} (${up.ilvl})`:'');
+    b.innerHTML=(it&&it.ix!=null?`<span class="ico" style="${icoStyle(it)}"></span>`:gly(k))+(it?`<span class="x" data-unequip="${esc(k)}" aria-label="Unequip ${esc(it.name)}">×</span>`:'')+(up?`<span class="up" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 2v8M2 6h8" stroke="#eaffe6" stroke-width="2.2" stroke-linecap="round"/></svg></span>`:'');
+    if(up)b.classList.add('hasup');
+    b.title=(it?'':`${k}: empty — tap to search this slot`)+(up?`${it?'':'\n'}Better for your build: ${up.it.name} (item level ${up.it.ilvl})`:'');
     if(it&&enh[k]&&Object.keys(enh[k]).length)b.insertAdjacentHTML('beforeend','<span class="edot" aria-hidden="true"></span>');
     const eb=b.parentElement.querySelector('.enb');if(eb){eb.disabled=!it;eb.classList.toggle('on',!!(it&&enh[k]&&Object.keys(enh[k]).length))}
     const il=b.parentElement.querySelector('.il');il.textContent=it?.ilvl||'';il.className='il'+(it?' q'+(it.q|0):'')});
   $('gEmpty').style.display=Object.keys(gear).length?'none':'';
+  {const n=Object.keys(ups).length+Object.keys(offs).length,ab=$('anaBtn');ab.classList.toggle('hot',n>0);ab.querySelector('.anat').innerHTML=`Build analysis<small>${n?`${n} suggestion${n===1?'':'s'} for your talents`:'Gear that fits your talents'}</small>`}
   drawStats();drawWcap()}
 
 $('eqlist').addEventListener('change',e=>{const row=e.target.closest('[data-sslot]');if(!row)return;const k=row.dataset.sslot,it=gear[k];if(!it)return;
@@ -1065,16 +1139,40 @@ function openPicker(k){sheetKind='pick';sheetSlot=k;pickQ='';openSheet(`${k}: ch
 function drawPicker(){const k=sheetSlot,qw=pickQ.trim().toLowerCase().split(/\s+/).filter(Boolean);
   if(!ITEMS.length){$('pkList').innerHTML='<p class="pempty">Items are still loading…</p>';return}
   const all=ITEMS.filter(it=>accepts(k,it)&&canUse(it,k)&&rq(it)<=level);
-  const L=all.filter(it=>(it.q??0)>=pickMinQ&&nameHit(it,qw)).sort((a,b)=>(b.ilvl||0)-(a.ilvl||0)||a.name.localeCompare(b.name));
+  const A=AN||analyze(),fs=new Map(all.map(it=>[it.id,fitScore(it,A,k)]));
+  const L=all.filter(it=>(it.q??0)>=pickMinQ&&nameHit(it,qw)).sort((a,b)=>(fs.get(b.id)-fs.get(a.id))||(b.ilvl||0)-(a.ilvl||0)||a.name.localeCompare(b.name));const topId=!qw.length&&L[0]&&fs.get(L[0].id)>0?L[0].id:null;
   const cur=gear[k];
-  $('pkInfo').textContent=`${L.length} item${L.length===1?'':'s'} a level ${level} ${race} ${C.name} can use${L.length>150?', showing the top 150 by item level':''}. Tap one to equip it.`;
+  $('pkInfo').textContent=`${L.length} item${L.length===1?'':'s'} a level ${level} ${race} ${C.name} can use${L.length>150?', showing the top 150':''}, best fit for your ${A?esc(A.noTal?'class':A.tree+' talents'):'build'} first. Tap one to equip it.`;
   $('pkList').innerHTML=(cur?`<button class="prow" data-premove="1"><span class="pi" style="border-color:#ff5050;color:#ff5050">×</span><span><span class="pn">Remove ${esc(cur.name)}</span><small>Leave this slot empty</small></span><span></span></button>`:'')+
-   (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&pickSfx?' of '+esc(pickSfx):''}</span><small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&!pickSfx?'<br>Random “of …” stats':''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)}</span></button>`).join(''):'<p class="pempty">Nothing matches. Try another name or rarity.</p>')}
+   (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&pickSfx?' of '+esc(pickSfx):''}</span>${it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&!pickSfx?'<br>Random “of …” stats':''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)}</span></button>`).join(''):'<p class="pempty">Nothing matches. Try another name or rarity.</p>')}
 $('shBody').addEventListener('click',e=>{
   if(sheetKind==='pick'){
     if(e.target.closest('[data-premove]')){const it=gear[sheetSlot];delete gear[sheetSlot];delete enh[sheetSlot];saveGear();drawSlots();closeSheet();if(it)toast(`Removed ${it.name}.`);return}
     const b=e.target.closest('[data-pick]');if(!b)return;const it=itemById(b.dataset.pick);if(!it)return;const keep=pendSfx;pendSfx=pickSfx||null;const k=sheetSlot;equip(it,k);pendSfx=keep;if(gear[k]?.id===it.id)closeSheet()}
   else if(sheetKind==='enh'){const b=e.target.closest('[data-en]');if(!b)return;const f=b.dataset.ef,id=b.dataset.en,k=sheetSlot;enh[k]=enh[k]||{};if(id)enh[k][f]=id;else delete enh[k][f];if(!Object.keys(enh[k]).length)delete enh[k];saveChar();drawSlots();drawEnh()}});
+function openAna(){sheetKind='ana';sheetSlot=null;openSheet('Build analysis');drawAna()}
+function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p class="pempty">Pick a class first.</p>';return}
+  const mix=C.trees.map((t,i)=>`${A.pts[i]} ${esc(t.name)}`).join(' · ');
+  const sec=A.second.map(i=>SPECS[C.name][i]).filter(x=>x.f!==A.spec.f);
+  const rows=Object.entries(ups),ob=Object.entries(offs);
+  const row=(k,it,extra,btn)=>`<div class="prow" data-anatip="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="aslot">${esc(k)}</span><span class="pn q${it.q|0}">${esc(it.name)}</span><small>${extra}</small></span>${btn}</div>`;
+  $('shBody').innerHTML=`<div class="ana">
+   <div class="abld"><b style="color:${esc(C.color)}">${esc($('cname').value.trim()||C.name)}</b> — level ${level} ${esc(race)} ${esc(C.name)}<br><span style="color:var(--dim)">Talents: ${mix}</span></div>
+   <div><span class="afoc">${esc(A.spec.f)}${A.noTal?'':' · '+esc(A.tree)}</span>${sec.length?` <span class="afoc" style="opacity:.75">+ ${esc(sec.map(x=>x.f).join(', '))}</span>`:''}</div>
+   ${A.noTal?`<p class="bnote" style="margin:0">No talent points are spent yet, so this uses a common ${esc(C.name)} setup (${esc(C.trees[DEF_SPEC[C.name]].name)}). Spend points and it follows your talents.</p>`:''}
+   <div><h4 class="eh" style="margin:0 0 6px">Stat priority for your talents</h4><ol class="apri">${A.spec.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
+   <p class="bnote" style="margin:0">Read from the talents you picked. This never changes your talents. It only points to gear that suits them.</p>
+   <div class="actl"><label for="anaQ">Suggest items up to</label><select id="anaQ"><option value="9">Any rarity</option><option value="4">Epic</option><option value="3">Rare</option><option value="2">Uncommon</option></select></div>
+   <h4 class="eh" style="margin:0">Better gear for this build ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length})</span>`:''}</h4>
+   <div class="plist">${rows.length?rows.map(([k,u])=>row(k,u.it,`Item level ${u.it.ilvl||'?'}${gear[k]?' · replaces '+esc(withSfx(k).name):' · slot is empty'}<br><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(u.it,k)}</span>`,`<button class="ago" data-anaeq="${esc(k)}" data-id="${esc(u.it.id)}">Equip</button>`)).join(''):'<p class="pempty">Your gear already fits this build as well as anything at your level. Nice!</p>'}</div>
+   ${ob.length?`<h4 class="eh" style="margin:0">Equipped items that don't suit this build</h4><div class="plist">${ob.map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, which these talents don't use much.`,`<button class="ago" data-anapick="${esc(k)}" style="border-color:#f5c51888;background:#2a220c;color:#f5e3a0">Browse</button>`)}).join('')}</div>`:''}
+  </div>`;
+  $('anaQ').value=String(anaQ)}
+$('anaBtn').addEventListener('click',openAna);
+$('shBody').addEventListener('change',e=>{if(e.target.id==='anaQ'){anaQ=+e.target.value;try{localStorage.setItem('ft.anaQ',anaQ)}catch{}drawSlots();drawAna()}});
+$('shBody').addEventListener('click',e=>{if(sheetKind!=='ana')return;
+  const q=e.target.closest('[data-anaeq]');if(q){const it=itemById(q.dataset.id);if(it){equip(it,q.dataset.anaeq);drawAna()}return}
+  const p=e.target.closest('[data-anapick]');if(p){closeSheet();openPicker(p.dataset.anapick)}});
 function openEnh(k){if(!gear[k]){toast(`Equip something in ${k} first.`);return}sheetKind='enh';sheetSlot=k;openSheet(`${k}: enhancements`);drawEnh()}
 function drawEnh(){const k=sheetSlot,it=gear[k],o=enhFor(k,it),e=enh[k]||{};
   if(!ENH){$('shBody').innerHTML='<p class="pempty">Loading enhancements…</p>';return}
