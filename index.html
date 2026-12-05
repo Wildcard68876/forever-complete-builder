@@ -64,7 +64,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <nav class="classes" id="classes" aria-label="Class" hidden></nav>
   <div class="hpick">
     <label class="field">Character<select id="charSel"></select></label>
-    <button class="btn" id="charNew">+ New</button>
+    <button class="btn" id="charNew" hidden>+ New</button>
     <details class="cmenu"><summary class="btn">Manage</summary><div class="cmbox">
       <p>Characters save in this browser automatically, and follow your Claude account when you're signed in.</p>
       <div class="row"><button class="btn" id="charExp">Copy character code</button><button class="btn" id="charDel">Delete this character</button></div>
@@ -310,7 +310,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
       <button class="btn" id="copyText">Copy as text</button>
     </div>
     <div class="codebox"><input id="codeIn" placeholder="Paste a build code, e.g. druid-60-55-0-0" aria-label="Build code" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button></div>
-    <p class="hint">Use + and − under each talent, or tap a talent to add a point. Press and hold a talent (or right-click on a computer) to remove one. To share, use this page's Share button: the link opens this exact build.</p>
+    <p class="hint">Use + and − under each talent, or tap a talent to add a point. Press and hold a talent (or right-click on a computer) to remove one. To share a build, use Copy build code, or Copy character code in the Manage menu.</p>
   </div>
 
   <div class="cols2">
@@ -605,7 +605,6 @@ function render(){
   drawHead();drawSlots();saveChar();
   renderInfo();renderSummary();renderSaved();
   $('undo').disabled=!undo.length;$('resetAll').disabled=!sp;$('saveBtn').disabled=!sp;
-  try{const h='#'+code();if(location.hash!==h)history.replaceState(null,'',h)}catch{}
   if(fk){const el=trees.querySelector(`${fk[2]}[data-i="${fk[0]}"][data-k="${fk[1]}"]`);if(el)el.focus({preventScroll:true})}
 }
 function renderInfo(){
@@ -686,7 +685,7 @@ $('blist').addEventListener('click',e=>{const l=e.target.closest('[data-load]'),
   if(d){const b=builds.find(x=>x.id===d.dataset.del);if(!b)return;if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Sure?';setTimeout(()=>{d.dataset.sure='';d.textContent='Delete'},3000);return}
     builds=builds.filter(x=>x!==b);persist(b,true);renderSaved();toast('Build deleted.')}});
 $('fCls').addEventListener('click',()=>{filterAll=false;renderSaved()});$('fAll').addEventListener('click',()=>{filterAll=true;renderSaved()});
-window.addEventListener('hashchange',()=>{if(D&&location.hash.slice(1)!==code()){curTree=0;load(location.hash)}});
+window.addEventListener('hashchange',()=>{if(D&&location.hash.length>1){saveCharNow();newChar({code:location.hash.slice(1),name:'Shared build'});clearHash();toast('Opened the shared build as a new character.')}});
 
 
 /* ---- gear: item search grid + drag and drop onto the character ---- */
@@ -1009,7 +1008,7 @@ let charT=null,dbT=null;
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,gear,sfx,enh,bsel,ssel,csel,t:Date.now()}}
 function charLabel(c){const p=String(c.code||'').split('-'),cl=D?.classes.find(x=>x.slug===p[0]);return `${c.name||'Unnamed'} — ${p[1]||'?'} ${c.race||''} ${cl?.name||''}`.replace(/\s+/g,' ').trim()}
-function drawCharSel(){const s=$('charSel');s.innerHTML=CHARS.map(c=>`<option value="${esc(c.id)}"${c.id===curChar?' selected':''}>${esc(charLabel(c))}</option>`).join('')}
+function drawCharSel(){const s=$('charSel');s.innerHTML=CHARS.map(c=>`<option value="${esc(c.id)}"${c.id===curChar?' selected':''}>${esc(charLabel(c))}</option>`).join('')+'<option value="__new">+ New character</option>'}
 function saveChar(){if(!C||!curChar||loadingChar)return;clearTimeout(charT);charT=setTimeout(()=>{const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;
   store.set('ft.chars',CHARS);store.set('ft.cur',curChar);drawCharSel();clearTimeout(dbT);dbT=setTimeout(()=>{if(db&&uid){try{db.collection('data/users/'+uid).doc(c.id).set(c)}catch{}}},1500)},250)}
 let loadingChar=false;
@@ -1019,7 +1018,7 @@ function loadChar(id){const c=CHARS.find(x=>x.id===id);if(!c)return;loadingChar=
   gear=c.gear||{};sfx=c.sfx||{};enh=c.enh||{};bsel=c.bsel||{};ssel=c.ssel||{};csel=c.csel||[];$('cname').value=c.name||'';freshGear();
   loadingChar=false;store.set('ft.cur',curChar);render();drawBuffs();drawCharSel()}
 function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],t:Date.now()},base||{});c.id=c.id||newId();CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
-$('charSel').addEventListener('change',e=>{saveCharNow();loadChar(e.target.value);toast(`Switched to ${charLabel(CHARS.find(x=>x.id===curChar))}.`)});
+$('charSel').addEventListener('change',e=>{if(e.target.value==='__new'){$('charNew').click();return}saveCharNow();loadChar(e.target.value);toast(`Switched to ${charLabel(CHARS.find(x=>x.id===curChar))}.`)});
 function saveCharNow(){if(!C||!curChar)return;clearTimeout(charT);const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;store.set('ft.chars',CHARS)}
 $('charNew').addEventListener('click',()=>{saveCharNow();newChar({code:`${C.slug}-${level}`});toast('New character added. Give it a name above the gear.');$('cname').focus()});
 $('charDel').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete this character'},3000);return}
@@ -1036,7 +1035,8 @@ $('charFile').addEventListener('change',e=>{const f=e.target.files?.[0];if(!f)re
 $('cname').addEventListener('input',()=>saveChar());
 $('clsSel').addEventListener('change',e=>{const b=$('classes').querySelector(`[data-c="${e.target.value}"]`);if(!b)return;b.click();
   let n=0;for(const k in gear)if(!canUse(gear[k],k)){delete gear[k];delete enh[k];n++}saveGear();drawSlots();drawBuffs();saveChar();if(n)toast(`${n} item${n>1?'s':''} this class can't use ${n>1?'were':'was'} removed.`)});
-function initChars(){CHARS=store.get('ft.chars',[]);const hash=location.hash.slice(1);
+function clearHash(){try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}}
+function initChars(){setTimeout(clearHash,0);CHARS=store.get('ft.chars',[]);const hash=location.hash.slice(1);
   if(!CHARS.length){const g=store.get('ft.gear.'+C.slug,{}),sx=store.get('ft.sfx.'+C.slug,{}),nm=store.get('ft.name.'+C.slug,'');const kg=store.get('ft.kings',false);
     newChar({code:code(),race,gear:g,sfx:sx,name:nm,bsel:kg?{'Blessing of Kings':20}:{}});return}
   const want=store.get('ft.cur',CHARS[0].id),c=CHARS.find(x=>x.id===want)||CHARS[0];
