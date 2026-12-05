@@ -552,8 +552,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
       <button class="btn" id="copyCode">Copy build code</button>
       <button class="btn" id="copyText">Copy as text</button>
     </div>
-    <div class="codebox"><input id="codeIn" placeholder="Paste a build code, e.g. druid-60-55-0-0" aria-label="Build code" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button></div>
-    <p class="hint">Use + and − under each talent, or tap a talent to add a point. Press and hold a talent (or right-click on a computer) to remove one. To share a build, use Copy build code, or Copy character code in the Manage menu.</p>
+    <div class="codebox"><input id="codeIn" placeholder="Paste a build code or a Wowhead Forever talent link" aria-label="Build code or talent link" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button></div>
+    <p class="hint">Use + and − under each talent, or tap a talent to add a point. Press and hold a talent (or right-click on a computer) to remove one. To share a build, use Copy build code, or Copy character code in the Manage menu. To bring in a build from Wowhead's Forever talent calculator, paste its link in the box above and press Open.</p>
   </div>
 
   <div class="cols2">
@@ -1158,7 +1158,23 @@ async function copy(txt,okMsg){try{await navigator.clipboard.writeText(txt);toas
 $('copyCode').addEventListener('click',()=>copy(code(),'Build code copied.'));
 $('copyText').addEventListener('click',()=>{const lines=[`${C.name} · level ${level} · ${C.trees.map((t,i)=>`${t.name} ${treePts(i)}`).join(' / ')}`];
   C.trees.forEach((tr,i)=>tr.t.forEach((t,k)=>{if(ranks[i][k])lines.push(`${tr.name}: ${t[0]} ${ranks[i][k]}/${t[4]}`)}));lines.push('Build code: '+code());copy(lines.join('\n'),'Build copied as text.')});
-$('codeGo').addEventListener('click',()=>{const v=$('codeIn').value.trim();if(!v)return;curTree=0;load(v);toast('Build opened.')});
+/* talent links from other calculators -> our build code (slug-level-tree1-tree2-tree3) */
+function linkToCode(v){const t=String(v).trim(),low=t.toLowerCase();
+  const fit=(ci,trees,lax)=>{const cl=D.classes[ci];if(trees.length>3)return null;let tot=0,lost=0;const out=[];for(let i=0;i<3;i++){let s=trees[i]||'';const T=cl.trees[i].t;if(!/^\d*$/.test(s))return null;if(s.length>T.length){if(!lax)return null;lost+=[...s.slice(T.length)].reduce((a,c)=>a+ +c,0);s=s.slice(0,T.length)}let o='';for(let k=0;k<s.length;k++){let r=+s[k];if(r>T[k][4]){if(!lax)return null;lost+=r-T[k][4];r=T[k][4]}tot+=r;o+=r}out.push(o)}trees=out;
+    if(!tot)return null;const lv=Math.max(level,Math.min(60,tot+9-(typeof legacy==='number'?legacy:0)));return {code:`${cl.slug}-${lv}-${[0,1,2].map(i=>(trees[i]||'').replace(/0+$/,'')||'0').join('-')}`,cls:cl.name,tot,lost}};
+  let m=low.match(/talent-calc\/([a-z-]+)\/([^/?#\s]+)/);
+  if(m){if(m[1]==='blizzard')return {err:'That Wowhead link uses Blizzard\'s in-game format, which this site can\'t read yet. On Wowhead, pick the class first, then copy the link again.'};
+    const ci=D.classes.findIndex(c=>c.slug===m[1]);if(ci<0)return {err:`“${m[1]}” isn't a Forever class.`};
+    let seg=m[2].replace(/_.*$/,'');if(/^v\d/.test(seg))seg=seg.slice(2);const r=fit(ci,seg.split('-'),true);return r||{err:'That link\'s talents don\'t match the current Forever trees. Open it on Wowhead, check it still loads, then copy the link again.'}}
+  const ci=D.classes.findIndex(c=>new RegExp('(^|[^a-z])'+c.slug+'([^a-z]|$)').test(low));
+  if(ci>=0){for(const mm of low.matchAll(/(?:^|[^\d])(\d*-\d*-\d*|\d+-\d+|\d{3,})(?=[^\d]|$)/g)){const r=fit(ci,mm[1].split('-'));if(r)return r}}
+  return null}
+$('codeGo').addEventListener('click',()=>{const v=$('codeIn').value.trim();if(!v)return;curTree=0;
+  if(/^[a-z]+-\d+(-\d*){0,3}$/i.test(v)){load(v);toast('Build opened.');return}
+  const r=linkToCode(v);if(r&&r.code){load(r.code);$('codeIn').value='';toast(`Imported a ${r.cls} build with ${r.tot} talent points.${r.lost?` ${r.lost} point${r.lost===1?'':'s'} didn't fit the current Forever trees, so check it over.`:''}`);return}
+  if(r&&r.err){toast(r.err);return}
+  if(/^https?:|\//.test(v)){toast('Couldn\'t read talents from that link. Wowhead Forever talent calculator links work best.');return}
+  load(v);toast('Build opened.')});
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('codeGo').click()});
 $('saveForm').addEventListener('submit',e=>{e.preventDefault();if(!total())return;
   const name=$('bName').value.trim()||`${C.name} ${C.trees.map((t,i)=>treePts(i)).join('/')}`;
