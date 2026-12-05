@@ -4,6 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Forever Complete Builder</title>
+<meta name="description" content="Plan WoW Forever characters: talents, gear with suffixes and enchants, buffs, consumables and full stats.">
+<meta name="theme-color" content="#0b1322">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon-48.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Complete Builder">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -579,6 +586,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     </section>
   </div>
   <p class="foot" id="dataFoot">Loading the Forever talent trees…</p>
+  <p class="foot"><a href="privacy.html" style="color:inherit">Privacy policy</a> · Fan-made tool, not affiliated with or endorsed by Blizzard Entertainment.</p>
 </section>
 </main>
 <style>
@@ -2095,6 +2103,11 @@ fetch('talents.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json(
   initChars();
   connectDb();
 }).catch(()=>{$('dataFoot').textContent='The talent data did not load. Check your connection and reload the page.'});
+}
+</script>
+<script>
+if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|claudeusercontent/.test(location.hostname)){
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
 </body>
