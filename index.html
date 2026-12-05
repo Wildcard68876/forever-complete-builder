@@ -452,6 +452,19 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .cmx{flex:none;width:34px;height:34px;border-radius:8px;border:1px solid #ff505066;background:#2a1216;color:#ff8080;font-size:18px;line-height:1;cursor:pointer}
 .cmseq{color:var(--dim);font-size:12px}
 .cmauto{display:inline-block;width:max-content;align-self:flex-start;margin-left:6px;padding:0 6px;border-radius:999px;font-size:10.5px;font-weight:700;color:#7fd4ff;border:1px solid #4aa3ff66;text-transform:uppercase;letter-spacing:.05em}
+.srow.sbtn{width:100%;background:none;border:0;border-bottom:1px solid #ffffff12;color:inherit;font-family:inherit;text-align:left;cursor:pointer;border-radius:0}
+.srow.sbtn:hover,.srow.sbtn:focus-visible{background:#ffffff0d;outline:none}.srow.sbtn:hover .rl{text-decoration:underline dotted}
+#attrPop{position:fixed;z-index:60;padding:10px 12px;border-radius:10px;border:1px solid #f3cf6a66;background:#0b1322f5;box-shadow:0 10px 30px #000a;color:#d8dbe2;font-size:13px}
+#attrPop[hidden]{display:none}
+#attrPop .aph{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}#attrPop .aph b{color:#f3cf6a}
+#attrPop .apx{background:none;border:0;color:#aab;font-size:20px;cursor:pointer;line-height:1}
+#attrPop ol{list-style:none;margin:0;padding:0;display:grid;gap:5px;max-height:60vh;overflow:auto}
+#attrPop li{position:relative;display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:2px 0 5px}
+#attrPop li i{position:absolute;left:0;bottom:0;height:2px;border-radius:2px;background:#f3cf6a88}
+#attrPop .apn{overflow-wrap:anywhere}#attrPop li b{color:#1eff00}
+#attrPop .apt{align-self:center;line-height:1.5;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;text-align:center;border-radius:999px;padding:1px 0;border:1px solid}
+.apt.k-base{color:#c9b98a}.apt.k-gear{color:#4aa3ff}.apt.k-buff{color:#ff9f5a}.apt.k-talent{color:#c9a0ff}
+#attrPop .apf{margin:6px 0 0;color:var(--dim);font-size:11.5px}
 .rsnote{max-width:760px;margin:0 auto 8px;text-align:center;font-size:12.5px;color:#c9b98a}
 .rsnote summary{cursor:pointer;list-style:none;display:inline-block;padding:2px 10px;border-radius:999px;background:#0d1426b3;text-shadow:0 1px 2px #000}
 .rsnote summary::-webkit-details-marker{display:none}
@@ -714,7 +727,7 @@ function calc(){
   const shield=gear['Off hand']?.type==='Shield',dd=(g.def||0)*.04;
   const hp0=Math.round(55+(cl.hp-55)*((L-1)/59)**2.03)+Math.min(sta,20)+Math.max(sta-20,0)*15;
   const mp0=cl.mana?Math.round(70+(cl.mana-70)*f)+Math.min(int,20)+Math.max(int-20,0)*15:100;
-  return {g,base,at,T,TS,
+  return {g,base,at,T,TS,BX,
     health:Math.round(hp0*(1+(T['hp%']||0)/100))+(g.hp||0),kingsOn:kings||BX.kings,
     mana:cl.mana?Math.round(mp0*(1+(T['mana%']||0)/100))+(g.mana||0):100,pw:cl.pw||'Mana',
     ap,mh:[Math.round(dm[0]+bonus),Math.round(dm[1]+bonus)],
@@ -786,13 +799,20 @@ const GRADE_HELP='Grades compare item level with your character level: S raid-le
 let gsMode='both';try{gsMode=localStorage.getItem('ft.gsMode')||'both'}catch{}
 function gradeOf(il){const r=il/(Math.max(1,level)+5),G=GRADES.find(x=>r>=x[0]);return {g:G[1],c:G[2],d:G[3]}}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-gsm]');if(!b)return;gsMode=b.dataset.gsm;try{localStorage.setItem('ft.gsMode',gsMode)}catch{}drawStats()});
+function attrParts(s,i){const gk=['str','agi','sta','int','spi'][i],L=[['Base ('+race+' '+C.name+', level '+level+')',s.base[i],'base']];
+  Object.keys(gear).forEach(k=>{const w=withSfx(k),v=(+(w.stats||{})[gk]||0)+(+enhStats(k)[gk]||0);if(v)L.push([w.name,v,'gear'])});
+  ((s.BX.amt||{})[gk]||[]).forEach(([n,v])=>{if(v)L.push([n,v,'buff'])});
+  const pre=L.reduce((a,x)=>a+x[1],0),afterK=s.kingsOn?Math.floor(pre*1.1):pre;if(afterK>pre)L.push(['Blessing of Kings (+10%)',afterK-pre,'buff']);
+  if(s.at[i]>afterK)L.push([(s.TS[gk+'%']||['Talents']).join(', '),s.at[i]-afterK,'talent']);
+  return L}
 function drawStats(){
   if(!C)return;const s=calc(),g=s.g,T=s.T,B=(k)=>(g[k]||0)>0||(T[k]||0)>0||(T[k+'%']||0)>0,TT=(...ks)=>ks.flatMap(k=>s.TS[k]||[]).join('\n');
   const row=(l,v,boost,tip,ic)=>`<div class="srow"${tip?` title="${esc(tip)}"`:''}><span class="rl">${ic||''}${esc(l)}:</span><b${boost?' class="gb"':''}>${esc(v)}</b></div>`;
   const sec=(t,c,rows)=>`<div class="ssec" style="--sc:${c}"><h4>${t}</h4>${rows.join('')}</div>`;
   const an=['Strength','Agility','Stamina','Intellect','Spirit'],gk=['str','agi','sta','int','spi'];
   const col1=[sec('General','#4fc3f7',[row('Health',num(s.health),B('sta')||B('hp')||s.kingsOn,'20 + 15 per Stamina above 20, plus base health'+(s.TS['hp%']?'\n'+TT('hp%'):'')),row(s.pw,num(s.mana),s.pw==='Mana'&&(B('int')||B('mana')||s.kingsOn),TT('mana%')),row('Movement Speed',s.speed+'%',B('run'))]),
-    sec('Primary Attributes','#2ec4a6',an.map((n,i)=>row(n,num(s.at[i]),B(gk[i])||s.kingsOn,`Base ${s.base[i]}${g[gk[i]]?' + gear '+g[gk[i]]:''}${s.kingsOn?' + 10% Blessing of Kings':''}${s.TS[gk[i]+'%']?'\n'+TT(gk[i]+'%'):''}`))),
+    sec('Primary Attributes','#2ec4a6',an.map((n,i)=>{const P=attrParts(s,i),sum=t=>P.filter(x=>x[2]===t).reduce((a,x)=>a+x[1],0),gs=sum('gear'),bs=sum('buff'),ts=sum('talent');
+      return `<button type="button" class="srow sbtn" data-attr="${i}" title="${esc(`Base ${s.base[i]}${gs?' + gear '+gs:''}${bs?' + buffs '+bs:''}${ts?' + talents '+ts:''}\nClick to see every contributor.`)}"><span class="rl">${esc(n)}:</span><b${B(gk[i])||s.kingsOn?' class="gb"':''}>${esc(num(s.at[i]))}</b></button>`})),
     sec('Weapons','#ff6a3d',[row('Main Hand',`${s.mh[0]} - ${s.mh[1]}`,!!gear['Main hand']||B('ap')||B('str'),gear['Main hand']?gear['Main hand'].name:'Unarmed'),row('Attack Power',num(s.ap),B('ap')||B('str')||B('agi'))])];
   const col2=[sec('Modifiers','#9b6bff',[row('Hit Chance',pct(s.hit),B('hit'),TT('hit')),row('Critical Strike',pct(s.crit),B('crit')||B('agi'),TT('crit')),row('Spell Damage',num(s.sp),s.sp>0,TT('spInt','spSpi')),row('Spell Healing',num(s.heal),s.heal>0,TT('healInt','healSpi'))]),
     sec('Defense','#3d9bff',[row('Defense',`${s.def} / ${s.defMax}`,B('def')),row('Dodge',pct(s.dodge),B('dodge')||B('agi')||B('def')),row('Block',s.block?pct(s.block).replace('.0%','%'):'0%',s.block&&(B('block')||B('def'))),row('Parry',pct(s.parry),s.parry&&(B('parry')||B('def'))),row('Armor',num(s.armor),B('armor')||B('agi'))]),
@@ -1168,6 +1188,18 @@ $('eqlist').addEventListener('input',e=>{const inp=e.target.closest('[data-sv]')
   x.v[inp.dataset.sv]=Math.max(0,Math.min(99,parseInt(inp.value,10)||0));saveSfx();drawStats2()});
 function drawStats2(){const a=document.activeElement,k=a?.closest?.('[data-sslot]')?.dataset.sslot,sv=a?.dataset?.sv,pos=a?.selectionStart;drawStats();
   if(k&&sv){const n=$('eqlist').querySelector(`[data-sslot="${CSS.escape(k)}"] [data-sv="${sv}"]`);if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch{}}}}
+function showAttr(btn){const i=+btn.dataset.attr,s=calc(),P=attrParts(s,i).sort((a,b)=>b[1]-a[1]),n=['Strength','Agility','Stamina','Intellect','Spirit'][i],tot=s.at[i];
+  let pop=$('attrPop');if(!pop){pop=document.createElement('div');pop.id='attrPop';pop.setAttribute('role','dialog');document.body.appendChild(pop)}
+  const TAG={base:'Base',gear:'Gear',buff:'Buff',talent:'Talent'};
+  pop.innerHTML=`<div class="aph"><b>${n}: ${num(tot)}</b><button type="button" class="apx" aria-label="Close">×</button></div><ol>${P.map(([l,v,t])=>`<li><span class="apt k-${t}">${TAG[t]}</span><span class="apn">${esc(l)}</span><b>+${num(v)}</b><i style="width:${Math.max(2,Math.round(v/Math.max(1,P[0][1])*100))}%"></i></li>`).join('')}</ol><p class="apf">Highest to lowest.</p>`;
+  pop.hidden=false;const r=btn.getBoundingClientRect(),W=innerWidth;pop.style.width=Math.min(360,W-16)+'px';
+  let l=r.left,t=r.bottom+6;if(l+pop.offsetWidth>W-8)l=W-8-pop.offsetWidth;if(t+pop.offsetHeight>innerHeight-8)t=Math.max(8,r.top-pop.offsetHeight-6);
+  pop.style.left=Math.max(8,l)+'px';pop.style.top=t+'px';pop.dataset.for=i}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-attr]'),pop=$('attrPop');
+  if(b){if(pop&&!pop.hidden&&pop.dataset.for===b.dataset.attr){pop.hidden=true;return}showAttr(b);return}
+  if(pop&&!pop.hidden&&(!e.target.closest('#attrPop')||e.target.closest('.apx')))pop.hidden=true});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){const p=$('attrPop');if(p)p.hidden=true}});
+window.addEventListener('scroll',()=>{const p=$('attrPop');if(p)p.hidden=true},{passive:true});
 document.querySelector('.scol').addEventListener('click',e=>{const g=e.target.closest('[data-gostab]');if(g)document.querySelector(`.stabs [data-stab="${g.dataset.gostab}"]`).click()});
 $('cname').addEventListener('input',e=>{if(C)store.set('ft.name.'+C.slug,e.target.value.trim())});
 document.querySelector('.stabs').addEventListener('click',e=>{const b=e.target.closest('[data-stab]');if(!b)return;
@@ -1354,8 +1386,8 @@ const WB=[
  {id:'storm',n:'Might of Stormwind',g:'Alliance — not confirmed yet',s:'Unconfirmed',st:{hp:300,mp5:10},txt:'+300 health, +10 mana every 5 sec, +15% attack and casting speed (speed not counted)',x:'rend'},
  {id:'chief',n:"Warchief's Blessing",g:'Horde — not confirmed yet',s:'Unconfirmed',st:{hp:300,mp5:10},txt:'+300 health, +10 mana every 5 sec, +15% attack and casting speed (speed not counted)',x:'rend'}];
 let wbsel=[];
-function buffFx(){const flat={},pct={},src={};let kg=false;if(!ENH||!C)return {flat,pct,src,kings:false};
-  const add=(st,who)=>Object.entries(st).forEach(([k,v])=>{if(k==='kings'){kg=true;return}if(k.endsWith('%'))pct[k]=(pct[k]||0)+v;else flat[k]=(flat[k]||0)+v;(src[k]=src[k]||[]).push(who)});
+function buffFx(){const flat={},pct={},src={},amt={};let kg=false;if(!ENH||!C)return {flat,pct,src,amt,kings:false};
+  const add=(st,who)=>Object.entries(st).forEach(([k,v])=>{if(k==='kings'){kg=true;return}if(k.endsWith('%'))pct[k]=(pct[k]||0)+v;else flat[k]=(flat[k]||0)+v;(src[k]=src[k]||[]).push(who);(amt[k]=amt[k]||[]).push([who,+v||0])});
   (ENH.racial[race]||[]).forEach(r=>add(r.st,r.name));
   const campOn=CAMP.filter(o=>camp.includes(o.id));
   for(const b of ENH.buffs){const lv=bsel[b.name];if(lv==null)continue;if(campOn.some(o=>o.vs.includes(b.name)&&campWins(o)))continue;const r=rankAt(b,lv);if(r)add(r.st,b.name)}
@@ -1363,7 +1395,7 @@ function buffFx(){const flat={},pct={},src={};let kg=false;if(!ENH||!C)return {f
   for(const w of WB)if(wbsel.includes(w.id))add(w.st,w.n+' (world buff)');
   for(const b of ENH.self){if(b.cls!==C.name)continue;const lv=ssel[b.name];if(lv==null)continue;const r=rankAt(b,Math.min(lv,level));if(r)add(r.st,b.name)}
   for(const id of csel){const c=ENH.cons.find(x=>x.id===id);if(c&&rq(c)<=level)add(c.st,c.name)}
-  return {flat,pct,src,kings:kg}}
+  return {flat,pct,src,amt,kings:kg}}
 const EXCL=[['Power Word: Fortitude','Prayer of Fortitude'],['Mark of the Wild','Gift of the Wild'],['Arcane Intellect','Arcane Brilliance'],['Divine Spirit','Prayer of Spirit'],['Frost Armor','Ice Armor','Mage Armor'],['Demon Skin','Demon Armor'],['Aspect of the Hawk','Aspect of the Monkey']];
 const bIco=b=>b.ix!=null?icoStyle(b):'';
 function drawBuffs(){
