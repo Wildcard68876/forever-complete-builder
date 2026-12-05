@@ -196,6 +196,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .buff{display:flex;align-items:center;gap:8px;justify-content:center;min-height:36px;font-size:14px;color:var(--ink);cursor:pointer}.buff input{width:20px;height:20px;accent-color:var(--gold)}.buff small{color:var(--dim)}
 .snote{font-size:12px;color:var(--dim);margin:4px 0 0}
 .eqlist{list-style:none;margin:0;padding:0;display:grid;gap:2px;font-size:14px}
+@container (min-width:560px){.eqlist{display:block;columns:2;column-gap:22px}.eqlist li{break-inside:avoid}}
 .eqlist li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px;padding:3px 2px;border-bottom:1px solid #ffffff12}
 .eqlist li span{color:var(--dim)}.eqlist li em{font-style:normal;color:var(--dim)}
 .itile.no{opacity:.4}
@@ -618,7 +619,7 @@ function drawDps(s){const d=dpsCalc(s),t=TARGETS[dpsTarget];
    <div class="dn"><div class="dv" title="${esc(tip(d.melee))}"><span>Melee${gear['Off hand']?.type==='Weapon'&&gear['Main hand']?' (both hands)':''}</span><b>${d.melee.dps.toFixed(1)}</b><small>${esc(gear['Main hand']?.name||'Unarmed')}</small></div>
    ${(()=>{const m=d.melee,crit=m.tb.crit,ch=m.avg*2*(1-m.dr),share=m.tb.mult?(crit*2/100)/m.tb.mult*100:0;
      const tipC=[`Crit chance vs ${t.name.toLowerCase()}: ${crit.toFixed(1)}%${t.lvl&&t.lvl>level?` (your sheet shows ${s.crit.toFixed(1)}%; higher-level targets lower it by ${(t.lvl-level).toFixed(0)}%)`:''}`,`Average crit hit: ${Math.round(ch)} (double a normal hit${m.dr?', after armor':''})`,`About ${share.toFixed(0)}% of your main-hand auto attack damage comes from crits.`,d.ranged&&d.ranged.label.indexOf('Wand')<0?`Ranged crit chance: ${d.ranged.tb.crit.toFixed(1)}%`:''].filter(Boolean).join('\n');
-     return `<div class="dv" title="${esc(tipC)}"><span>Crit (melee)</span><b>${crit.toFixed(1)}%</b><small>Avg crit hit ${Math.round(ch).toLocaleString('en-US')} · ${share.toFixed(0)}% of damage</small></div>`})()}
+     return `<div class="dv" title="${esc(tipC)}"><span>Crit chance &amp; crit DPS</span><b>${crit.toFixed(1)}%</b><small>${(m.dps*share/100).toFixed(1)} of your ${m.dps.toFixed(1)} DPS is from crits · avg crit ${Math.round(ch).toLocaleString('en-US')}</small></div>`})()}
    ${d.ranged?`<div class="dv" title="${esc(tip(d.ranged))}"><span>${esc(d.ranged.label)}</span><b>${d.ranged.dps.toFixed(1)}</b><small>${esc(gear['Ranged / relic'].name)}</small></div>`:`<div class="dv na"><span>Ranged / wand</span><b>—</b><small>No ranged weapon equipped</small></div>`}</div>
    <div class="dfoot"><label>Target <select id="dpsT" aria-label="DPS target">${Object.entries(TARGETS).map(([k,v])=>`<option value="${k}"${k===dpsTarget?' selected':''}>${v.name}</option>`).join('')}</select></label><span class="dbase">Think of this as your base DPS.</span></div>`}
 document.querySelector('.scol').addEventListener('change',e=>{if(e.target.id==='dpsT'){dpsTarget=e.target.value;try{localStorage.setItem('ft.dpsT',dpsTarget)}catch{}drawStats()}});
