@@ -486,6 +486,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .defbig>div{display:grid;padding:6px 8px;border-radius:8px;background:#ffffff08;border:1px solid #3d9bff33}
 .defbig span{font-size:12px;color:#c3c9d6}.defbig b{font-size:22px;color:#7fc0ff;line-height:1.2}.defbig small{font-size:11px;color:var(--dim)}
 .defb dd.warn{color:#ff8a5a}.defb .defnote{margin:2px 0 0;font-size:11px;color:var(--dim)}
+.tmgrid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}.tmgrid h5{margin:0 0 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:#c9b98a}.tmgrid ul{margin:0}.team .tmnote{margin:6px 0 0;font-size:12.5px;color:var(--dim)}
 .rsnote{max-width:760px;margin:0 auto 8px;text-align:center;font-size:12.5px;color:#c9b98a}
 .rsnote summary{cursor:pointer;list-style:none;display:inline-block;padding:2px 10px;border-radius:999px;background:#0d1426b3;text-shadow:0 1px 2px #000}
 .rsnote summary::-webkit-details-marker{display:none}
@@ -1658,20 +1659,31 @@ const SOLO={melee:['Pull one enemy at a time when you can','Eat between fights i
  caster:['Open from max range so they take longer to reach you','Drink before you are empty, not after','Keep a slow, root or fear ready for when something gets close'],
  healer:['Solo, lead with your damage spells and heal yourself before 50%','Shield or heal-over-time first, then fight','Drink between pulls'],
  tank:['Take on two or three enemies at once to practice holding them','Use your AoE threat move first, then single-target','Eat between pulls — tanks take the most damage']};
-const TEAM={melee:['Attack the same target as the tank and wait a second or two after the pull so they build threat','Stand behind the enemy — attacks from the front can be parried','Interrupt or stun casters when you can'],
- ranged:['Wait for the tank to grab the pull before your first big shot','Keep your pet off targets the group is crowd-controlling, and turn Growl off if a tank is with you','Call out when you trap or crowd-control something'],
- caster:['Give the tank a moment before big casts so you don\'t pull threat','Stay at range and out of cleave and fire on the ground','Use crowd control on what the leader marks'],
- healer:['Stand where you can see the whole group, but out of the tank\'s pull','Watch your mana and say so when you need to drink','Heal the tank first, then whoever is taking unexpected damage'],
- tank:['Mark targets (skull first) so everyone attacks the same one','Pull at a pace your healer\'s mana can keep up with','Turn enemies away from the group so cleaves and breaths only hit you']};
-const UTIL={Warrior:['Keep Battle Shout up for the whole party','One warrior keeps 5 Sunder Armor stacks on the boss'],
- Paladin:['Give everyone the Blessing they need (Might for melee, Wisdom for casters and healers)','Use an Aura that suits the group'],
- Hunter:['Mark the kill target with Hunter\'s Mark','Use Tranquilizing Shot on enraged enemies if your group needs it'],
- Rogue:['Apply Expose Armor if no warrior is covering armor reduction','Sap or Blind an extra enemy before the pull'],
- Priest:['Keep Power Word: Fortitude on the group','Dispel harmful magic and remove disease'],
- Shaman:['Drop totems that fit the group (Strength of Earth for melee, Mana Spring for casters)','Purge enemy buffs'],
- Mage:['Arcane Intellect for everyone with mana; conjure food and water','Polymorph what the leader marks; remove curses'],
- Warlock:['Put your assigned Curse on the boss (Elements, Recklessness, Tongues or Weakness)','Hand out Healthstones and keep a Soulstone on the healer'],
- Druid:['Mark of the Wild and Thorns on the group','Remove poisons and curses; save Rebirth and Innervate for when they matter']};
+const TEAM={melee:['Give the tank a second or two to grab aggro before you attack, and hit the same target they are on','Stand behind the enemy: attacks from the front can be parried or blocked','Interrupt or stun casters when you can','If you pull aggro, stop attacking for a moment and let the tank take it back'],
+ ranged:['Give the tank a second to grab aggro before your first big shot','Attack the tank\'s target (skull first), never a crowd-controlled one','Call out when you trap or crowd-control something','Stay out of the tank\'s line of fire so they can pull enemies to them'],
+ caster:['Give the tank a moment to build threat before your big casts','Stay at range and out of cleaves, breaths and fire on the ground','Crowd-control what the leader marks, and don\'t break it with damage over time','If an enemy runs at you, move toward the tank so they can pick it up'],
+ healer:['Stand where you can see the whole group, but out of range of the tank\'s pull','Heal the tank first, then whoever is taking surprise damage','Say "drinking" or "OOM" when you need mana so the tank waits','Don\'t heal before the tank has aggro, or enemies will run at you'],
+ tank:['Mark targets (skull first, then X) so everyone attacks the same one','Pull at a pace your healer\'s mana can keep up with, and check before big pulls','Turn enemies away from the group so cleaves and breaths only hit you','Taunt enemies off healers and casters right away']};
+const UTIL={Warrior:['Keep Battle Shout up for the whole party','Keep 5 Sunder Armor stacks on the boss if no other warrior is','Use Intimidating Shout carefully: it can scatter enemies into other packs','Use Thunder Clap and Demoralizing Shout when the tank is a warrior too'],
+ Paladin:['Give each player the right Blessing: Might for melee, Wisdom for casters and healers, Salvation for anyone but the tank','Pick an Aura the group needs (Devotion, Concentration, or a resistance aura)','Cleanse poisons, diseases and magic when the healer is busy','Save Blessing of Protection or Divine Intervention for someone about to die'],
+ Hunter:['Put Hunter\'s Mark on the kill target','Turn off your pet\'s Growl when a real tank is in the group','Use Feign Death if you pull aggro','Tranquilizing Shot enraged enemies, and keep your pet off crowd-controlled targets'],
+ Rogue:['Sap an extra enemy before the pull, and Blind a runner','Kick casters, especially healers and fear casters','Apply Expose Armor only if no warrior is stacking Sunder Armor','Use Vanish or Feint if you pull aggro'],
+ Priest:['Keep Power Word: Fortitude (and Shadow Protection if needed) on everyone','Dispel harmful magic and cure diseases','Use Psychic Scream carefully: it can run enemies into more packs','Use Fade if enemies come after you'],
+ Shaman:['Drop totems that fit the group: Strength of Earth and Windfury for melee, Mana Spring for casters','Tremor Totem against fears, Poison or Disease Cleansing Totem when needed','Purge enemy buffs and interrupt casters with Earth Shock','Keep a Reincarnation ready for a wipe'],
+ Mage:['Offer Conjured food and water before the run, and again when people run low','Arcane Intellect on everyone with mana','Polymorph what the leader marks, and remove curses','Use Frost Nova to save the healer, and Ice Block if you pull aggro'],
+ Warlock:['Cast Soulstone on the healer (or the tank) before the first pull','Give the tank a Healthstone first, then the healer and everyone else','Use Ritual of Summoning to bring latecomers to the dungeon','Put your assigned Curse on the boss (Elements, Recklessness, Tongues or Weakness)','Banish or Fear only what the leader marks, and keep your Voidwalker off Taunt with a real tank'],
+ Druid:['Mark of the Wild and Thorns on the group (Thorns on the tank first)','Remove curses and poisons','Save Rebirth for the healer or tank, and Innervate for the healer\'s mana','Use Hibernate or Entangling Roots on marked targets']};
+const CLROLE={'Warrior|tank':['Use Sunder Armor and Revenge to hold aggro on the skull, and Taunt anything that runs loose','Keep Shield Block up on hard hitters'],
+ 'Paladin|tank':['Turn on Righteous Fury before every pull, and keep Blessing of Sanctuary up','Use Consecration on packs to hold every enemy'],
+ 'Druid|tank':['Start the pull with Faerie Fire (Feral), then Swipe packs and Maul the skull','Keep Thorns and Mark of the Wild on yourself'],
+ 'Druid|healer':['Keep Rejuvenation on the tank before the pull','Innervate yourself or another healer when mana gets low'],
+ 'Priest|healer':['Power Word: Shield the tank right before the pull','Renew on the tank, then save mana for big heals'],
+ 'Shaman|healer':['Keep Mana Spring and healing totems down at every pull','Use Chain Heal when several people are hurt'],
+ 'Paladin|healer':['Keep Blessing of Light or Wisdom on the group','Flash of Light the tank; save Holy Light for big hits'],
+ 'Hunter|ranged':['Keep Aspect of the Hawk up, and Trueshot Aura for the group if you have it','Use a Freezing Trap on an extra enemy, then call it out'],
+ 'Rogue|melee':['Open with Garrote or Cheap Shot only after the tank has aggro','Use poison on both weapons'],
+ 'Mage|caster':['Use Frost Nova to pin enemies away from casters','Sheep the marked target, and recast before it breaks'],
+ 'Warlock|caster':['Use the Succubus to Seduce a marked enemy, or the Imp for its stamina buff']};
 let rotOn=false,rotStyle='solo',rotTot=true,rotPet=true,rotSpec=null,rotMac=false,rotRole=null,rotMo=false;
 try{rotOn=localStorage.getItem('ft.rotOn')==='1';rotStyle=localStorage.getItem('ft.rotStyle')||'solo';rotTot=localStorage.getItem('ft.rotTot')!=='0';rotPet=localStorage.getItem('ft.rotPet')!=='0';rotMac=localStorage.getItem('ft.rotMac')==='1';rotMo=localStorage.getItem('ft.rotMo')==='1'}catch{}
 const rsave=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
@@ -1765,7 +1777,7 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
     ${sp.g.map(([h,l])=>`<div class="rcard"><h4>${esc(h)}</h4><ol>${l.map(x=>`<li>${esc(x)}</li>`).join('')}</ol></div>`).join('')}
     ${sp.noaoe?`<div class="rcard"><h4>AoE</h4><p>${esc(sp.noaoe)}</p></div>`:''}
     <div class="rcard"><h4>Quick tips</h4><ul>${[...sp.tips,...(style==='solo'?tipsP:[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Some abilities come later or from talents — skip what you don't have yet.</li></ul></div>
-    ${style==='team'?`<div class="rcard team"><h4>Being a good teammate</h4><ul>${[...tipsP,...(UTIL[C.name]||[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Say what you can bring (buffs, crowd control, dispels) when the group forms.</li></ul></div>`:''}
+    ${style==='team'?`<div class="rcard team"><h4>Being a good teammate</h4><div class="tmgrid"><div><h5>As a ${({melee:'melee damage',ranged:'ranged damage',caster:'caster damage',healer:'healer',tank:'tank'})[sp.role]||'player'}</h5><ul>${tipsP.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h5 style="color:${esc(C.color)}">As a ${esc(C.name)}</h5><ul>${[...(CLROLE[C.name+'|'+sp.role]||[]),...(UTIL[C.name]||[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p class="tmnote">When the group forms, say what you bring: buffs, crowd control, dispels, food, Healthstones.</p></div>`:''}
    </div>
    <div class="rmac">${!rotMac?`<h4>Recommended macros?</h4><p class="rnote" style="color:var(--ink)">Want ready-to-copy macros built from this rotation? You can choose whether they use target of target and pet attack.</p><div><button class="btn pri" data-rmac="on">Yes, show macros</button></div>`:`
     <div class="rhd"><h4>Macros <button type="button" class="qhelp" aria-label="How to add a macro in game">?<span class="qt" role="tooltip"><b>Adding a macro in game</b>Press <b>Esc</b> → <b>Macros</b> → <b>New</b>. Give it a name and leave the icon on the <b>question mark</b> (the first icon). Because every macro here starts with <b>#showtooltip</b>, the button shows the icon and tooltip of the spell it will cast next, all on its own. Paste the text, click Save, then drag it to your action bar. You can also type <b>/macro</b> to open the same window.</span></button></h4><button class="lnk" data-rmac="off">Hide macros</button></div>
