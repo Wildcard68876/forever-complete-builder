@@ -410,9 +410,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .rk button:hover:not(:disabled){border-color:var(--gold);color:var(--gold2)}
 .rk button:disabled{opacity:.3;cursor:default}
 .rk.bk span{background:#13203a;border-radius:4px}.rk.open{color:var(--ink)}.rk.part{color:var(--green)}.rk.max{color:var(--gold2)}
-.tal.over{border-color:#7d8597;box-shadow:none;filter:grayscale(1) brightness(.8)}
-.tal.mix{box-shadow:0 0 0 1px #0008,0 0 0 3px #7d859755}
-.rk.over{color:#9aa3b5}.rk i{font-style:normal}.rk .rh{color:var(--green)}.rk .rx{color:#9aa3b5}
+.tal.over{filter:none}
+.tal.mix{filter:none}
+.rk.over{color:#ff5050}.rk i{font-style:normal}.rk .rh{color:var(--green)}.rk .rx{color:#ff5050}
 .budget b.over{color:#c7ccd6}
 @media(max-width:599px){.treetabs{display:flex}.trees{grid-template-columns:minmax(0,1fr);max-width:460px;margin:0 auto;width:100%}.tree:not(.cur){display:none}}
 </style>
@@ -886,7 +886,7 @@ function removeBlock(i,k){
 
 function snapshot(){undo.push(JSON.stringify({ranks,order}));if(undo.length>100)undo.shift()}
 function add(i,k){const b=addBlock(i,k);if(b){toast(b);return false}snapshot();ranks[i][k]++;order.push([i,k]);sel=[i,k];notice('');render();
-  const av=avail(),sp=total();if(sp===av+1)toast(`That's more than the ${av} talent point${av===1?'':'s'} a level ${level} character${legacy?` with Talented ${legacy}/5`:''} has in game. Extra points show in gray.`);return true}
+  const av=avail(),sp=total();if(sp===av+1)toast(`That's more than the ${av} talent point${av===1?'':'s'} a level ${level} character${legacy?` with Talented ${legacy}/5`:''} has in game. Extra points show in red.`);return true}
 function remove(i,k){const b=removeBlock(i,k);if(b){toast(b);return false}snapshot();ranks[i][k]--;
   for(let j=order.length-1;j>=0;j--)if(order[j][0]===i&&order[j][1]===k){order.splice(j,1);break}
   sel=[i,k];notice('');render();return true}
@@ -941,7 +941,7 @@ function render(){
   $('spent').textContent=sp;$('avail').textContent=av;
   const rt=$('reqtext');rt.classList.toggle('warn',sp>av);
   const need=Math.max(1,sp+9-legacy);
-  rt.textContent=sp===0?`No points spent. ${av} point${av===1?'':'s'} available in game.`:sp>av?`${sp-av} point${sp-av===1?'':'s'} past what you have in game (gray). This build needs level ${need}${legacy?` with Talented ${legacy}/5`:''}.`:`Needs level ${need}. ${av-sp} point${av-sp===1?'':'s'} left.`;
+  rt.textContent=sp===0?`No points spent. ${av} point${av===1?'':'s'} available in game.`:sp>av?`${sp-av} point${sp-av===1?'':'s'} past what you have in game (red). This build needs level ${need}${legacy?` with Talented ${legacy}/5`:''}.`:`Needs level ${need}. ${av-sp} point${av-sp===1?'':'s'} left.`;
   $('spent').classList.toggle('over',sp>av);$('legacy').value=String(legacy);
   $('racesTop').textContent=`Alliance: ${C.races.join(', ')}`;
   $('treetabs').innerHTML=C.trees.map((t,i)=>`<button data-tab="${i}" aria-pressed="${i===curTree}">${esc(t.name)}<b>${treePts(i)}</b></button>`).join('');
