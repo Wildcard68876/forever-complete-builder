@@ -82,7 +82,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <label class="field">Class<select id="clsSel"></select></label>
     <label class="field">Race<select id="race"></select></label>
     <label class="field">Level<select id="level"></select></label>
-    <label class="field" title="The Talented legacy talent: each rank starts your talent points one level earlier (rank 5 = from level 5). The cap stays 51.">Legacy: Talented<select id="legacy"><option value="0">None</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label>
+    <label class="field" title="The Talented legacy talent: each rank starts your talent points one level earlier (rank 5 = from level 5). The cap stays 51.">Legacy: Talented<select id="legacy"><option value="0">None</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label><div class="field himp"><span class="himph">⚡ Faster: grab it all at once</span><button type="button" class="btn gold" id="gameGoTop" title="Import your class, race, level, talents and gear straight from the game">Import character</button></div>
   </div>
   <p class="hhint"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 7v4.5M8 4.6v.1" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>Class, race, level and Legacy set what gear you can equip and which talents and abilities are open to you.</p>
   <div class="budget"><span><b id="spent">0</b> / <span id="avail">51</span> spent</span><span id="reqtext">No points spent.</span><span id="racesTop"></span></div>
@@ -492,7 +492,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .gimp textarea{width:100%;min-height:140px;border-radius:8px;border:1px solid var(--line);background:#0b1322;color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:8px}
 .gact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .gok{margin:0;color:#7dff7d;font-weight:600}.gwarn{margin:0;color:#ffb84d;font-size:13px}.gerr{margin:0;color:#ff8080}
-.codebox .btn.gold,.gimp .btn.gold{border-color:#f3cf6a;color:#1d1500;background:#f3cf6a;font-weight:700}
+.himp{display:grid;gap:3px}.himph{font-size:11.5px;color:#ffe08a;white-space:nowrap}.himp .btn{min-height:40px;padding:4px 14px;font-size:15px}
+.himp .btn.gold,.codebox .btn.gold,.gimp .btn.gold{border-color:#f3cf6a;color:#1d1500;background:#f3cf6a;font-weight:700}
 .rsnote{max-width:860px;margin:0 auto 4px;text-align:center;font-size:14.5px;color:#ffe08a}
 .rsnote summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;border:1px solid #f3cf6a99;background:linear-gradient(180deg,#3a2c0ccc,#1d1606cc);box-shadow:0 0 0 1px #0008,0 0 14px #f3cf6a33;font-weight:600;text-shadow:0 1px 2px #000}
 .rsnote summary::after{content:'Show details ▾';font-size:12px;font-weight:700;color:#1d1500;background:#f3cf6a;border-radius:999px;padding:1px 8px;white-space:nowrap;flex:none}
@@ -1208,7 +1209,7 @@ function openGameImport(){sheetKind='game';sheetSlot=null;openSheet('Import from
     const warn=[r.miss.length?`Talents not found in the Forever trees: ${r.miss.map(esc).join(', ')}.`:'',r.noItem.length?`Items not in our item list: ${r.noItem.map(esc).join(', ')}.`:'',r.noEnch.length?`Enchants to pick by hand: ${r.noEnch.map(esc).join('; ')}.`:''].filter(Boolean);
     $('gameRes').innerHTML=`<p class="gok">Imported a level ${r.lv} ${esc(r.cls)} with ${r.tp} talent point${r.tp===1?'':'s'} and ${r.ni} item${r.ni===1?'':'s'}.</p>${warn.map(w=>`<p class="gwarn">${w}</p>`).join('')}`;
     toast(`Imported your ${r.cls} from the game.`)})}
-$('gameGo').addEventListener('click',openGameImport);
+$('gameGo').addEventListener('click',openGameImport);$('gameGoTop').addEventListener('click',openGameImport);
 /* talent links from other calculators -> our build code (slug-level-tree1-tree2-tree3) */
 function linkToCode(v){const t=String(v).trim(),low=t.toLowerCase();
   const fit=(ci,trees,lax)=>{const cl=D.classes[ci];if(trees.length>3)return null;let tot=0,lost=0;const out=[];for(let i=0;i<3;i++){let s=trees[i]||'';const T=cl.trees[i].t;if(!/^\d*$/.test(s))return null;if(s.length>T.length){if(!lax)return null;lost+=[...s.slice(T.length)].reduce((a,c)=>a+ +c,0);s=s.slice(0,T.length)}let o='';for(let k=0;k<s.length;k++){let r=+s[k];if(r>T[k][4]){if(!lax)return null;lost+=r-T[k][4];r=T[k][4]}tot+=r;o+=r}out.push(o)}trees=out;
