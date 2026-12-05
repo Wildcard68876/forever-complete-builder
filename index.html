@@ -357,6 +357,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .enb.on{border-color:#1eff00;color:#b8ffb0;background:linear-gradient(180deg,#14351a,#0a1d0d);box-shadow:0 0 0 1px #0008,0 0 12px #1eff0066,inset 0 1px 0 #b8ffb055}
 .enb:disabled{opacity:.35;box-shadow:none;cursor:default;filter:grayscale(.6)}
 .weap .enb{order:9;margin-top:2px}
+#slotsR .enb{order:0}
+.enb.ph{visibility:hidden;pointer-events:none}
+.weap .sw,.weap .sw:first-child{flex-direction:column;align-items:center}.weap .il{display:block;min-height:16px;line-height:16px}.weap .sw:first-child .il{order:0;text-align:center}
 .enb .ls{display:none}
 @media(max-width:599px){.enb .lf{display:none}.enb .ls{display:inline}.weap .sw:first-child{flex-direction:column}.weap .sw:first-child .il{order:0}.weap{gap:6px}.slots .sw{flex-wrap:wrap;justify-content:center;max-width:64px;gap:2px}.slots .sw .enb{order:9;width:100%;justify-content:center;min-height:22px;padding:2px 3px;font-size:9.5px;gap:2px}.slots .sw .enb svg{width:9px;height:9px}.weap .enb{min-height:22px;padding:2px 4px;font-size:9.5px}.weap .enb svg{width:9px;height:9px}}
 .slot .edot{position:absolute;right:2px;bottom:2px;width:8px;height:8px;border-radius:50%;background:#1eff00;box-shadow:0 0 4px #1eff00}
@@ -511,7 +514,7 @@ function drawHead(){if(!C)return;$('charTitle').innerHTML=`Level <span class="lv
 let wHover=null;
 function drawWcap(){const it=gear[wHover||'Main hand']||(!wHover&&gear['Off hand']);$('wcap').textContent=it?`${it.name}${it.dmg?` (${it.dmg[0]}-${it.dmg[1]})`:''}`:''}
 const slotIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>';
-const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z" fill="currentColor"/></svg><span class="lf">Enhancements</span><span class="ls">Enhance</span></button>`:''}</div>`;
+const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0l1.8 5.2L15 7l-5.2 1.8L8 14l-1.8-5.2L1 7l5.2-1.8z" fill="currentColor"/></svg><span class="lf">Enhancements</span><span class="ls">Enhance</span></button>`:`<span class="enb ph" aria-hidden="true"><svg viewBox="0 0 16 16"></svg><span class="lf">Enhancements</span><span class="ls">Enhance</span></span>`}</div>`;
 $('slotsL').innerHTML=SLOTS_L.map(slotHtml).join('');$('slotsR').innerHTML=SLOTS_R.map(slotHtml).join('');$('slotsB').innerHTML=SLOTS_B.map(slotHtml).join('');
 
 let D=null,C=null,cur=0,level=60,ranks=[[],[],[]],order=[],undo=[],sel=null,race='',filterAll=false;
