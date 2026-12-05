@@ -63,14 +63,15 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   </div>
   <nav class="classes" id="classes" aria-label="Class" hidden></nav>
   <div class="hpick">
-    <label class="field">Character<select id="charSel"></select></label>
-    <button class="btn" id="charNew" hidden>+ New</button>
-    <details class="cmenu"><summary class="btn">Manage</summary><div class="cmbox">
+    <div class="field pfield">Profile<details class="cmenu"><summary class="btn">Manage</summary><div class="cmbox">
       <p>Characters save in this browser automatically, and follow your Claude account when you're signed in.</p>
       <div class="row"><button class="btn" id="charExp">Copy character code</button><button class="btn" id="charDel">Delete this character</button></div>
       <label class="field">Import a character code<textarea id="charImpTxt" placeholder="Paste a code that starts with FT1:" spellcheck="false"></textarea></label>
       <div class="row"><button class="btn pri" id="charImp">Import code</button><label class="btn" style="display:inline-grid;place-items:center">Import from file<input type="file" id="charFile" accept=".txt,.json,text/plain" hidden></label></div>
-    </div></details>
+    </div></details></div>
+    <label class="field">Character<select id="charSel"></select></label>
+    <button class="btn" id="charNew" hidden>+ New</button>
+
     <label class="field">Class<select id="clsSel"></select></label>
     <label class="field">Race<select id="race"></select></label>
     <label class="field">Level<select id="level"></select></label>
@@ -183,7 +184,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .dps .qi{display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;border:1px solid #f3cf6a;font:800 11px/1 "Source Sans 3",sans-serif;letter-spacing:0}
 .dps .dtip{display:none;position:absolute;left:0;top:calc(100% + 6px);z-index:30;width:min(300px,80vw);padding:10px 12px;border-radius:8px;border:1px solid #d4a73c;background:#0b1424fa;box-shadow:0 10px 28px #000b;color:var(--ink);font:400 13px/1.45 "Source Sans 3",sans-serif;letter-spacing:0;text-align:left;white-space:normal}
 .dps .dtip b{display:block;color:#f3cf6a;margin-bottom:4px}
-.dps .dt:hover .dtip,.dps .dt:focus .dtip,.dps .dt:focus-within .dtip{display:block}
+@media(hover:hover){.dps .dt:not(.shut):hover .dtip{display:block}}
+.dps .dt.open .dtip,.dps .dt:focus-visible .dtip{display:block}
 .dps .tag{font:700 11px/1 "Source Sans 3",sans-serif;padding:4px 8px;border-radius:999px;background:#5a1620;border:1px solid #e0505a;color:#ffd0d3;white-space:nowrap}
 .dps .dn{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
 .dps .dv{padding:6px 8px;border-radius:8px;background:#0b1322b3;border:1px solid #ffffff14}
@@ -440,7 +442,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .hpick .field{font-size:12px}.hpick select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);padding:4px 10px;font-size:16px;color:var(--ink)}
 .hpick #charSel{min-width:190px;max-width:62vw}.hpick #clsSel{min-width:120px}
 .hpick #level{width:78px}.hpick #legacy{width:96px}
-.cmenu{position:relative}.cmenu summary{list-style:none;display:inline-grid;place-items:center}.cmenu summary::-webkit-details-marker{display:none}
+.cmenu{position:relative}
+.pfield .cmenu summary{min-height:40px;font-size:15px;padding:4px 14px}.cmenu summary{list-style:none;display:inline-grid;place-items:center}.cmenu summary::-webkit-details-marker{display:none}
 .cmbox{position:absolute;z-index:45;top:calc(100% + 6px);left:0;width:min(330px,90vw);display:grid;gap:8px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1424fa;box-shadow:0 10px 28px #000b}
 .cmbox textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid var(--line);background:#0b1322;color:var(--ink);font-size:14px;padding:6px}
 .cmbox p{margin:0;font-size:12px;color:var(--dim)}.cmbox .row{display:flex;gap:6px;flex-wrap:wrap}
@@ -627,6 +630,14 @@ function drawDps(s){const d=dpsCalc(s),t=TARGETS[dpsTarget];
      return `<div class="dv dcol" title="${esc(tip(x))}"><span>${esc(lab)}</span><b>${x.dps.toFixed(1)} <i>DPS</i></b><small>${esc(wn)}</small>
        <dl class="dcr" title="${esc(crTip)}"><div><dt>Crit chance</dt><dd>${tb.crit.toFixed(1)}%</dd></div><div><dt>Normal hit</dt><dd>${Math.round(hitAvg).toLocaleString('en-US')}</dd></div><div><dt>Crit hit</dt><dd class="cc">${Math.round(critAvg).toLocaleString('en-US')}</dd></div><div><dt>Crit : hit ratio</dt><dd>${tb.hit?(tb.crit/tb.hit).toFixed(2):'—'} <em>(1 in ${tb.crit?Math.round(100/tb.crit):'—'} ${x===d.melee?'swings':'shots'})</em></dd></div><div><dt>Damage from crits</dt><dd>${share.toFixed(0)}% · ${cdps.toFixed(1)} DPS</dd></div></dl></div>`}).join('')}</div>
    <div class="dfoot"><label>Target <select id="dpsT" aria-label="DPS target">${Object.entries(TARGETS).map(([k,v])=>`<option value="${k}"${k===dpsTarget?' selected':''}>${v.name}</option>`).join('')}</select></label><span class="dbase">Think of this as your base DPS.</span></div>`}
+$('dpsBox').addEventListener('click',e=>{const b=e.target.closest('.dt');if(!b)return;const on=b.classList.contains('open');b.classList.toggle('open',!on);b.classList.toggle('shut',on)});
+$('dpsBox').addEventListener('mouseleave',e=>{const b=$('dpsBox').querySelector('.dt');if(b)b.classList.remove('shut')},true);
+/* one popup at a time: a click anywhere else closes the Profile menu and the DPS note */
+document.addEventListener('pointerdown',e=>{
+  document.querySelectorAll('details.cmenu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false});
+  const dt=document.querySelector('.dps .dt.open');if(dt&&!dt.contains(e.target))dt.classList.remove('open')},true);
+document.addEventListener('focusin',e=>{document.querySelectorAll('details.cmenu[open]').forEach(d=>{if(!d.contains(e.target))d.open=false})});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('details.cmenu[open]').forEach(d=>{d.open=false;d.querySelector('summary').focus()});const dt=document.querySelector('.dps .dt.open');if(dt)dt.classList.remove('open')});
 document.querySelector('.scol').addEventListener('change',e=>{if(e.target.id==='dpsT'){dpsTarget=e.target.value;try{localStorage.setItem('ft.dpsT',dpsTarget)}catch{}drawStats()}});
 try{dpsTarget=localStorage.getItem('ft.dpsT')||'boss';if(!TARGETS[dpsTarget])dpsTarget='boss'}catch{}
 function drawStats(){
