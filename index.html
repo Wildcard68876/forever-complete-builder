@@ -152,6 +152,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .apri li{counter-increment:pr;display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:8px;background:#13203a;border:1px solid var(--line);font-size:13px;font-weight:600}
 .apri li::before{content:counter(pr);display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#f5c518;color:#1d1500;font:800 11px/1 "Source Sans 3",sans-serif}
 .apri li:nth-child(n+4){opacity:.8}
+.apri li{cursor:help}.apri li:hover,.apri li.on{border-color:#f5c518;opacity:1}
+.awhy{margin:8px 0 0;padding:7px 10px;border-radius:8px;background:#13203a;border:1px solid var(--line);font-size:13px;color:var(--ink,#f3ecdc)}
 .actl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px;color:var(--dim)}
 .actl select{min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;padding:2px 8px}
 .prow .aslot{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
@@ -159,7 +161,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .arec{display:grid;gap:4px;padding:8px;border-radius:10px;border:1px solid var(--line);background:#0b1322}
 .arh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;cursor:pointer;user-select:none}.arh::before{content:"";align-self:center;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--gold2);transition:transform .15s}.arec.open>.arh::before{transform:rotate(90deg)}.arec:not(.open)>:not(.arh){display:none}.acnt{margin-left:auto;font-size:12px;color:var(--dim)}.arh:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}.arh .aslot{display:inline;font-size:12px;color:var(--gold2)}.awhy{font-size:12.5px;color:#f5e3a0}
 .prow.atop{border-color:#f5c51888;background:#1a1a12}
-.alab{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;letter-spacing:.04em}.alab.r{color:#7fd4ff}.alab.d{color:#ff9f5a}.alab.s{color:#c9a0ff}
+.alab{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;letter-spacing:.04em}.alab.r{color:#7fd4ff}.alab.d{color:#ff9f5a}.alab.s{color:#c9a0ff}.alab.b{color:#5fd35a}
 .prow.asoonr{border-color:#a335ee77;border-style:dashed}
 .ahow.s{color:#d9c2ff}.aold{color:#f5a623}
 .prow.adunr{border-color:#ff9f5a88}
@@ -210,6 +212,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .gs small{display:block;font:600 12px/1.3 "Source Sans 3",sans-serif;color:var(--dim)}
 .sgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:4px 18px;align-items:start}
 @container (min-width:400px){.sgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@container (min-width:600px){.sgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ssec{display:grid}
 .ssec h4{display:flex;align-items:center;gap:8px;margin:6px 0 2px;font:600 15px/1.3 "Source Sans 3",sans-serif;color:var(--sc)}
 .ssec h4::before,.ssec h4::after{content:"";flex:1;height:1px;background:var(--sc);opacity:.7}
@@ -1000,7 +1003,7 @@ function drawStats(){
   const col2=[sec('Modifiers','#9b6bff',[row('Hit Chance',pct(s.hit),B('hit'),TT('hit')),row('Critical Strike',pct(s.crit),B('crit')||B('agi'),TT('crit')),row('Spell Damage',num(s.sp),s.sp>0,TT('spInt','spSpi')),row('Spell Healing',num(s.heal),s.heal>0,TT('healInt','healSpi'))]),
     sec('Defense','#3d9bff',[row('Defense',`${s.def} / ${s.defMax}`,B('def')),row('Dodge',pct(s.dodge),B('dodge')||B('agi')||B('def')),row('Block',s.block?pct(s.block).replace('.0%','%'):'0%',s.block&&(B('block')||B('def'))),row('Parry',pct(s.parry),s.parry&&(B('parry')||B('def'))),row('Armor',num(s.armor),B('armor')||B('agi'))]),
     sec('Resistances','#ff7eb3',RES.map(([k,n,c,d])=>row(n,num(g[k]||0),B(k),'',`<i><svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round"><path d="${d}"/></svg></i>`)))];
-  $('sgrid').innerHTML=`<div>${col1.join('')}</div><div>${col2.join('')}</div>`;
+  $('sgrid').innerHTML=[...col1,...col2].join('');
   let sum=0;GS_SLOTS.forEach(k=>{const it=gear[k];if(it)sum+=(it.ilvl||0)*(k==='Main hand'&&it.slot==='Two-hand'?2:1)});
   {const avg=sum/16,g=gradeOf(avg),nT=`Average item level of your 16 main gear slots (a two-hander counts twice; empty slots count as 0): ${avg.toFixed(2)}`,gT=`Grade ${g.g}: ${g.d}\n${GRADE_HELP}`;
    $('gscore').innerHTML=(gsMode!=='grade'?`<span class="gsn" title="${esc(nT)}">${avg.toFixed(2)}</span>`:'')+(gsMode!=='num'?`<span class="gsg" style="--gc:${g.c}" title="${esc(gT)}">${g.g}</span>`:'');
@@ -1958,15 +1961,15 @@ function drawMac(sp,S,pet){const mb=$('macBox');if(!mb)return;
     <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>
    </div>
    <div class="msub" data-ck="macOwn"><h4>Create your own</h4>${cmHtml(sp,S)}</div>`}
-/* ---- collapsible blocks: click a block's heading to fold or unfold it; remembered in this browser ---- */
-{let shut={};try{shut=JSON.parse(localStorage.getItem('ft.shut')||'{}')}catch{}
+/* ---- collapsible blocks: every block starts folded; click a heading to open it; remembered in this browser ---- */
+{let open={};try{open=JSON.parse(localStorage.getItem('ft.open')||'{}')}catch{}
 for(const [q,k] of [['#gainBox','gain'],['#dpsBox','dps'],['#defBox','def'],['.card.itempane','items'],['.card.brib','buffs'],['#rotBox','rot'],['#macBox','mac'],['#recBox','rec'],['#info','info'],['.card.saved','saved'],['.card.summary','sum']]){const el=document.querySelector(q);if(el)el.dataset.ck=k}
 const mark=()=>document.querySelectorAll('[data-ck]').forEach(b=>{b.classList.add('cbx');let h=b.querySelector('h2,h3,h4,.dh');if(h&&h.parentElement.classList.contains('rhd'))h=h.parentElement;if(!h)return;
   b.querySelectorAll('.bhd').forEach(x=>{if(x!==h&&x.closest('.cbx')===b)x.classList.remove('bhd')});
   if(!h.classList.contains('bhd')){h.classList.add('bhd');h.tabIndex=0;h.setAttribute('role','button')}
-  const s=!!shut[b.dataset.ck];if(b.classList.contains('shut')!==s)b.classList.toggle('shut',s);if(h.getAttribute('aria-expanded')!==String(!s))h.setAttribute('aria-expanded',String(!s))});
+  const s=!open[b.dataset.ck];if(b.classList.contains('shut')!==s)b.classList.toggle('shut',s);if(h.getAttribute('aria-expanded')!==String(!s))h.setAttribute('aria-expanded',String(!s))});
 new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});mark();
-const tog=h=>{const b=h.closest('.cbx');if(!b)return;const k=b.dataset.ck;if(shut[k])delete shut[k];else shut[k]=1;try{localStorage.setItem('ft.shut',JSON.stringify(shut))}catch{}mark()};
+const tog=h=>{const b=h.closest('.cbx');if(!b)return;const k=b.dataset.ck;if(open[k])delete open[k];else open[k]=1;try{localStorage.setItem('ft.open',JSON.stringify(open))}catch{}mark()};
 document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.bhd');if(!h||e.target.closest('button,a,input,select,label,.qhelp,details'))return;tog(h)});
 document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('bhd')){e.preventDefault();tog(e.target)}})}let rotCls=null;
 function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){rotCls=C.name;rotSpec=null;rotRole=null;CM.spells=[];CM.kinds=[]}const S=ROT[C.name];if(!S)return;
@@ -2215,7 +2218,41 @@ $('shBody').addEventListener('click',e=>{
     const b=e.target.closest('[data-pick]');if(!b)return;const it=itemById(b.dataset.pick);if(!it)return;const ef=pickSfx||pickSfxQ?.n||'',keep=pendSfx;pendSfx=ef&&ef!=='-'?ef:null;const k=sheetSlot;equip(it,k);pendSfx=keep;if(gear[k]?.id===it.id){if(it.rnd&&ef==='-'){sfx[k]={id:it.id,ack:1};saveSfx();drawSlots()}const openN=it.rnd&&ef!=='-';closeSheet();if(openN){openEnh(k);setTimeout(()=>{const ni=$('shBody').querySelector('[data-esv]');if(ni)ni.focus()},50)}}}
   else if(sheetKind==='enh'){const b=e.target.closest('[data-en]');if(!b)return;const f=b.dataset.ef,id=b.dataset.en,k=sheetSlot;enh[k]=enh[k]||{};if(id)enh[k][f]=id;else delete enh[k][f];if(!Object.keys(enh[k]).length)delete enh[k];saveChar();drawSlots();drawEnh()}});
 function anaPicks(u){const L=[],add=(it,sc,f)=>{let o=L.find(x=>x.it.id===it.id);if(!o){o={tier:tierOf(it),it,sc};L.push(o)}Object.assign(o,f)};
-  add(u.it,u.sc,{top:1});if(u.rec)add(u.rec.it,u.rec.sc,{rec:u.rec});if(u.dun)add(u.dun.it,u.dun.sc,{dun:u.dun});[...u.opts].sort((a,b)=>rq(b.it)-rq(a.it)).forEach(o=>add(o.it,o.sc,{}));if(u.soon)add(u.soon.it,u.soon.sc,{soon:u.soon});return L}
+  // Order: Recommended, Best available, Budget upgrade, then the rest.
+  if(u.rec)add(u.rec.it,u.rec.sc,{rec:u.rec});add(u.it,u.sc,{top:1});
+  const plain=u.opts.filter(o=>!L.some(x=>x.it.id===o.it.id)&&(!u.dun||o.it.id!==u.dun.it.id)&&(!u.soon||o.it.id!==u.soon.it.id)&&(!u.cs||o.sc>u.cs));
+  const bud=plain.sort((a,b)=>TIERS.indexOf(tierOf(a.it))-TIERS.indexOf(tierOf(b.it))||b.sc-a.sc)[0];
+  if(bud)add(bud.it,bud.sc,{bud:1});
+  if(u.dun)add(u.dun.it,u.dun.sc,{dun:u.dun});[...u.opts].sort((a,b)=>rq(b.it)-rq(a.it)).forEach(o=>add(o.it,o.sc,{}));if(u.soon)add(u.soon.it,u.soon.sc,{soon:u.soon});return L}
+// Why each stat sits where it does in the priority list (hover or click a stat).
+const STAT_WHY={
+  Stamina:{tank:'More health means you survive big hits while healers catch up.',def:'Extra health keeps you alive when things go wrong.'},
+  Defense:{tank:'Stops bosses from landing critical hits and crushing blows on you, and adds dodge, parry and block.'},
+  Armor:{tank:'Cuts the physical damage you take from every hit.',def:'Cuts the physical damage you take.'},
+  'Dodge / Parry / Block':{tank:'Each one avoids or shrinks a hit completely.'},
+  Block:{tank:'Blocking shaves damage off hits and powers some tank skills.'},
+  Strength:{tank:'Adds block value and attack power so you hold threat.',melee:'Turns straight into attack power, so every hit lands harder.',def:'Adds attack power.'},
+  Agility:{melee:'Adds attack power, crit chance, dodge and armor all at once.',ranged:'Your main stat: attack power, crit and armor together.',def:'Adds crit, dodge and armor.'},
+  Hit:{def:'Missed attacks and resisted spells do nothing, so hit makes everything else count.'},
+  Crit:{heal:'Critical heals land for 50% more.',def:'Critical hits do extra damage and trigger some talents.'},
+  'Weapon DPS':{def:'Most of your attacks scale with your weapon damage.'},
+  'Ranged weapon DPS':{def:'Your shots and most skills scale with your bow or gun.'},
+  'Attack Power':{def:'Adds straight damage to every attack, but less per point than your main stat.'},
+  Intellect:{heal:'Bigger mana pool and spell crit: you can heal for longer.',caster:'Bigger mana pool and spell crit: you can keep casting.',tank:'Gives you mana for your tanking spells.',def:'Gives mana and spell crit.'},
+  Spirit:{heal:'Refills mana between casts.',caster:'Refills mana between fights.',def:'Refills mana and health between fights.'},
+  'Mana per 5':{heal:'Refills mana even while you keep casting.',def:'Refills mana even while casting.'},
+  'Healing power':{heal:'Makes every heal bigger: your biggest gain per point.'},
+  'Spell damage':{caster:'Makes every damage spell hit harder.',tank:'Your holy tanking spells and seals scale with it, which holds threat.',def:'Makes your spells hit harder.'},
+  'Shadow damage':{def:'Your main spells are Shadow, so this counts like spell damage for you.'},
+  'Fire damage':{def:'Your main spells are Fire, so this counts like spell damage for you.'},
+  'Frost damage':{def:'Your main spells are Frost, so this counts like spell damage for you.'},
+};
+function statWhy(stat,rank,focus){const r=/Tank/.test(focus)?'tank':/Heal/.test(focus)?'heal':/Ranged/.test(focus)?'ranged':/Melee|Feral/.test(focus)?'melee':'caster';
+  const w=STAT_WHY[stat]||{},txt=w[r]||w.def||'Helps this build a little.';
+  const head=rank===1?'Top pick for '+focus.toLowerCase():rank<=3?'#'+rank+': high value for '+focus.toLowerCase():'#'+rank+': nice to have';
+  return head+'. '+txt}
+document.addEventListener('click',e=>{const li=e.target.closest&&e.target.closest('.apri li');if(!li)return;const box=li.parentNode.parentNode.querySelector('.awhy');if(!box)return;
+  const on=!li.classList.contains('on');li.parentNode.querySelectorAll('li').forEach(x=>x.classList.toggle('on',on&&x===li));box.textContent=on?li.dataset.why:'';box.hidden=!on});
 let anaOpen=new Set();function openAna(){anaOpen=new Set();sheetKind='ana';sheetSlot=null;openSheet('Build analysis');drawAna()}
 function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p class="pempty">Pick a class first.</p>';return}
   if(!sugOn){$('shBody').innerHTML=`<div class="ana aask"><svg viewBox="0 0 24 24" aria-hidden="true" width="44" height="44"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><h4 class="eh" style="margin:0">Want gear suggestions?</h4><p style="margin:0">I can read your talents (${esc(A.noTal?'none spent yet':C.trees.map((t,i)=>A.pts[i]+' '+t.name).join(' · '))}) and point out slots that are empty, low level, or have stats your build doesn't use, with a best-now pick and easier options. Your talents are never changed.</p><p class="bnote" style="margin:0">You can turn this off any time with the Suggestions switch next to the triangle.</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-sugon="1">Yes, turn on suggestions</button><button class="btn" data-sugno="1">Not now</button></div></div>`;return}
@@ -2228,12 +2265,12 @@ function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p cl
    <div class="abld"><b style="color:${esc(C.color)}">${esc($('cname').value.trim()||C.name)}</b> — level ${level} ${esc(race)} ${esc(C.name)}<br><span style="color:var(--dim)">Talents: ${mix}</span></div>
    <div><span class="afoc">${esc(A.spec.f)}${A.noTal?'':' · '+esc(A.tree)}</span>${sec.length?` <span class="afoc" style="opacity:.75">+ ${esc(sec.map(x=>x.f).join(', '))}</span>`:''}</div>
    ${A.noTal?`<p class="bnote" style="margin:0">No talent points are spent yet, so this uses a common ${esc(C.name)} setup (${esc(C.trees[DEF_SPEC[C.name]].name)}). Spend points and it follows your talents.</p>`:''}
-   <div><h4 class="eh" style="margin:0 0 6px">Stat priority for your talents</h4><ol class="apri">${A.spec.p.map(p=>`<li>${esc(p)}</li>`).join('')}</ol></div>
+   <div><h4 class="eh" style="margin:0 0 6px">Stat priority for your talents</h4><ol class="apri">${A.spec.p.map((p,i)=>{const w=statWhy(p,i+1,A.spec.f);return `<li tabindex="0" title="${esc(w)}" data-why="${esc(w)}">${esc(p)}</li>`}).join('')}</ol><p class="awhy" hidden></p></div>
    <p class="bnote" style="margin:0">Read from the talents you picked. This never changes your talents. It only points to gear that suits them.</p>
    <h4 class="eh" style="margin:0">Suggested gear ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length} slot${rows.length===1?'':'s'})</span>`:''}</h4>
    <p class="bnote" style="margin:0">Only slots that are empty, low level for you, or have stats this build doesn't want. Each shows the best item at your level, then easier options. Difficulty is a guess from rarity.</p>
    ${rows.length?rows.map(([k,u])=>`<div class="arec${anaOpen.has(k)?' open':''}" data-arec="${esc(k)}"><div class="arh" role="button" tabindex="0" aria-expanded="${anaOpen.has(k)}"><span class="aslot">${esc(k)}</span><span class="awhy">${esc(u.why)}</span><span class="acnt">${anaPicks(u).length} option${anaPicks(u).length===1?'':'s'}</span></div>
-     ${anaPicks(u).map(o=>`<div class="prow${o.top?' atop':''}${o.rec?' arecr':''}${o.dun&&!o.rec?' adunr':''}${o.soon?' asoonr':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest" title="The strongest item you can use at your level for this talent tree and its rotation, no matter how hard it is to get.">★ Best available</span>':''}${o.soon?'<span class="alab s" title="A bit above your level, so you can\'t equip it yet. Worth planning for: by the time you finish the quest or grind, you\'ll be able to wear it.">⏳ Coming up</span>':''}${o.dun?'<span class="alab d" title="For when you don\'t mind running a dungeon two or three times, even with its quests already turned in. Picks the strongest drop with a good drop chance.">⚔ Dungeon run</span>':''}${o.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time. Skips items that barely help, like a long quest chain for a tiny gain.">♦ Recommended</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${o.rec?`<span class="ahow">${esc(o.rec.how)}</span><br>`:''}${o.dun&&!o.rec?`<span class="ahow d">${esc(o.dun.how)}</span><br>`:''}${o.soon?`<span class="ahow s">${esc(o.soon.how)}</span><br>`:''}${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · Req ${rq(o.it)}${level>=15&&rq(o.it)<level-4?' <span class="aold">(you\'ll outgrow it soon)</span>':''} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
+     ${anaPicks(u).map(o=>`<div class="prow${o.top?' atop':''}${o.rec?' arecr':''}${o.dun&&!o.rec?' adunr':''}${o.soon?' asoonr':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest" title="The strongest item you can use at your level for this talent tree and its rotation, no matter how hard it is to get.">★ Best available</span>':''}${o.soon?'<span class="alab s" title="A bit above your level, so you can\'t equip it yet. Worth planning for: by the time you finish the quest or grind, you\'ll be able to wear it.">⏳ Coming up</span>':''}${o.dun?'<span class="alab d" title="For when you don\'t mind running a dungeon two or three times, even with its quests already turned in. Picks the strongest drop with a good drop chance.">⚔ Dungeon run</span>':''}${o.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time. Skips items that barely help, like a long quest chain for a tiny gain.">♦ Recommended</span>':''}${o.bud?'<span class="alab b" title="The easiest item to get that is still an upgrade over what you wear. Good while you work toward the better picks above.">$ Budget upgrade</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${o.rec?`<span class="ahow">${esc(o.rec.how)}</span><br>`:''}${o.dun&&!o.rec?`<span class="ahow d">${esc(o.dun.how)}</span><br>`:''}${o.soon?`<span class="ahow s">${esc(o.soon.how)}</span><br>`:''}${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · Req ${rq(o.it)}${level>=15&&rq(o.it)<level-4?' <span class="aold">(you\'ll outgrow it soon)</span>':''} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
    ${ob.filter(([k])=>!ups[k]).length?`<h4 class="eh" style="margin:0">Items that don't suit this build</h4><div class="plist">${ob.filter(([k])=>!ups[k]).map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, but nothing better for this build is available at your level.`,'')}).join('')}</div>`:''}
   </div>`}
 $('anaBtn').addEventListener('click',openAna);
@@ -2380,7 +2417,70 @@ fetch('talents.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json(
 }).catch(()=>{$('dataFoot').textContent='The talent data did not load. Check your connection and reload the page.'});
 }
 </script>
-
+<style>
+.subbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:9000;display:flex;gap:12px;align-items:center;padding:8px 8px 8px 16px;border-radius:999px;border:1px solid #f3cf6a99;background:#0d1426ee;color:#f3ecdc;font:14px/1.3 "Source Sans 3",system-ui,sans-serif;box-shadow:0 6px 24px #0008}
+.subbar .x{background:none;border:0;color:#b3bdd0;font-size:18px;cursor:pointer;padding:0 6px}
+.subgo{border:1px solid #f3cf6a;background:#f3cf6a;color:#1d1500;font-weight:700;border-radius:999px;padding:7px 14px;cursor:pointer;font:inherit;font-weight:700}
+.subgo:disabled{opacity:.6;cursor:wait}
+.subwall{position:fixed;inset:0;z-index:9500;display:grid;place-items:center;background:#060b16f2;backdrop-filter:blur(6px)}
+.subwall .box{max-width:440px;margin:16px;padding:28px 26px;border-radius:14px;border:1px solid #f3cf6a88;background:linear-gradient(180deg,#121c33,#0b1322);text-align:center;color:#f3ecdc;font:15px/1.5 "Source Sans 3",system-ui,sans-serif}
+.subwall h2{font-family:Cinzel,Georgia,serif;color:#f3cf6a;margin:0 0 10px;font-size:24px}
+.subwall .lnk{background:none;border:0;color:#b3bdd0;text-decoration:underline;cursor:pointer;margin-top:12px;font:inherit;font-size:13px}
+.subwall .msg{min-height:1.4em;margin:10px 0 0;color:#ffb84d;font-size:13px}
+</style>
+<script>
+// Microsoft Store subscription. Only runs inside the app installed from the Microsoft Store;
+// in a web browser getDigitalGoodsService doesn't exist (or fails), so the site stays free.
+// Fails open: if the Store or the subscription isn't available, nothing is locked.
+(()=>{
+  const SKU='cb_monthly', BILLING='https://store.microsoft.com/billing', TRIAL_DAYS=15, GRACE_DAYS=3, DAY=864e5;
+  const K_FIRST='fcb.sub.first', K_OK='fcb.sub.okAt';
+  if(!('getDigitalGoodsService' in window))return;
+  let svc=null,item=null;
+  const now=()=>Date.now();
+  const firstRun=()=>{let f=+localStorage.getItem(K_FIRST);if(!f){f=now();localStorage.setItem(K_FIRST,String(f))}return f};
+  const daysLeft=()=>Math.max(0,Math.ceil((firstRun()+TRIAL_DAYS*DAY-now())/DAY));
+  const owned=async()=>(await svc.listPurchases()).some(p=>p.itemId===SKU);
+  const price=()=>{try{return new Intl.NumberFormat(navigator.language,{style:'currency',currency:item.price.currency}).format(item.price.value)}catch{return '$0.99'}};
+  const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firstElementChild};
+  function unlock(){document.querySelectorAll('.subbar,.subwall').forEach(e=>e.remove())}
+  async function buy(btn,msg){
+    btn.disabled=true;if(msg)msg.textContent='';
+    try{
+      const resp=await new PaymentRequest([{supportedMethods:BILLING,data:{sku:SKU}}]).show();
+      try{await resp.complete('success')}catch{}
+      if(await owned()){localStorage.setItem(K_OK,String(now()));unlock()}
+      else if(msg)msg.textContent="Your purchase is processing. If it doesn't unlock in a minute, tap Restore purchase.";
+    }catch(e){if(msg&&!(e&&e.name==='AbortError'))msg.textContent="The purchase didn't go through. Please try again."}
+    finally{btn.disabled=false}
+  }
+  function showBar(left){
+    if(sessionStorage.getItem('fcb.sub.hide'))return;
+    const b=el(`<div class="subbar" role="status"><span>Free trial: <b>${left}</b> day${left===1?'':'s'} left</span><button class="subgo">Subscribe · ${price()}/month</button><button class="x" aria-label="Hide">×</button></div>`);
+    b.querySelector('.subgo').onclick=e=>buy(e.currentTarget,null);
+    b.querySelector('.x').onclick=()=>{sessionStorage.setItem('fcb.sub.hide','1');b.remove()};
+    document.body.appendChild(b);
+  }
+  function showWall(){
+    const w=el(`<div class="subwall" role="dialog" aria-modal="true" aria-labelledby="subT"><div class="box"><h2 id="subT">Your free trial has ended</h2><p>Keep planning your characters with Complete Builder for <b>${price()} a month</b>. Cancel anytime from your Microsoft account.</p><button class="subgo">Subscribe</button><br><button class="lnk">Restore purchase</button><p class="msg"></p></div></div>`);
+    const msg=w.querySelector('.msg');
+    w.querySelector('.subgo').onclick=e=>buy(e.currentTarget,msg);
+    w.querySelector('.lnk').onclick=async()=>{msg.textContent='Checking…';try{if(await owned()){localStorage.setItem(K_OK,String(now()));unlock()}else msg.textContent='No active subscription found on this Microsoft account.'}catch{msg.textContent="Couldn't reach the Microsoft Store. Check your connection."}};
+    document.body.appendChild(w);
+  }
+  (async()=>{
+    try{svc=await window.getDigitalGoodsService(BILLING)}catch{return}
+    try{item=(await svc.getDetails([SKU])).find(x=>x.itemId===SKU)||null}catch{}
+    if(!item)return; // subscription not offered yet: stay free
+    let has=false,checked=false;
+    try{has=await owned();checked=true}catch{}
+    if(has){localStorage.setItem(K_OK,String(now()));return}
+    if(!checked){const ok=+localStorage.getItem(K_OK);if(ok&&now()-ok<GRACE_DAYS*DAY)return}
+    const left=daysLeft();
+    if(left>0)showBar(left);else showWall();
+  })();
+})();
+</script>
 <script>
 if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')&&!/claude|claudeusercontent/.test(location.hostname)){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
