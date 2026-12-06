@@ -162,6 +162,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .arh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;cursor:pointer;user-select:none}.arh::before{content:"";align-self:center;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--gold2);transition:transform .15s}.arec.open>.arh::before{transform:rotate(90deg)}.arec:not(.open)>:not(.arh){display:none}.acnt{margin-left:auto;font-size:12px;color:var(--dim)}.arh:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}.arh .aslot{display:inline;font-size:12px;color:var(--gold2)}.awhy{font-size:12.5px;color:#f5e3a0}
 .prow.atop{border-color:#f5c51888;background:#1a1a12}
 .alab{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;letter-spacing:.04em}.alab.r{color:#7fd4ff}.alab.d{color:#ff9f5a}.alab.s{color:#c9a0ff}.alab.b{color:#5fd35a}
+.pkpicks{display:grid;gap:6px}.pkpicks .prow{border-color:#f5c51866}.pkall{margin:12px 0 4px}
 .prow.asoonr{border-color:#a335ee77;border-style:dashed}
 .ahow.s{color:#d9c2ff}.aold{color:#f5a623}
 .prow.adunr{border-color:#ff9f5a88}
@@ -1961,9 +1962,10 @@ function drawMac(sp,S,pet){const mb=$('macBox');if(!mb)return;
     <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>
    </div>
    <div class="msub" data-ck="macOwn"><h4>Create your own</h4>${cmHtml(sp,S)}</div>`}
-/* ---- collapsible blocks: every block starts folded; click a heading to open it; remembered in this browser ---- */
+/* ---- collapsible blocks: every block starts folded; click a heading to open it; remembered in this browser ----
+   Auto attack DPS (#dpsBox) and Damage mitigation (#defBox) are left out on purpose: always open. */
 {let open={};try{open=JSON.parse(localStorage.getItem('ft.open')||'{}')}catch{}
-for(const [q,k] of [['#gainBox','gain'],['#dpsBox','dps'],['#defBox','def'],['.card.itempane','items'],['.card.brib','buffs'],['#rotBox','rot'],['#macBox','mac'],['#recBox','rec'],['#info','info'],['.card.saved','saved'],['.card.summary','sum']]){const el=document.querySelector(q);if(el)el.dataset.ck=k}
+for(const [q,k] of [['#gainBox','gain'],['.card.itempane','items'],['.card.brib','buffs'],['#rotBox','rot'],['#macBox','mac'],['#recBox','rec'],['#info','info'],['.card.saved','saved'],['.card.summary','sum']]){const el=document.querySelector(q);if(el)el.dataset.ck=k}
 const mark=()=>document.querySelectorAll('[data-ck]').forEach(b=>{b.classList.add('cbx');let h=b.querySelector('h2,h3,h4,.dh');if(h&&h.parentElement.classList.contains('rhd'))h=h.parentElement;if(!h)return;
   b.querySelectorAll('.bhd').forEach(x=>{if(x!==h&&x.closest('.cbx')===b)x.classList.remove('bhd')});
   if(!h.classList.contains('bhd')){h.classList.add('bhd');h.tabIndex=0;h.setAttribute('role','button')}
@@ -2159,7 +2161,7 @@ $('cList').addEventListener('click',e=>{const b=e.target.closest('[data-crm]');i
  inp.addEventListener('keydown',e=>{if(ul.hidden||!list.length)return;if(e.key==='ArrowDown'){e.preventDefault();at=(at+1)%list.length;draw()}else if(e.key==='ArrowUp'){e.preventDefault();at=at<=0?list.length-1:at-1;draw()}else if(e.key==='Enter'){e.preventDefault();pick(at>=0?at:0)}else if(e.key==='Escape'){ul.hidden=true}});
  ul.addEventListener('pointerdown',e=>{const li=e.target.closest('[data-ci]');if(!li)return;e.preventDefault();pick(+li.dataset.ci)});}
 /* ----- sheet (slot picker + enhancements) ----- */
-let sheetKind=null,sheetSlot=null,pickQ='',pickMinQ=0,pickSfx='',pickSet='',pickMode='lvl';try{pickMode=localStorage.getItem('ft.pkMode')||(localStorage.getItem('ft.pkAll')==='1'?'60':'lvl');if(!['lvl','60','any'].includes(pickMode))pickMode='lvl'}catch{}const use60=(it,k)=>{const lv=level;level=60;try{return canUse(it,k)}finally{level=lv}};
+let sheetKind=null,sheetSlot=null,pickQ='',pickMinQ=0,pickSfx='',pickSet='',pickTouched=false,pickMode='lvl';try{pickMode=localStorage.getItem('ft.pkMode')||(localStorage.getItem('ft.pkAll')==='1'?'60':'lvl');if(!['lvl','60','any'].includes(pickMode))pickMode='lvl'}catch{}const use60=(it,k)=>{const lv=level;level=60;try{return canUse(it,k)}finally{level=lv}};
 function openSheet(title){$('shTitle').textContent=title;$('sheet').hidden=false;document.body.style.overflow='hidden'}
 function closeSheet(){$('sheet').hidden=true;document.body.style.overflow='';sheetKind=null;const f=sheetSlot&&document.querySelector(`.slot[data-slot="${CSS.escape(sheetSlot)}"]`);sheetSlot=null;if(f)f.focus({preventScroll:true})}
 $('shClose').addEventListener('click',closeSheet);
@@ -2170,7 +2172,7 @@ function deltas(it,k){const cur=gear[k]?withSfx(k):null,a=it.stats||{},b=cur?.st
   DK.forEach(s=>{const d=(+a[s]||0)-(+b[s]||0);if(Math.abs(d)>=.05)out.push([s,d])});
   out.sort((x,y)=>Math.abs(y[1])-Math.abs(x[1]));
   return out.slice(0,4).map(([s,d])=>`<span class="${d>0?'up':'dn'}">${d>0?'+':''}${Math.round(d*10)/10}${PCT.has(s)?'%':''} ${SN[s]}</span>`).join('')}
-function openPicker(k){sheetKind='pick';sheetSlot=k;pickQ='';openSheet(`${k}: choose an item`);
+function openPicker(k){sheetKind='pick';sheetSlot=k;pickQ='';pickMinQ=0;pickTouched=false;openSheet(`${k}: choose an item`);
   pickSfx='';
   $('shBody').innerHTML=`<div class="pk2">
    <div class="pksrch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><input id="pkQ" type="search" placeholder="Search ${esc(k.replace(/ \d$/,'').toLowerCase())} items, e.g. “helm of the bear”" autocomplete="off" spellcheck="false" aria-label="Search items for ${esc(k)}"></div>
@@ -2187,7 +2189,7 @@ function openPicker(k){sheetKind='pick';sheetSlot=k;pickQ='';openSheet(`${k}: ch
   $('pkMinQ').addEventListener('change',e=>{pickMinQ=+e.target.value;drawPicker()});
   $('pkSf').addEventListener('change',e=>{pickSfx=e.target.value;drawPicker()});
   $('pkSet').addEventListener('change',e=>{pickSet=e.target.value;drawPicker()});
-  $('shBody').querySelector('.usew').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;pickMode=b.dataset.use;try{localStorage.setItem('ft.pkMode',pickMode)}catch{}$('shBody').querySelectorAll('[data-use]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.use===pickMode)));drawPicker()});
+  $('shBody').querySelector('.usew').addEventListener('click',e=>{const b=e.target.closest('[data-use]');if(!b)return;pickMode=b.dataset.use;pickTouched=true;try{localStorage.setItem('ft.pkMode',pickMode)}catch{}$('shBody').querySelectorAll('[data-use]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.use===pickMode)));drawPicker()});
   drawPicker();if(innerWidth>599)$('pkQ').focus()}
 function drawPkAh(k){const el=$('pkAh');if(!el)return;const it=gear[k];if(!it){el.innerHTML='';return}const w=withSfx(k)||it,nm=w.name,boe=it.bind==='Binds when equipped';
   el.innerHTML=`<div class="pkcur"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><div class="pkcn"><small>Equipped now</small><b class="q${it.q|0}">${esc(nm)}</b>${needSfx(k)?'<span class="sfxtag">◆ Pick its suffix in the + window</span>':''}</div>
@@ -2210,8 +2212,35 @@ function drawPicker(){const k=sheetSlot;
   const L=all.filter(it=>(it.q??0)>=pickMinQ&&nameHit(it,qw)).sort((a,b)=>(fs.get(b.id)-fs.get(a.id))||(b.ilvl||0)-(a.ilvl||0)||a.name.localeCompare(b.name));const topId=!qw.length&&L[0]&&fs.get(L[0].id)>0?L[0].id:null;
   const cur=gear[k];
   $('pkInfo').textContent=`${eff&&eff!=='-'?`Showing items that can roll “of ${esc(eff)}”. `:''}${L.length} item${L.length===1?'':'s'} ${pickMode==='any'?'for this slot, any class or level':pickMode==='60'?`a ${race} ${C.name} can use by level 60`:`a level ${level} ${race} ${C.name} can use`}${L.length>150?', showing the top 150':''}${A?`, best fit for your ${esc(A.noTal?'class':A.tree+' talents')} first`:', highest item level first'}. Tap one to equip it.`;
-  $('pkList').innerHTML=
-   (L.length?L.slice(0,150).map(it=>`<button class="prow${cur&&cur.id===it.id?' cur':''}${rq(it)>level||(pickMode==='any'&&!use60(it,k))?' hi':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&eff&&eff!=='-'?' of '+esc(eff):''}</span>${it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&!eff?'<br><span class="sfxtag">◆ Has a random “of …” suffix: search it or pick one above</span>':it.rnd&&eff==='-'?'<br>Random “of …” stats (none picked)':''}${it.set?`<br><span class="setn">Set: ${esc(it.set.name)} (${it.set.n} pieces)</span>`:''}${isBoE(it)?'<br>'+ahChip(it.name+(it.rnd&&eff&&eff!=='-'?' of '+eff:'')):''}${pickMode==='any'&&!use60(it,k)?`<br><span class="red">A ${esc(C.name)} can't equip this</span>`:rq(it)>level?`<br><span class="red">Needs level ${rq(it)} · you're ${level}</span>`:''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)+`<span class="cmpbtn" data-cmp="${esc(it.id)}" role="button" title="See how this changes your stats">Compare</span>`}</span></button>`).join(''):(pickSet?`<p class="pempty">No ${esc(pickSet)} piece for this slot matches. Try another rarity or Usable at: All.</p>`:'<p class="pempty">Nothing matches. Try another name or rarity.</p>'))}
+  const R=(it,lab='')=>`<button class="prow${cur&&cur.id===it.id?' cur':''}${rq(it)>level||(pickMode==='any'&&!use60(it,k))?' hi':''}" data-pick="${esc(it.id)}"><span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span>${lab}<span class="pn q${it.q|0}">${esc(it.name)}${it.rnd&&eff&&eff!=='-'?' of '+esc(eff):''}</span>${!lab&&it.id===topId?'<small class="afit">★ Best fit for your build</small>':''}<small>${[it.ilvl?'Item level '+it.ilvl:'',it.req?'Req '+it.req:'',it.sub||it.type].filter(Boolean).map(esc).join(' · ')}${statLine(it)?'<br>'+esc(statLine(it)):''}${it.rnd&&!eff?'<br><span class="sfxtag">◆ Has a random “of …” suffix: search it or pick one above</span>':it.rnd&&eff==='-'?'<br>Random “of …” stats (none picked)':''}${it.set?`<br><span class="setn">Set: ${esc(it.set.name)} (${it.set.n} pieces)</span>`:''}${isBoE(it)?'<br>'+ahChip(it.name+(it.rnd&&eff&&eff!=='-'?' of '+eff:'')):''}${pickMode==='any'&&!use60(it,k)?`<br><span class="red">A ${esc(C.name)} can't equip this</span>`:rq(it)>level?`<br><span class="red">Needs level ${rq(it)} · you're ${level}</span>`:''}</small></span><span class="dl">${cur&&cur.id===it.id?'<span style="color:var(--dim)">Equipped</span>':deltas(it,k)+`<span class="cmpbtn" data-cmp="${esc(it.id)}" role="button" title="See how this changes your stats">Compare</span>`}</span></button>`;
+  // The three picks always show; the full list only once you search or pick a filter.
+  const P=slotPicks(k);
+  const labOf=p=>!p?'':(p.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time.">♦ Recommended</span>':'')+(p.top?'<span class="abest" title="The strongest item you can use at your level for this build, no matter how hard it is to get.">★ Best available</span>':'')+(p.bud?`<span class="alab b" title="The easiest item to get that still suits this build.">$ ${p.up?'Budget upgrade':'Budget option'}</span>`:'')+(p.cur?'<span class="alab" style="color:var(--dim)">You already wear it</span>':'')+'<br>';
+  // Before a search: the three picks. Once you search or pick a filter: the best 5 matches.
+  const filtering=!!(pickQ.trim()||pickSfx||pickSet||pickMinQ>0||pickTouched),SHOW=5;
+  const who=pickMode==='any'?'for this slot':pickMode==='60'?`a ${race} ${C.name} can use by level 60`:`a level ${level} ${race} ${C.name} can use`;
+  if(!filtering)$('pkInfo').textContent=`${P.length?'Picks for your build. ':''}Type a name or choose a filter to search all ${L.length} item${L.length===1?'':'s'} ${who}.`;
+  else $('pkInfo').textContent=`${L.length} match${L.length===1?'':'es'}${L.length>SHOW?`, showing the best ${SHOW}. Type more to narrow it down`:''}. Tap one to equip it.`;
+  $('pkList').innerHTML=!filtering?(P.length?`<div class="pkpicks">${P.map(p=>R(p.it,labOf(p))).join('')}</div>`:'<p class="pempty">Type a name or choose a filter to see items.</p>'):
+   (L.length?`<div class="pkpicks">${L.slice(0,SHOW).map(it=>R(it,labOf(P.find(p=>p.it.id===it.id)))).join('')}</div>`:(pickSet?`<p class="pempty">No ${esc(pickSet)} piece for this slot matches. Try another rarity or Usable at: All.</p>`:'<p class="pempty">Nothing matches. Try another name or rarity.</p>'))}
+// Recommended, Best available and Budget for one slot, at your level, for your talents.
+function slotPicks(k){const A=AN||analyze(),cl=cls();if(!A||!cl||!ITEMS.length||k==='Shirt'||k==='Tabard')return [];
+  const cur=gear[k],cw=cur?withSfx(k):null,cs=cw?fitScore(cw,A,k):0;
+  const taken=new Set(Object.entries(gear).filter(([s])=>s!==k).map(([,i])=>i.id));
+  const L=[];for(const it of ITEMS){if(it.rnd||rq(it)>level||(it.q??0)<2||taken.has(it.id)||!accepts(k,it)||!canUse(it,k))continue;
+    if(ARMOR_SLOTS.includes(k)&&it.type!==armorFor(cl))continue;
+    if(k==='Main hand'&&it.slot==='Two-hand'&&cl.block&&A.spec.f==='Tanking')continue;
+    const sc=fitScore(it,A,k);if(sc>0)L.push([it,sc])}
+  if(!L.length)return [];
+  L.sort((a,b)=>b[1]-a[1]||(b[0].ilvl||0)-(a[0].ilvl||0));
+  const best=L[0],fresh=it=>level<15||rq(it)>=level-4;
+  let rec=null;{const bg=best[1]-cs;for(const [it,sc] of L){if(!fresh(it))continue;const g=sc-cs;if(g<=0||g<bg*.35)continue;const v=g/effortOf(it).e;if(!rec||v>rec.v)rec={it,sc,v}}}
+  if(!rec)rec={it:best[0],sc:best[1]};
+  const rest=L.filter(([it])=>it.id!==rec.it.id&&it.id!==best[0].id),tier=it=>TIERS.findIndex(t=>t.t(it));
+  const ups=rest.filter(([,sc])=>sc>cs),pool=(ups.length?ups:rest).slice().sort((a,b)=>tier(a[0])-tier(b[0])||b[1]-a[1]);
+  const out=[];const add=(it,sc,f)=>{let o=out.find(x=>x.it.id===it.id);if(!o){o={it,sc,cur:cur&&cur.id===it.id};out.push(o)}Object.assign(o,f)};
+  add(rec.it,rec.sc,{rec:1});add(best[0],best[1],{top:1});if(pool[0])add(pool[0][0],pool[0][1],{bud:1,up:pool[0][1]>cs});
+  return out}
 $('shBody').addEventListener('click',e=>{
   if(sheetKind==='pick'){
     {const c=e.target.closest('[data-cmp]');if(c){e.stopPropagation();drawCmp(c.dataset.cmp);return}if(e.target.closest('[data-cmpx]')){drawCmp(null);return}}if(e.target.closest('[data-premove]')){const it=gear[sheetSlot];delete gear[sheetSlot];delete enh[sheetSlot];saveGear();drawSlots();closeSheet();if(it)toast(`Removed ${it.name}.`);return}
