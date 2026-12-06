@@ -6,7 +6,7 @@
 // Runs on Vercel and uses Vercel AI Gateway (no API key needed on Vercel: it uses the
 // project's OIDC token). Change the model with the FCB_AGENT_MODEL environment variable.
 
-import { generateObject } from 'ai';
+import { generateText, Output } from 'ai';
 import { z } from 'zod';
 
 export const config = { maxDuration: 60 };
@@ -99,7 +99,7 @@ function toMessages(history) {
     const imgs = Array.isArray(m.images) ? m.images.slice(0, MAX_IMAGES) : [];
     for (const d of imgs) {
       const mt = /^data:(image\/(png|jpeg|webp|gif));base64,(.+)$/.exec(d || '');
-      if (mt) content.push({ type: 'image', image: mt[3], mediaType: mt[1] });
+      if (mt) content.push({ type: 'file', data: { type: 'data', data: mt[3] }, mediaType: mt[1] });
     }
     content.push({ type: 'text', text: String(m.text || (imgs.length ? 'Here is a screenshot.' : '')).slice(0, 8000) });
     return { role: 'user', content };
@@ -125,9 +125,9 @@ export default async function handler(req, res) {
     budget -= m.images.length;
   }
   try {
-    const { object } = await generateObject({
+    const { output: object } = await generateText({
       model: MODEL,
-      schema,
+      output: Output.object({ schema }),
       system: SYSTEM,
       messages: toMessages(history),
       maxOutputTokens: 2000,
@@ -139,4 +139,3 @@ export default async function handler(req, res) {
     res.status(502).json({ error: 'The agent could not answer right now. Please try again in a minute.' });
   }
 }
-export { cleanLayout };
