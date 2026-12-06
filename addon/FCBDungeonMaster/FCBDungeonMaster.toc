@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: FCB Dungeon Master
+## Notes: Dungeon run panel: timer, kills, deaths, an upgrade-aware loot log and your loot-rolling options. /dm
+## Author: Forever Complete Builder
+## Version: 1.0.0
+## OptionalDeps: AutoLootRoller
+## SavedVariables: FCBDungeonMasterDB
+## IconTexture: Interface\Icons\INV_Misc_Key_10
+
+FCBDungeonMaster.lua

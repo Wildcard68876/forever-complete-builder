@@ -1,0 +1,9 @@
+## Interface: 16001
+## Title: Auto Loot Roller
+## Notes: Needs on upgrades for your talent build, greeds on gear you can't use, and clears junk so you can skin. /alr
+## Author: Forever Complete Builder
+## Version: 1.0.0
+## SavedVariables: AutoLootRollerDB
+## IconTexture: Interface\Icons\INV_Misc_Dice_01
+
+AutoLootRoller.lua
