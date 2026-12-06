@@ -125,9 +125,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .toprow{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
 @media(max-width:599px){.toprow{grid-template-columns:minmax(0,1fr);gap:12px}.charpane,.itempane{padding:10px}.doll{grid-template-columns:auto minmax(0,1fr) auto;gap:6px}.slot{width:40px;height:40px}.weap{gap:6px}.charhead h2{font-size:16px}.itempane h2{font-size:16px}.ifil,.ifil2{grid-template-columns:minmax(0,1fr)!important}.statf{grid-template-columns:minmax(0,1fr) 60px 36px}.igrid{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));max-height:430px}.gtot{grid-template-columns:minmax(0,1fr)}}
 .charpane{padding:16px;container-type:inline-size}
-.charhead{display:flex;flex-wrap:wrap;gap:10px;align-items:end;justify-content:space-between;margin-bottom:12px}
+.charhead{display:flex;flex-wrap:wrap;gap:14px;align-items:end;justify-content:flex-start;margin-bottom:12px}
 .cname{display:block;width:100%;max-width:380px;min-height:46px;margin-bottom:6px;padding:6px 12px;border-radius:10px;border:1px solid #4a6ea8;background:linear-gradient(180deg,#1c3157,#12213c);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 14px #3d7bd955;font:700 22px/1.15 Cinzel,Georgia,serif;color:var(--cc,#f39ac0);text-shadow:0 1px 2px #000c;transition:border-color .2s,box-shadow .2s}
-.anaw{align-self:flex-start;margin-left:auto;display:flex;align-items:center;gap:8px}
+.anaw{align-self:flex-start;display:flex;align-items:center;gap:8px}
 .sugsw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;font:700 12px/1 "Source Sans 3",sans-serif;color:var(--dim);user-select:none}
 .sugsw input{position:absolute;opacity:0;width:1px;height:1px}
 .sugsw .tr{position:relative;width:36px;height:20px;border-radius:10px;background:#2a3346;border:1px solid #4a5570;transition:background .2s}
@@ -157,7 +157,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .prow .aslot{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--dim)}
 .prow .awarn{color:#f5c518;font-weight:700}
 .arec{display:grid;gap:4px;padding:8px;border-radius:10px;border:1px solid var(--line);background:#0b1322}
-.arh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}.arh .aslot{display:inline;font-size:12px;color:var(--gold2)}.awhy{font-size:12.5px;color:#f5e3a0}
+.arh{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;cursor:pointer;user-select:none}.arh::before{content:"";align-self:center;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;border-left:7px solid var(--gold2);transition:transform .15s}.arec.open>.arh::before{transform:rotate(90deg)}.arec:not(.open)>:not(.arh){display:none}.acnt{margin-left:auto;font-size:12px;color:var(--dim)}.arh:focus-visible{outline:2px solid var(--gold2);outline-offset:3px;border-radius:4px}.arh .aslot{display:inline;font-size:12px;color:var(--gold2)}.awhy{font-size:12.5px;color:#f5e3a0}
 .prow.atop{border-color:#f5c51888;background:#1a1a12}
 .alab{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;letter-spacing:.04em}.alab.r{color:#7fd4ff}.alab.d{color:#ff9f5a}.alab.s{color:#c9a0ff}
 .prow.asoonr{border-color:#a335ee77;border-style:dashed}
@@ -260,8 +260,9 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 </style>
 <div class="toprow">
 <section class="card charpane" aria-label="Character">
+  <h2>Character</h2>
   <div class="charhead">
-    <div style="flex:1;min-width:180px"><input id="cname" class="cname" placeholder="Name your character" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Character name"><div class="csub" id="charTitle"></div></div>
+    <div style="flex:0 1 380px;min-width:180px"><input id="cname" class="cname" placeholder="Name your character" maxlength="24" autocomplete="off" spellcheck="false" aria-label="Character name"><div class="csub" id="charTitle"></div></div>
     <div class="anaw"><label class="sugsw" title="Turn gear suggestions on or off"><input type="checkbox" id="sugTog"><span class="tr" aria-hidden="true"></span><span class="tl">Suggestions</span></label><button type="button" class="anab" id="anaBtn" aria-label="Build analysis: gear that fits your talents"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><span class="anat" role="tooltip">Build analysis<small>Gear that fits your talents</small></span></button></div>
   </div>
   <div class="cbody">
@@ -441,12 +442,13 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 </section>
 </div>
 
-<section class="card brib" aria-label="Active buffs and consumables">
-  <h2>Active buffs &amp; consumables</h2>
+<section class="card brib" aria-label="Enhancements impact">
+  <h2>Enhancements impact</h2>
   <p class="bnote"><b>Buffs</b> are temporary boosts from spells, cast by you or other players (like Arcane Intellect or Blessing of Kings). <b>Consumables</b> are items you use up, like food, potions, elixirs and scrolls. Pick the ones you would have in game and each shows here with exactly what it adds to your stats, after your talents and other buffs are counted.</p>
   <div class="ribl" id="bRib"></div>
 </section>
-<section class="card rot" id="rotBox" aria-label="Starter rotation"></section>
+<section class="card rot" id="rotBox" aria-label="Recommended rotation"></section>
+<section class="card rot macblk" id="macBox" aria-label="Macros"></section>
 
 
 
@@ -532,7 +534,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .gimp textarea{width:100%;min-height:140px;border-radius:8px;border:1px solid var(--line);background:#0b1322;color:var(--ink);font:13px/1.4 ui-monospace,monospace;padding:8px}
 .gact{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .gok{margin:0;color:#7dff7d;font-weight:600}.gwarn{margin:0;color:#ffb84d;font-size:13px}.gerr{margin:0;color:#ff8080}
-.himp{display:grid;gap:3px}.himpr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.qt.qwide{width:min(380px,88vw);text-align:left}.himp .qhelp .qt{top:calc(100% + 8px)!important;bottom:auto!important;max-height:70vh;overflow:auto;overscroll-behavior:contain}.top:has(.himp .qhelp.open),.top:has(.himp .qhelp:hover){z-index:70;position:relative}.qsteps{margin:6px 0;padding-left:18px;display:grid;gap:4px;font-weight:400}.qpill{width:auto;height:auto;min-height:40px;padding:4px 12px;border-radius:8px;font:700 14px/1.2 "Source Sans 3",sans-serif;cursor:pointer;margin-right:4px;white-space:nowrap;background:#1d180a}.qpill:hover{background:#2a2210}.hnum{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f3cf6a;color:#1d1500;font:800 12px/1 "Source Sans 3",sans-serif;flex:none}.himpn{font-size:12px;color:var(--dim)}.himpv{color:#ffe08a}.qos{display:flex;gap:6px;margin:4px 0 8px}.qos button{flex:1;min-height:32px;border-radius:6px;border:1px solid #d4a73c;background:#1d180a;color:#f3cf6a;font:700 14px/1 "Source Sans 3",sans-serif;cursor:pointer}.qos button[aria-pressed="true"]{background:#f3cf6a;color:#1d1500}.qstepn{list-style:none;padding-left:0}.qstepn li{margin:6px 0}.qstepn .qvid{display:inline-block;margin:0}.qstepn .qvid a{color:inherit;text-decoration:none}.qstepn .qos{display:flex;margin:6px 0}.qrest{display:block;margin-top:6px;opacity:.85}.qvid{display:block;margin:0 0 6px;color:#ffe08a;font-weight:700}.qvid a{color:#ffe08a}.qpath{cursor:pointer;background:none;font:inherit;font-weight:700;margin:2px 0;white-space:nowrap;text-align:center}.qpath.ok{border-color:#6fcf7a;color:#9be3a3}.qdl{display:inline-block;padding:2px 8px;border:1px solid #f3cf6a;border-radius:6px;color:#f3cf6a;font-weight:700;text-decoration:none}.qok{display:block;margin:0 0 8px;padding:6px 8px;border-left:3px solid #6fcf7a;background:rgba(111,207,122,.08);font-weight:400;line-height:1.4}.qok b{color:#9be3a3}.qt.qwide small{display:block;color:var(--dim)}.dsub{margin:-4px 0 8px;font:400 13px/1.4 "Source Sans 3",sans-serif;font-style:normal;color:var(--dim);text-transform:none;letter-spacing:0}.himph{font-size:11.5px;color:#ffe08a;white-space:nowrap}.gsw{position:relative;display:inline-flex}.gsa{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:12px;line-height:15px;color:var(--dim);white-space:nowrap}.qhelp.hnum.hq{width:20px;height:20px;margin:0;border:0;background:#ff8a3d;color:#1d1500;cursor:help}.qhelp.hnum.hq:hover,.qhelp.hnum.hq.open{box-shadow:0 0 0 2px #ff8a3d66}.qhelp.qpill.qgo{background:#f3cf6a;color:#1d1500;border-color:#f3cf6a;font-size:15px}.hhint,.budget{display:none!important}.himpn{color:var(--ink);font-weight:400}.hpick.hpick{align-items:end}.himp .himpr{flex-direction:column;align-items:stretch;gap:8px}.himp .gsw{gap:5px;justify-items:stretch}.himp .gsa{text-align:center}.himp .gsa{position:static;transform:none;margin:0;font:700 14px/1.2 "Source Sans 3",sans-serif;color:#f3cf6a;text-shadow:0 0 10px #f3cf6a55}.himp .qgo{justify-content:center;font-size:16px;min-height:42px;padding:6px 18px;margin:0;box-shadow:0 0 0 1px #0008,0 0 16px #f3cf6a66}.himp .qgo:hover{box-shadow:0 0 0 1px #0008,0 0 22px #f3cf6a99}.himp .qhelp.qpill.qgo{background:linear-gradient(180deg,#3a2c0c,#1d1606);color:#f3cf6a;border:1px solid #f3cf6a;border-radius:12px}.himp .qhelp.qpill.qgo:hover{background:linear-gradient(180deg,#4a380f,#251c07)}.hpick .field>.qhelp.qlbl,.himph{line-height:15px}.hpick .field{line-height:15px}.qhelp.qlbl{display:inline;width:auto;height:auto;padding:0;margin:0;border:0;text-decoration:underline dotted;text-underline-offset:2px;border-radius:0;background:none;color:inherit;font:inherit;cursor:help;justify-self:start}.qhelp.qlbl .qt{bottom:auto;top:calc(100% + 8px);width:min(320px,78vw)}.himp .btn{min-height:40px;padding:4px 14px;font-size:15px}.hpick .field{text-align:center}.hpick .field>.qhelp.qlbl{justify-self:center}.hpick .field>.qhelp.qlbl .qt{text-align:left}
+.himp{display:grid;gap:3px}.himpr{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.qt.qwide{width:min(380px,88vw);text-align:left}.himp .qhelp .qt{top:calc(100% + 8px)!important;bottom:auto!important;max-height:70vh;overflow:auto;overscroll-behavior:contain}.top:has(.himp .qhelp.open),.top:has(.himp .qhelp:hover){z-index:70;position:relative}.qsteps{margin:6px 0;padding-left:18px;display:grid;gap:4px;font-weight:400}.qpill{width:auto;height:auto;min-height:40px;padding:4px 12px;border-radius:8px;font:700 14px/1.2 "Source Sans 3",sans-serif;cursor:pointer;margin-right:4px;white-space:nowrap;background:#1d180a}.qpill:hover{background:#2a2210}.hnum{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f3cf6a;color:#1d1500;font:800 12px/1 "Source Sans 3",sans-serif;flex:none}.himpn{font-size:12px;color:var(--dim)}.himpv{color:#ffe08a}.qos{display:flex;gap:6px;margin:4px 0 8px}.qos button{flex:1;min-height:32px;border-radius:6px;border:1px solid #d4a73c;background:#1d180a;color:#f3cf6a;font:700 14px/1 "Source Sans 3",sans-serif;cursor:pointer}.qos button[aria-pressed="true"]{background:#f3cf6a;color:#1d1500}.qstepn{list-style:none;padding-left:0}.qstepn li{margin:6px 0}.qstepn .qvid{display:inline-block;margin:0}.qstepn .qvid a{color:inherit;text-decoration:none}.qstepn .qos{display:flex;margin:6px 0}.qrest{display:block;margin-top:6px;opacity:.85}.qvid{display:block;margin:0 0 6px;color:#ffe08a;font-weight:700}.qvid a{color:#ffe08a}.qpath{cursor:pointer;background:none;font:inherit;font-weight:700;margin:2px 0;white-space:nowrap;text-align:center}.qpath.ok{border-color:#6fcf7a;color:#9be3a3}.qdl{display:inline-block;padding:2px 8px;border:1px solid #f3cf6a;border-radius:6px;color:#f3cf6a;font-weight:700;text-decoration:none}.qok{display:block;margin:0 0 8px;padding:6px 8px;border-left:3px solid #6fcf7a;background:rgba(111,207,122,.08);font-weight:400;line-height:1.4}.qok b{color:#9be3a3}.qt.qwide small{display:block;color:var(--dim)}.dsub{margin:-4px 0 8px;font:400 13px/1.4 "Source Sans 3",sans-serif;font-style:normal;color:var(--dim);text-transform:none;letter-spacing:0}.himph{font-size:11.5px;color:#ffe08a;white-space:nowrap}.gsw{position:relative;display:inline-flex}.gsa{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);margin-bottom:3px;font-size:12px;line-height:15px;color:var(--dim);white-space:nowrap}.qhelp.hnum.hq{width:20px;height:20px;margin:0;border:0;background:#ff8a3d;color:#1d1500;cursor:help}.qhelp.hnum.hq:hover,.qhelp.hnum.hq.open{box-shadow:0 0 0 2px #ff8a3d66}.qhelp.qpill.qgo{background:#f3cf6a;color:#1d1500;border-color:#f3cf6a;font-size:15px}.hhint,.budget{display:none!important}.himpn{color:var(--ink);font-weight:400}.hpick.hpick{align-items:end}.himp .himpr{flex-direction:row;flex-wrap:nowrap;align-items:flex-end;gap:8px}.himp .gsw{gap:5px;justify-items:stretch}.himp .gsa{text-align:center}.himp .gsa{position:static;transform:none;margin:0;font:700 14px/1.2 "Source Sans 3",sans-serif;color:#f3cf6a;text-shadow:0 0 10px #f3cf6a55}.himp .qgo{justify-content:center;font-size:16px;min-height:42px;padding:6px 18px;margin:0;box-shadow:0 0 0 1px #0008,0 0 16px #f3cf6a66}.himp .qgo:hover{box-shadow:0 0 0 1px #0008,0 0 22px #f3cf6a99}.himp .qhelp.qpill.qgo{background:linear-gradient(180deg,#3a2c0c,#1d1606);color:#f3cf6a;border:1px solid #f3cf6a;border-radius:12px}.himp .qhelp.qpill.qgo:hover{background:linear-gradient(180deg,#4a380f,#251c07)}.hpick .field>.qhelp.qlbl,.himph{line-height:15px}.hpick .field{line-height:15px}.qhelp.qlbl{display:inline;width:auto;height:auto;padding:0;margin:0;border:0;text-decoration:underline dotted;text-underline-offset:2px;border-radius:0;background:none;color:inherit;font:inherit;cursor:help;justify-self:start}.qhelp.qlbl .qt{bottom:auto;top:calc(100% + 8px);width:min(320px,78vw)}.himp .btn{min-height:40px;padding:4px 14px;font-size:15px}.hpick .field{text-align:center}.hpick .field>.qhelp.qlbl{justify-self:center}.hpick .field>.qhelp.qlbl .qt{text-align:left}
 .himp .btn.gold,.codebox .btn.gold,.gimp .btn.gold{border-color:#f3cf6a;color:#1d1500;background:#f3cf6a;font-weight:700}
 .rsnote{max-width:860px;margin:0 auto 4px;text-align:center;font-size:14.5px;color:#ffe08a}
 .rsnote summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;padding:7px 16px;border-radius:999px;border:1px solid #f3cf6a99;background:linear-gradient(180deg,#3a2c0ccc,#1d1606cc);box-shadow:0 0 0 1px #0008,0 0 14px #f3cf6a33;font-weight:600;text-shadow:0 1px 2px #000}
@@ -545,11 +547,12 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .rsnote>div{margin:8px auto 0;padding:10px 14px;font-size:14px;border:1px solid #f3cf6a66;border-radius:8px;background:#0d1426cc;color:#d8dbe2;text-align:left;line-height:1.45}
 </style>
 <section class="talpane" aria-label="Talents">
-  <details class="rsnote"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.2v4.4M8 10.6v1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Already reset your talents and now it's expensive? Just wait, the price comes back down.</summary>
-  <div>Resetting talents at your class trainer costs 1 gold the first time, then 5 gold, then 5 gold more each time, up to 50 gold. If you stop resetting, the price slowly drops back toward 1 gold over time. Blizzard hasn't posted the exact speed; one guide says it steps down about once a week. With Dual Specialization (50 gold at level 40), each spec keeps its own reset price. Tip: plan the build here first so you only pay once.</div></details>
   <section class="card rot trec" id="recBox" aria-label="Talent build suggestion"></section>
+  <section class="card talbox" data-ck="tal" aria-label="Talent trees"><div class="rhd"><h2>Talents</h2><details class="rsnote"><summary><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M8 4.2v4.4M8 10.6v1.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>Already reset your talents and now it's expensive? Just wait, the price comes back down.</summary>
+  <div>Resetting talents at your class trainer costs 1 gold the first time, then 5 gold, then 5 gold more each time, up to 50 gold. If you stop resetting, the price slowly drops back toward 1 gold over time. Blizzard hasn't posted the exact speed; one guide says it steps down about once a week. With Dual Specialization (50 gold at level 40), each spec keeps its own reset price. Tip: plan the build here first so you only pay once.</div></details></div>
   <div class="treetabs" id="treetabs"></div>
   <div class="trees" id="trees"></div>
+  </section>
 
 <style>
 .info{padding:14px 16px;display:grid;gap:6px}
@@ -559,9 +562,11 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .info .next{color:var(--dim);white-space:pre-line}
 .info .next b{color:var(--ink);font-weight:600}
 .info a{color:var(--gold2);font-size:14px}
+.talbox{padding:14px 16px;display:grid;gap:12px}
+.talbox>.rhd{justify-content:flex-start;align-items:flex-start;flex-wrap:wrap;gap:8px 16px}.talbox .rsnote{margin:0;flex:1 1 320px;text-align:left}
 .tools{padding:14px 16px;display:grid;gap:10px}
 .tools .row{display:flex;flex-wrap:wrap;gap:8px}
-.tools .hint{font-size:13px;color:var(--dim);margin:0}
+.tools .hint{font-size:13px;color:var(--dim);margin:0}.tools>h2{margin:0}
 .codebox{display:flex;gap:8px}
 .codebox input{flex:1;min-height:40px;border-radius:8px;border:1px solid var(--line);background:#0b1322;padding:4px 10px;font-size:16px}
 .cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
@@ -592,16 +597,16 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 </style>
   <article class="card info" id="info" aria-live="polite"></article>
 
-  <div class="card tools">
+  <section class="card tools" data-ck="share" aria-label="Share"><h2>Share</h2>
     <div class="row">
       <button class="btn" id="undo" disabled>Undo</button>
       <button class="btn" id="resetAll" disabled>Reset all</button>
       <button class="btn" id="copyCode">Copy build code</button>
       <button class="btn" id="copyText">Copy as text</button>
     </div>
-    <div class="codebox"><input id="codeIn" placeholder="Paste a build code or a Wowhead Forever talent link" aria-label="Build code or talent link" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button><button class="btn gold" id="gameGo" title="Bring in your talents and gear straight from the game">Import from game</button></div>
+    <div class="codebox"><input id="codeIn" placeholder="Paste a build code or a Wowhead Forever talent link" aria-label="Build code or talent link" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button></div>
     <p class="hint">Use + and − under each talent, or tap a talent to add a point. Press and hold a talent (or right-click on a computer) to remove one. To share a build, use Copy build code, or Copy character code in the Manage menu. To bring in a build from Wowhead's Forever talent calculator, paste its link in the box above and press Open.</p>
-  </div>
+  </section>
 
   <div class="cols2">
     <section class="card saved">
@@ -647,6 +652,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .gsg{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border-radius:10px;border:2px solid var(--gc);color:var(--gc);background:#0b1322;font:800 28px/1 Cinzel,serif;text-shadow:0 0 10px var(--gc);box-shadow:0 0 12px color-mix(in srgb,var(--gc) 40%,transparent);cursor:help}
 .gsn{cursor:help}
 .eqlist .ig{display:inline-grid;place-items:center;min-width:20px;height:18px;margin-left:4px;padding:0 3px;border-radius:5px;border:1px solid var(--gc);color:var(--gc);font:800 11px/1 "Source Sans 3",sans-serif;font-style:normal;cursor:help}.gscw{display:grid;justify-items:center;gap:6px;margin:4px 0}.gst{font:700 13px/1 "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.gssel{min-height:30px;padding:2px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);font:700 13px/1 "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:center;cursor:pointer}.gssel option{letter-spacing:0;text-transform:none;color:var(--ink)}.gsh>span{font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.cbx .bhd{cursor:pointer;user-select:none}.cbx .bhd:not(.rhd)::before,.cbx .rhd.bhd>h2::before{content:"";display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:7px solid currentColor;margin-right:8px;vertical-align:middle;opacity:.75;transition:transform .15s}.cbx.shut>.bhd:not(.rhd)::before,.cbx.shut>*>.bhd:not(.rhd)::before,.cbx.shut>.rhd.bhd>h2::before{transform:rotate(-90deg)}.cbx.shut .bhd~*,.cbx.shut>:not(.bhd):not(:has(.bhd)){display:none!important}.cbx .bhd:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}.msub{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}
+/* Suggested talent build is switched off for now; delete this line to bring it back */#recBox{display:none!important}
+/* Saved builds and Points spent are switched off; delete this line to bring them back */.cols2{display:none!important}
+/* with a mouse, the talent tooltip shows this; phones and tablets (no hover) still get the panel */@media (hover:hover) and (pointer:fine){#info{display:none!important}}
 .tip{position:fixed;z-index:70;width:max-content;max-width:min(320px,calc(100vw - 16px));background:#060b16f4;border:1px solid #7385a8;border-radius:6px;padding:8px 11px;font-size:13px;line-height:1.4;color:#fff;pointer-events:none;box-shadow:0 8px 28px #000c}
 .tip.pin{pointer-events:auto}.tip.mid{transform:translate(-50%,-50%)}
 .tip .tn{font-weight:700;font-size:15px;line-height:1.25;margin-bottom:1px}.tip .y{color:#ffd100}.tip .r{display:flex;justify-content:space-between;gap:16px}
@@ -914,8 +923,8 @@ function diffLists(s,d,b,bd){const best=x=>Math.max(x.melee?.dps||0,x.ranged?.dp
     row('Crit chance on you',dn.crit,db.crit,'%',1,1)].join('')+MR;
   return st||mt?`<div class="gcols">${st?`<div><h5 class="gh">Stats</h5><dl class="dcr">${st}</dl></div>`:''}${mt?`<div><h5 class="gh gm">Damage mitigation</h5><dl class="dcr">${mt}</dl></div>`:''}</div>`:''}
 function drawGain(s,d){const box=$('gainBox');if(!box)return;const {b,bd}=gainCalc();
-  box.innerHTML=`<div class="dh"><b class="dt2">ENHANCEMENT SUMMARY</b></div><p class="dsub">What your enchants, buffs, consumables, campfire and world buffs add.</p>
-   ${diffLists(s,d,b,bd)||'<p class="gnone">Nothing added yet. Add enchants, buffs, consumables, a campfire or world buffs to see what they give you.</p>'}`}
+  box.innerHTML=`<div class="dh"><b class="dt2">ENHANCEMENT SUMMARY</b></div><p class="dsub">Pick buffs and consumables to see how they boost your stats.</p>
+   ${diffLists(s,d,b,bd)||'<p class="gnone">Nothing added yet.</p>'}`}
 /* what the character's final stats would be with item it in slot k (new items come without enchants) */
 function swapCalc(k,it){const g0={...gear},e0={...enh};let s,d;
   try{if(it.slot==='Two-hand')delete gear['Off hand'];if(k==='Off hand'&&gear['Main hand']?.slot==='Two-hand')delete gear['Main hand'];gear[k]=it;delete enh[k];s=calc();d=dpsCalc(s)}
@@ -1201,7 +1210,7 @@ function render(){
   $('trees').innerHTML=C.trees.map(treeHtml).join('');
   // race + character
   const rs=$('race');rs.innerHTML=C.races.map(r=>`<option${r===race?' selected':''}>${esc(r)}</option>`).join('');
-  drawHead();drawSlots();saveChar();
+  drawHead();drawSlots();saveChar();showUnset();
   renderInfo();renderSummary();renderSaved();
   $('undo').disabled=!undo.length;$('resetAll').disabled=!sp;$('saveBtn').disabled=!sp;
   if(fk){const el=trees.querySelector(`${fk[2]}[data-i="${fk[0]}"][data-k="${fk[1]}"]`);if(el)el.focus({preventScroll:true})}
@@ -1263,6 +1272,11 @@ $('classes').addEventListener('click',e=>{const b=e.target.closest('[data-c]');i
   memo[C.slug]=code();curTree=0;notice('');
   if(memo[D.classes[ci].slug]){const m=memo[D.classes[ci].slug].split('-');m[1]=level;load(m.join('-'),true)}else{setClass(ci);render()}});
 const memo={};
+/* fields the player hasn't picked yet show "Select"; importing or picking one clears it */
+const UNS_ALL=['cls','race','level','legacy'],UNS_EL={cls:'clsSel',race:'race',level:'level',legacy:'legacy'};let U=new Set();
+function phSel(s,on){let ph=s.querySelector('option.ph');if(on){if(!ph){ph=document.createElement('option');ph.className='ph';ph.value='';ph.disabled=true;ph.hidden=true;ph.textContent='Select';s.prepend(ph)}s.value=''}else if(ph)ph.remove()}
+function showUnset(){for(const f of UNS_ALL){const s=$(UNS_EL[f]);if(s)phSel(s,U.has(f))}const cs=$('charSel');if(cs)phSel(cs,U.has('cls'))}
+for(const f of UNS_ALL)$(UNS_EL[f]).addEventListener('change',()=>{if(U.delete(f)){showUnset();saveChar()}},true);
 $('level').innerHTML=Array.from({length:60},(_,i)=>60-i).map(n=>`<option value="${n}">${n}</option>`).join('');
 $('level').addEventListener('change',e=>{level=+e.target.value;render();gridList();drawBuffs()});
 try{if(!localStorage.getItem('ft.seenHint')){const h=document.querySelector('.hpick');h.classList.add('intro');setTimeout(()=>h.classList.remove('intro'),5200);localStorage.setItem('ft.seenHint','1')}}catch{}
@@ -1316,11 +1330,11 @@ function openGameImport(){sheetKind='game';sheetSlot=null;openSheet('Import from
    <div id="gameRes"></div>
    <p class="bnote">The addon only reads your own character and sends nothing anywhere. WoW addons can't reach the internet, so copy and paste is the only step.</p></div>`;
   $('gameDo').addEventListener('click',()=>{const r=importGame($('gameTxt').value);
-    if(r.err){$('gameRes').innerHTML=`<p class="gerr">${esc(r.err)}</p>`;return}
+    if(r.err){$('gameRes').innerHTML=`<p class="gerr">${esc(r.err)}</p>`;return}U.clear();showUnset();saveChar();
     const warn=[r.miss.length?`Talents not found in the Forever trees: ${r.miss.map(esc).join(', ')}.`:'',r.noItem.length?`Items not in our item list: ${r.noItem.map(esc).join(', ')}.`:'',r.noEnch.length?`Enchants to pick by hand: ${r.noEnch.map(esc).join('; ')}.`:''].filter(Boolean);
     $('gameRes').innerHTML=`<p class="gok">Imported a level ${r.lv} ${esc(r.cls)} with ${r.tp} talent point${r.tp===1?'':'s'} and ${r.ni} item${r.ni===1?'':'s'}.</p>${warn.map(w=>`<p class="gwarn">${w}</p>`).join('')}`;
     toast(`Imported your ${r.cls} from the game.`)})}
-$('gameGo').addEventListener('click',openGameImport);$('gameGoTop').addEventListener('click',openGameImport);
+$('gameGoTop').addEventListener('click',openGameImport);
 /* talent links from other calculators -> our build code (slug-level-tree1-tree2-tree3) */
 function linkToCode(v){const t=String(v).trim(),low=t.toLowerCase();
   const fit=(ci,trees,lax)=>{const cl=D.classes[ci];if(trees.length>3)return null;let tot=0,lost=0;const out=[];for(let i=0;i<3;i++){let s=trees[i]||'';const T=cl.trees[i].t;if(!/^\d*$/.test(s))return null;if(s.length>T.length){if(!lax)return null;lost+=[...s.slice(T.length)].reduce((a,c)=>a+ +c,0);s=s.slice(0,T.length)}let o='';for(let k=0;k<s.length;k++){let r=+s[k];if(r>T[k][4]){if(!lax)return null;lost+=r-T[k][4];r=T[k][4]}tot+=r;o+=r}out.push(o)}trees=out;
@@ -1552,7 +1566,7 @@ function showTip(it,x,y,pinned,slot){tipPinned=pinned?{it,slot}:null;tipEl.inner
   if(pinned&&innerWidth<600){tipEl.style.left='50%';tipEl.style.top='50%';tipEl.classList.add('mid')}else{tipEl.classList.remove('mid');placeTip(x,y)}}
 function hideTip(){tipEl.hidden=true;tipPinned=null}
 function tipTarget(el){const t=el.closest('.itile');if(t)return {it:itemById(t.dataset.item)};const s=el.closest('.slot[data-slot]');if(s&&gear[s.dataset.slot]){const w=withSfx(s.dataset.slot),en=enhNames(s.dataset.slot);return {it:en.length?{...w,_enh:en}:w,slot:s.dataset.slot}}return null}
-function talTipHtml(i,k){const t=C.trees[i].t[k],r=ranks[i][k];return `<b style="font-size:14px">${esc(t[0])}</b><div style="color:#c3c9d6">Rank ${r}/${t[4]}</div>`+(r?`<div class="y">${esc(rankText(t,r))}</div>`:'')+(r<t[4]?`<div style="margin-top:4px"><span style="color:#c3c9d6">${r?'Next rank':'Rank 1'}:</span> <span class="y">${esc(rankText(t,r+1))}</span></div>`:'')}
+function talTipHtml(i,k){const t=C.trees[i].t[k],r=ranks[i][k],rq=[];if(t[2])rq.push(`${t[2]*5} points in ${C.trees[i].name}`);if(t[6])rq.push(`${C.trees[i].t[tIdx(i,t[6])][4]} points in ${t[6]}`);return `<b style="font-size:14px">${esc(t[0])}</b><div style="color:#c3c9d6">Rank ${r}/${t[4]}${rq.length?` · needs ${esc(rq.join(" and "))}`:""}</div>`+(r?`<div class="y">${esc(rankText(t,r))}</div>`:'')+(r<t[4]?`<div style="margin-top:4px"><span style="color:#c3c9d6">${r?'Next rank':'Rank 1'}:</span> <span class="y">${esc(rankText(t,r+1))}</span></div>`:'')}
 document.addEventListener('pointerover',e=>{if(e.pointerType!=='mouse'||tipPinned||drag?.on)return;const tb=e.target.closest&&e.target.closest('.tal');if(tb&&C){tipEl.innerHTML=talTipHtml(+tb.dataset.i,+tb.dataset.k);tipEl.classList.remove('pin','mid');tipEl.hidden=false;placeTip(e.clientX,e.clientY);return}const t=tipTarget(e.target);if(t?.it)showTip(t.it,e.clientX,e.clientY,false,t.slot);else if(!tipEl.hidden)hideTip()});
 document.addEventListener('pointermove',e=>{if(e.pointerType==='mouse'&&!tipEl.hidden&&!tipPinned)placeTip(e.clientX,e.clientY)});
 document.addEventListener('focusin',e=>{if(tipPinned)return;const t=e.target.matches?.('.itile,.slot')&&tipTarget(e.target);if(t?.it){const r=e.target.getBoundingClientRect();showTip(t.it,r.right,r.top,false,t.slot)}});
@@ -1920,7 +1934,7 @@ function cmHtml(sp,S){const cls=C.name,melee=['Warrior','Rogue','Paladin','Shama
   const spells=cmList(S);
   const ck=(k,lab,tip,dis)=>`<span class="cko"><label class="rchk${dis?' off':''}"><input type="checkbox" data-cm="${k}"${CM[k]?' checked':''}${dis?' disabled':''}> ${lab}</label>${tip?`<button type="button" class="qhelp" aria-label="About ${esc(lab)}">?<span class="qt" role="tooltip"><b>${esc(lab)}</b>${tip}</span></button>`:''}</span>`;
   const t=cmText(sp);
-  return `<div class="cmb"><h4>Build your own macro</h4><div class="cmgrid"><div class="cmleft">
+  return `<div class="cmb"><div class="cmgrid"><div class="cmleft">
    <section class="cmsec"><h5><span class="cmn">1</span>Spells and abilities</h5><div class="field cmspf"><div class="cmhd"><span>Spell or ability</span><span class="cmhk">Used on</span></div>${[...CM.spells,''].map((v,i)=>`<div class="cmsp${v?'':' add'}"><select data-cmsp="${i}" aria-label="${v?'Spell '+(i+1):'Add a spell or ability'}"><option value="">＋ Select spell or ability</option><optgroup label="Spells and abilities">${spells.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('')}</optgroup><optgroup label="Trinkets">${Object.entries(TRK).map(([n,[,sl,no]])=>`<option value="${n}"${n===v?' selected':''}${n!==v&&cmTrk(n)?' disabled':''}>${n} (slot ${no})${gear[sl]?' – '+esc(gear[sl].name):''}</option>`).join('')}</optgroup></select>${kSel(v,i)}${v?`<button type="button" class="cmx" data-cmrm="${i}" aria-label="Remove ${esc(v)}">×</button>`:'<span class="cmx ph"></span>'}</div>`).join('')}${cmSp().length>1?`<small class="cmseq">${CM.cdOn&&cmCdOk()?'Cooldown abilities fire when ready; the rest cast in order.':'More than one: they cast in order, one per press, and start over on a new target.'}</small>`:''}</div></section>
    <section class="cmsec"><h5><span class="cmn">2</span>Options</h5><div class="cmopts"><div class="cmgrp"><div class="cml">Who it hits</div>${ck('mo','Mouseover','Casts on whatever your mouse is over, without changing your target. <br><br><b style="display:inline">Healing spells and buffs:</b> hover a party or raid frame (or a friendly player) and press the button to heal or buff them while you keep your enemy targeted. Not hovering anyone? It falls back to your target.')}${ck('tot','Target of target',help?'Target the enemy and the heal goes to whoever it is attacking.':'Select your tank and it hits whatever the tank is attacking.')}${kind!=='harm'?ck('self','Heal myself if no friend is targeted','If your target isn\'t a friendly player, the spell lands on you.'):''}</div><div class="cmgrp"><div class="cml">Timing</div>${pet?ck('pet','Pet attack',(help?'Not for heals or buffs. ':'')+'Sends your pet at the same target.',help):''}${ck('cdOn','Cast on cooldown',(cmCdOk()?'':'Add two or more spells, including one with a cooldown (like Judgement), to use this. ')+'The macro tries your cooldown abilities first, in order, and casts whichever is ready. If none are, it moves on to your next spell.',!cmCdOk())}${ck('stop','Interrupt my current cast','Use this when this spell can\'t wait. If you\'re in the middle of casting or channeling something else, it cancels that and fires this one right away. Made for interrupts, stuns and emergency heals.')}</div><div class="cmgrp"><div class="cml">Trinkets</div>${ck('t13','Top trinket',(cmTrk('Top trinket')?'':'Add "Top trinket" in step 1 to turn this on. ')+'Uses the trinket in your top trinket slot (/use 13) with the same press. Only trinkets with a "Use:" effect do anything.',!cmTrk('Top trinket'))}${ck('t14','Bottom trinket',(cmTrk('Bottom trinket')?'':'Add "Bottom trinket" in step 1 to turn this on. ')+'Uses the trinket in your bottom trinket slot (/use 14) with the same press. Only trinkets with a "Use:" effect do anything.',!cmTrk('Bottom trinket'))}</div></div></section></div>
    <div class="cmright"><div class="mac cmout"><div class="mh"><b>Your macro</b><button class="btn" id="cmCopy" data-copy="${esc(t)}"${t?'':' disabled'}>Copy</button><span style="margin-left:auto" class="cmlen${t.length>255?' over':''}" id="cmLen">${t?t.length+'/255':''}</span></div><pre id="cmOut">${t?esc(t):'Pick a spell or ability to start.'}</pre></div>
@@ -1930,12 +1944,36 @@ let rotCur=null;
 function cmUpdate(){const out=$('cmOut');if(!out||!rotCur)return;
   const t=cmText(rotCur);out.textContent=t||'Pick a spell or ability to start.';const b=$('cmCopy');b.dataset.copy=t;b.disabled=!t;
   const n=t.length;$('cmLen').textContent=t?`${n}/255`:'';$('cmLen').classList.toggle('over',n>255)}
-let rotCls=null;
+function drawMac(sp,S,pet){const mb=$('macBox');if(!mb)return;
+  mb.innerHTML=`<div class="rhd"><h2>Macros <button type="button" class="qhelp" aria-label="How to add a macro in game">?<span class="qt" role="tooltip"><b>Adding a macro in game</b>Press <b>Esc</b> → <b>Macros</b> → <b>New</b>. Give it a name and leave the icon on the <b>question mark</b> (the first icon). Because every macro here starts with <b>#showtooltip</b>, the button shows the icon and tooltip of the spell it will cast next, all on its own. Paste the text, click Save, then drag it to your action bar. You can also type <b>/macro</b> to open the same window.</span></button></h2></div>
+   <p class="rnote">Ready-to-copy macros for ${esc(sp.f)} ${esc(C.name)}, plus a builder to make your own.</p>
+   <div class="msub" data-ck="macRec"><h4>Recommended macros</h4>
+    <div class="ropt"><label class="rchk"><input type="checkbox" id="rotTot"${rotTot?' checked':''}> Target of target</label><button type="button" class="qhelp" aria-label="What is target of target?">?<span class="qt" role="tooltip"><b>Target of target</b>${sp.heal?'Target an enemy and your heal lands on whoever it is attacking, usually the tank. Target a friend and it heals them like normal.':'Select your tank, and the macro will hit whatever the tank is currently attacking. This lets you focus on the same target as the tank, so you\'re less likely to pull aggro.'}</span></button>
+    <label class="rchk"><input type="checkbox" id="rotMo"${rotMo?' checked':''}> Mouseover</label><button type="button" class="qhelp" aria-label="What is mouseover?">?<span class="qt" role="tooltip"><b>Mouseover</b>${sp.heal?'Hover your mouse over a party or raid frame (or a player in the world) and press the button to heal them, without changing your target. Not hovering anyone? It works like normal.':'Hover your mouse over an enemy (or its nameplate) and press the button to hit it, without changing your target. Great for DoTs on several enemies. It works for heals and buffs too: hover a party or raid frame and press it to heal or buff that player. Not hovering anything? It works like normal.'}${rotTot?' Mouseover is checked first, then target of target.':''}</span></button>
+    ${pet?`<label class="rchk"><input type="checkbox" id="rotPet"${rotPet?' checked':''}> Pet attack</label><button type="button" class="qhelp" aria-label="What is pet attack?">?<span class="qt" role="tooltip"><b>Pet attack</b>Adds a line that sends your pet after the same target every time you press the button, so you don't need a separate pet key.${rotTot?' With target of target on, your pet follows the tank\'s target too.':''}</span></button>`:''}</div>
+    <div class="mtips"><p><b>Remember:</b> after saving, <b>drag the macro onto your action bar</b>. It won't do anything until it's on a bar.</p><p>In the new macro, <b>delete everything in the box and paste this in</b>.</p><p>Worth it for just one spell? <b>Yes.</b> <button type="button" class="qhelp" aria-label="Why a macro for one spell helps">?<span class="qt" role="tooltip"><b>Why a one-spell macro helps</b><ul class="qtl"><li>Starts your auto attack with the same press</li><li>Keeps target of target, mouseover and pet attack</li><li>Always casts your highest rank</li></ul></span></button></p></div>
+    ${(()=>{const melee=!sp.heal&&(sp.role==='melee'||sp.role==='tank'),hunt=!sp.heal&&C.name==='Hunter',pt=!sp.heal&&pet&&rotPet;if(!melee&&!hunt&&!pt)return '';
+      const what=[melee?'<b>/startattack</b>':'',hunt?'<b>!Auto Shot</b>':'',pt?'<b>/petattack</b>':''].filter(Boolean).join(' and ');
+      return `<p class="rwhy">Why ${what} ${melee+hunt+pt>1?'are':'is'} at the end <button type="button" class="qhelp" aria-label="Why these lines go last">?<span class="qt" role="tooltip"><b>Why the last line${melee+hunt+pt>1?'s':''}</b>A macro runs its lines top to bottom in one press. The spell goes first so nothing gets in its way. ${melee?'<b>/startattack</b> then turns on your auto attack, and it still works when the spell is on cooldown or you are out of Rage, Energy or Mana, so you never stand there not swinging. ':''}${hunt?'<b>!Auto Shot</b> keeps Auto Shot firing; the <b>!</b> stops a second press from switching it off. ':''}${pt?'<b>/petattack</b> sends your pet in on the same press. ':''}These lines don't use the global cooldown, so putting them last never delays your spell.</span></button></p>`})()}
+    <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>
+   </div>
+   <div class="msub" data-ck="macOwn"><h4>Create your own</h4>${cmHtml(sp,S)}</div>`}
+/* ---- collapsible blocks: click a block's heading to fold or unfold it; remembered in this browser ---- */
+{let shut={};try{shut=JSON.parse(localStorage.getItem('ft.shut')||'{}')}catch{}
+for(const [q,k] of [['#gainBox','gain'],['#dpsBox','dps'],['#defBox','def'],['.card.itempane','items'],['.card.brib','buffs'],['#rotBox','rot'],['#macBox','mac'],['#recBox','rec'],['#info','info'],['.card.saved','saved'],['.card.summary','sum']]){const el=document.querySelector(q);if(el)el.dataset.ck=k}
+const mark=()=>document.querySelectorAll('[data-ck]').forEach(b=>{b.classList.add('cbx');let h=b.querySelector('h2,h3,h4,.dh');if(h&&h.parentElement.classList.contains('rhd'))h=h.parentElement;if(!h)return;
+  b.querySelectorAll('.bhd').forEach(x=>{if(x!==h&&x.closest('.cbx')===b)x.classList.remove('bhd')});
+  if(!h.classList.contains('bhd')){h.classList.add('bhd');h.tabIndex=0;h.setAttribute('role','button')}
+  const s=!!shut[b.dataset.ck];if(b.classList.contains('shut')!==s)b.classList.toggle('shut',s);if(h.getAttribute('aria-expanded')!==String(!s))h.setAttribute('aria-expanded',String(!s))});
+new MutationObserver(mark).observe(document.body,{childList:true,subtree:true});mark();
+const tog=h=>{const b=h.closest('.cbx');if(!b)return;const k=b.dataset.ck;if(shut[k])delete shut[k];else shut[k]=1;try{localStorage.setItem('ft.shut',JSON.stringify(shut))}catch{}mark()};
+document.addEventListener('click',e=>{const h=e.target.closest&&e.target.closest('.bhd');if(!h||e.target.closest('button,a,input,select,label,.qhelp,details'))return;tog(h)});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('bhd')){e.preventDefault();tog(e.target)}})}let rotCls=null;
 function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){rotCls=C.name;rotSpec=null;rotRole=null;CM.spells=[];CM.kinds=[]}const S=ROT[C.name];if(!S)return;
-  if(!rotOn){box.innerHTML=`<div class="rq"><h2>Want a suggested starter rotation?</h2>
+  const rotAsk=`<div class="rq"><h2>Recommended rotation</h2><p><b>Want a suggested starter rotation?</b></p>
     <p>Pick your talents and how you want to play, and you'll get an easy starting rotation for single target and AoE (when your spec has AoE), quick tips, ready-to-copy macros, and how to be a good teammate in a group.</p>
     <p class="rnote">A relaxed starting point: easy to follow, forgiving while you learn, and meant to grow into your own style over time.</p>
-    <button class="btn pri" data-rot="on">Yes, show me</button></div>`;return}
+    <button class="btn pri" data-rot="on">Yes, show me</button></div>`;
   const A=analyze(),auto=A&&!A.noTal?A.top:{Warrior:0,Paladin:2,Hunter:1,Rogue:1,Priest:1,Shaman:1,Mage:1,Warlock:0,Druid:1}[C.name];
   const rolesOf=x=>x.heal?['healer']:x.role==='tank'?['tank']:(C.name==='Druid'&&x.f==='Feral')?['dps','tank']:['dps'];
   const RL={healer:'Healer',tank:'Tank',dps:'DPS'};
@@ -1950,7 +1988,8 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
   rotCur=sp;
   const pet=PETCLS.includes(C.name);
   const style=rotStyle==='team'?'team':'solo',tipsP=(style==='team'?TEAM:SOLO)[sp.role]||[];
-  box.innerHTML=`<div class="rhd"><h2>Starter rotation</h2><button class="lnk" data-rot="off">Hide</button></div>
+  drawMac(sp,S,pet);if(!rotOn){box.innerHTML=rotAsk;return}
+  box.innerHTML=`<div class="rhd"><h2>Recommended rotation</h2></div>
    <p class="rnote">A relaxed starting point: easy to follow, forgiving while you learn, and meant to grow into your own style over time.</p>
    <div class="rctl">
     <div class="field">Role<div class="seg rrole">${['healer','tank','dps'].map(r=>`<button type="button" data-rrole="${r}" aria-pressed="${r===role}"${can(r)?'':` disabled title="${esc(!classCan(r)?`${C.name}s can't ${r==='healer'?'heal':r==='tank'?'tank':'deal damage'}`:`Your talents are in ${C.trees[auto].name}, so this role isn't realistic with this build`)}"`}>${RL[r]}</button>`).join('')}</div></div>
@@ -1964,31 +2003,20 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
     <div class="rcard"><h4>Quick tips</h4><ul>${[...sp.tips,...(style==='solo'?tipsP:[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Some abilities come later or from talents — skip what you don't have yet.</li></ul></div>
     ${style==='team'?`<div class="rcard team"><h4>Being a good teammate</h4><div class="tmgrid"><div><h5>As a ${({melee:'melee damage',ranged:'ranged damage',caster:'caster damage',healer:'healer',tank:'tank'})[sp.role]||'player'}</h5><ul>${tipsP.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h5 style="color:${esc(C.color)}">As a ${esc(C.name)}</h5><ul>${[...(CLROLE[C.name+'|'+sp.role]||[]),...(UTIL[C.name]||[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p class="tmnote">When the group forms, say what you bring: buffs, crowd control, dispels, food, Healthstones.</p></div>`:''}
    </div>
-   <div class="rmac">${!rotMac?`<h4>Recommended macros?</h4><p class="rnote" style="color:var(--ink)">Want ready-to-copy macros built from this rotation? You can choose whether they use target of target and pet attack.</p><div><button class="btn pri" data-rmac="on">Yes, show macros</button></div>`:`
-    <div class="rhd"><h4>Macros <button type="button" class="qhelp" aria-label="How to add a macro in game">?<span class="qt" role="tooltip"><b>Adding a macro in game</b>Press <b>Esc</b> → <b>Macros</b> → <b>New</b>. Give it a name and leave the icon on the <b>question mark</b> (the first icon). Because every macro here starts with <b>#showtooltip</b>, the button shows the icon and tooltip of the spell it will cast next, all on its own. Paste the text, click Save, then drag it to your action bar. You can also type <b>/macro</b> to open the same window.</span></button></h4><button class="lnk" data-rmac="off">Hide macros</button></div>
-    <div class="ropt"><label class="rchk"><input type="checkbox" id="rotTot"${rotTot?' checked':''}> Target of target</label><button type="button" class="qhelp" aria-label="What is target of target?">?<span class="qt" role="tooltip"><b>Target of target</b>${sp.heal?'Target an enemy and your heal lands on whoever it is attacking, usually the tank. Target a friend and it heals them like normal.':'Select your tank, and the macro will hit whatever the tank is currently attacking. This lets you focus on the same target as the tank, so you\'re less likely to pull aggro.'}</span></button>
-    <label class="rchk"><input type="checkbox" id="rotMo"${rotMo?' checked':''}> Mouseover</label><button type="button" class="qhelp" aria-label="What is mouseover?">?<span class="qt" role="tooltip"><b>Mouseover</b>${sp.heal?'Hover your mouse over a party or raid frame (or a player in the world) and press the button to heal them, without changing your target. Not hovering anyone? It works like normal.':'Hover your mouse over an enemy (or its nameplate) and press the button to hit it, without changing your target. Great for DoTs on several enemies. It works for heals and buffs too: hover a party or raid frame and press it to heal or buff that player. Not hovering anything? It works like normal.'}${rotTot?' Mouseover is checked first, then target of target.':''}</span></button>
-    ${pet?`<label class="rchk"><input type="checkbox" id="rotPet"${rotPet?' checked':''}> Pet attack</label><button type="button" class="qhelp" aria-label="What is pet attack?">?<span class="qt" role="tooltip"><b>Pet attack</b>Adds a line that sends your pet after the same target every time you press the button, so you don't need a separate pet key.${rotTot?' With target of target on, your pet follows the tank\'s target too.':''}</span></button>`:''}</div>
-    <div class="mtips"><p><b>Remember:</b> after saving, <b>drag the macro onto your action bar</b>. It won't do anything until it's on a bar.</p><p>In the new macro, <b>delete everything in the box and paste this in</b>.</p><p>Worth it for just one spell? <b>Yes.</b> <button type="button" class="qhelp" aria-label="Why a macro for one spell helps">?<span class="qt" role="tooltip"><b>Why a one-spell macro helps</b><ul class="qtl"><li>Starts your auto attack with the same press</li><li>Keeps target of target, mouseover and pet attack</li><li>Always casts your highest rank</li></ul></span></button></p></div>
-    ${(()=>{const melee=!sp.heal&&(sp.role==='melee'||sp.role==='tank'),hunt=!sp.heal&&C.name==='Hunter',pt=!sp.heal&&pet&&rotPet;if(!melee&&!hunt&&!pt)return '';
-      const what=[melee?'<b>/startattack</b>':'',hunt?'<b>!Auto Shot</b>':'',pt?'<b>/petattack</b>':''].filter(Boolean).join(' and ');
-      return `<p class="rwhy">Why ${what} ${melee+hunt+pt>1?'are':'is'} at the end <button type="button" class="qhelp" aria-label="Why these lines go last">?<span class="qt" role="tooltip"><b>Why the last line${melee+hunt+pt>1?'s':''}</b>A macro runs its lines top to bottom in one press. The spell goes first so nothing gets in its way. ${melee?'<b>/startattack</b> then turns on your auto attack, and it still works when the spell is on cooldown or you are out of Rage, Energy or Mana, so you never stand there not swinging. ':''}${hunt?'<b>!Auto Shot</b> keeps Auto Shot firing; the <b>!</b> stops a second press from switching it off. ':''}${pt?'<b>/petattack</b> sends your pet in on the same press. ':''}These lines don't use the global cooldown, so putting them last never delays your spell.</span></button></p>`})()}
-    <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>
-    ${cmHtml(sp,S)}`}</div>
    <p class="rsrc">Simplified from <a href="${esc(sp.url)}" target="_blank" rel="noopener">Icy Veins' WoW Forever ${esc(sp.f)} ${esc(C.name)} guide</a> (December 2026).</p>`}
-$('rotBox').addEventListener('click',e=>{const t=e.target;{const x=t.closest('[data-cmrm]');if(x){CM.spells.splice(+x.dataset.cmrm,1);CM.kinds.splice(+x.dataset.cmrm,1);drawRot();return}}
+for(const _b of ['rotBox','macBox'])$(_b).addEventListener('click',e=>{const t=e.target;{const x=t.closest('[data-cmrm]');if(x){CM.spells.splice(+x.dataset.cmrm,1);CM.kinds.splice(+x.dataset.cmrm,1);drawRot();return}}
   const r=t.closest('[data-rot]');if(r){rotOn=r.dataset.rot==='on';rsave('ft.rotOn',rotOn?'1':'0');drawRot();return}
   const rm=t.closest('[data-rmac]');if(rm){rotMac=rm.dataset.rmac==='on';rsave('ft.rotMac',rotMac?'1':'0');drawRot();return}
   const rr=t.closest('[data-rrole]');if(rr&&!rr.disabled){rotRole=rr.dataset.rrole;rotSpec=null;drawRot();return}
   const st=t.closest('[data-rstyle]');if(st){rotStyle=st.dataset.rstyle;rsave('ft.rotStyle',rotStyle);drawRot();return}
   const c=t.closest('[data-copy]');if(c){const v=c.dataset.copy;(navigator.clipboard?navigator.clipboard.writeText(v):Promise.reject()).then(()=>toast('Macro copied.'),()=>{const ta=document.createElement('textarea');ta.value=v;document.body.appendChild(ta);ta.select();try{document.execCommand('copy');toast('Macro copied.')}catch{toast('Select the macro text and copy it.')}ta.remove()})}});
-$('rotBox').addEventListener('change',e=>{const t=e.target;
+for(const _b of ['rotBox','macBox'])$(_b).addEventListener('change',e=>{const t=e.target;
   if(t.id==='rotSpec'){rotSpec=+t.value;drawRot()}
   else if(t.id==='rotTot'){rotTot=t.checked;rsave('ft.rotTot',rotTot?'1':'0');drawRot()}
   else if(t.id==='rotPet'){rotPet=t.checked;rsave('ft.rotPet',rotPet?'1':'0');drawRot()}
   else if(t.id==='rotMo'){rotMo=t.checked;rsave('ft.rotMo',rotMo?'1':'0');drawRot()}
   else if(t.dataset.cm){const c=t.dataset.cm;CM[c]=t.checked;if(c==='cdOn')drawRot();else cmUpdate()}
-  else if(t.dataset.cmsp!=null){const i=+t.dataset.cmsp;if(TRK[t.value])CM[TRK[t.value][0]]=true;if(t.value){CM.spells[i]=t.value;CM.kinds[i]=''}else{CM.spells.splice(i,1);CM.kinds.splice(i,1)}drawRot();setTimeout(()=>{const n=$('rotBox').querySelector('.cmsp.add select');if(n&&t.value)n.focus()},0)}
+  else if(t.dataset.cmsp!=null){const i=+t.dataset.cmsp;if(TRK[t.value])CM[TRK[t.value][0]]=true;if(t.value){CM.spells[i]=t.value;CM.kinds[i]=''}else{CM.spells.splice(i,1);CM.kinds.splice(i,1)}drawRot();setTimeout(()=>{const n=$('macBox').querySelector('.cmsp.add select');if(n&&t.value)n.focus()},0)}
   else if(t.dataset.cmkind!=null){const i=+t.dataset.cmkind;CM.kinds[i]=t.value===spKind(CM.spells[i])?'':t.value;drawRot()}});
 $('rotBox').addEventListener('input',e=>{const t=e.target;if(0){}});
 
@@ -2188,7 +2216,7 @@ $('shBody').addEventListener('click',e=>{
   else if(sheetKind==='enh'){const b=e.target.closest('[data-en]');if(!b)return;const f=b.dataset.ef,id=b.dataset.en,k=sheetSlot;enh[k]=enh[k]||{};if(id)enh[k][f]=id;else delete enh[k][f];if(!Object.keys(enh[k]).length)delete enh[k];saveChar();drawSlots();drawEnh()}});
 function anaPicks(u){const L=[],add=(it,sc,f)=>{let o=L.find(x=>x.it.id===it.id);if(!o){o={tier:tierOf(it),it,sc};L.push(o)}Object.assign(o,f)};
   add(u.it,u.sc,{top:1});if(u.rec)add(u.rec.it,u.rec.sc,{rec:u.rec});if(u.dun)add(u.dun.it,u.dun.sc,{dun:u.dun});[...u.opts].sort((a,b)=>rq(b.it)-rq(a.it)).forEach(o=>add(o.it,o.sc,{}));if(u.soon)add(u.soon.it,u.soon.sc,{soon:u.soon});return L}
-function openAna(){sheetKind='ana';sheetSlot=null;openSheet('Build analysis');drawAna()}
+let anaOpen=new Set();function openAna(){anaOpen=new Set();sheetKind='ana';sheetSlot=null;openSheet('Build analysis');drawAna()}
 function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p class="pempty">Pick a class first.</p>';return}
   if(!sugOn){$('shBody').innerHTML=`<div class="ana aask"><svg viewBox="0 0 24 24" aria-hidden="true" width="44" height="44"><path d="M12 2.6 22.4 20.8H1.6z" fill="#f5c518" stroke="#5a4300" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 8.6v6" stroke="#1d1500" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.7" r="1.4" fill="#1d1500"/></svg><h4 class="eh" style="margin:0">Want gear suggestions?</h4><p style="margin:0">I can read your talents (${esc(A.noTal?'none spent yet':C.trees.map((t,i)=>A.pts[i]+' '+t.name).join(' · '))}) and point out slots that are empty, low level, or have stats your build doesn't use, with a best-now pick and easier options. Your talents are never changed.</p><p class="bnote" style="margin:0">You can turn this off any time with the Suggestions switch next to the triangle.</p><div class="row" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" data-sugon="1">Yes, turn on suggestions</button><button class="btn" data-sugno="1">Not now</button></div></div>`;return}
   const mix=C.trees.map((t,i)=>`${A.pts[i]} ${esc(t.name)}`).join(' · ');
@@ -2204,7 +2232,7 @@ function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p cl
    <p class="bnote" style="margin:0">Read from the talents you picked. This never changes your talents. It only points to gear that suits them.</p>
    <h4 class="eh" style="margin:0">Suggested gear ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length} slot${rows.length===1?'':'s'})</span>`:''}</h4>
    <p class="bnote" style="margin:0">Only slots that are empty, low level for you, or have stats this build doesn't want. Each shows the best item at your level, then easier options. Difficulty is a guess from rarity.</p>
-   ${rows.length?rows.map(([k,u])=>`<div class="arec"><div class="arh"><span class="aslot">${esc(k)}</span><span class="awhy">${esc(u.why)}</span></div>
+   ${rows.length?rows.map(([k,u])=>`<div class="arec${anaOpen.has(k)?' open':''}" data-arec="${esc(k)}"><div class="arh" role="button" tabindex="0" aria-expanded="${anaOpen.has(k)}"><span class="aslot">${esc(k)}</span><span class="awhy">${esc(u.why)}</span><span class="acnt">${anaPicks(u).length} option${anaPicks(u).length===1?'':'s'}</span></div>
      ${anaPicks(u).map(o=>`<div class="prow${o.top?' atop':''}${o.rec?' arecr':''}${o.dun&&!o.rec?' adunr':''}${o.soon?' asoonr':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest" title="The strongest item you can use at your level for this talent tree and its rotation, no matter how hard it is to get.">★ Best available</span>':''}${o.soon?'<span class="alab s" title="A bit above your level, so you can\'t equip it yet. Worth planning for: by the time you finish the quest or grind, you\'ll be able to wear it.">⏳ Coming up</span>':''}${o.dun?'<span class="alab d" title="For when you don\'t mind running a dungeon two or three times, even with its quests already turned in. Picks the strongest drop with a good drop chance.">⚔ Dungeon run</span>':''}${o.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time. Skips items that barely help, like a long quest chain for a tiny gain.">♦ Recommended</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${o.rec?`<span class="ahow">${esc(o.rec.how)}</span><br>`:''}${o.dun&&!o.rec?`<span class="ahow d">${esc(o.dun.how)}</span><br>`:''}${o.soon?`<span class="ahow s">${esc(o.soon.how)}</span><br>`:''}${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · Req ${rq(o.it)}${level>=15&&rq(o.it)<level-4?' <span class="aold">(you\'ll outgrow it soon)</span>':''} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
    ${ob.filter(([k])=>!ups[k]).length?`<h4 class="eh" style="margin:0">Items that don't suit this build</h4><div class="plist">${ob.filter(([k])=>!ups[k]).map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, but nothing better for this build is available at your level.`,'')}).join('')}</div>`:''}
   </div>`}
@@ -2212,6 +2240,7 @@ $('anaBtn').addEventListener('click',openAna);
 $('sugTog').addEventListener('change',e=>{setSug(e.target.checked);toast(e.target.checked?'Gear suggestions are on.':'Gear suggestions are off.')});
 $('shBody').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.sugoff){setSug(false);toast('Gear suggestions are off.');return}if(e.target.id==='anaQ'){anaQ=+e.target.value;try{localStorage.setItem('ft.anaQ',anaQ)}catch{}drawSlots();drawAna()}});
 $('shBody').addEventListener('click',e=>{if(sheetKind!=='ana')return;
+  {const ah=e.target.closest('.arh');if(ah){const r=ah.parentElement,k=r.dataset.arec;if(anaOpen.has(k))anaOpen.delete(k);else anaOpen.add(k);r.classList.toggle('open',anaOpen.has(k));ah.setAttribute('aria-expanded',String(anaOpen.has(k)));return}}
   if(e.target.closest('[data-sugon]')){setSug(true);return}if(e.target.closest('[data-sugno]')){closeSheet();return}
   const q=e.target.closest('[data-anaeq]');if(q){const it=itemById(q.dataset.id);if(it){equip(it,q.dataset.anaeq);drawAna()}return}
   const p=e.target.closest('[data-anapick]');if(p){closeSheet();openPicker(p.dataset.anapick)}});
@@ -2219,6 +2248,7 @@ document.addEventListener('click',e=>{const a=e.target.closest('[data-sfxack]');
 $('shBody').addEventListener('change',e=>{if(sheetKind!=='enh')return;const t=e.target;if(!t.matches('[data-esfx]'))return;const k=sheetSlot,it=gear[k];if(!it)return;const n=t.value;
   if(!n)delete sfx[k];else{const old=sfxOf(k)?.v||{},keys=SFX.find(f=>f[0]===n)[1];sfx[k]={id:it.id,n,v:Object.fromEntries(keys.map(s2=>[s2,old[s2]||0]))}}
   saveSfx();drawSlots();drawEnh();const ni=$('shBody').querySelector('[data-esv]');if(ni)ni.focus()});
+$('shBody').addEventListener('keydown',e=>{if(sheetKind==='ana'&&(e.key==='Enter'||e.key===' ')&&e.target.classList&&e.target.classList.contains('arh')){e.preventDefault();e.target.click()}});
 $('shBody').addEventListener('input',e=>{if(sheetKind!=='enh')return;const inp=e.target.closest('[data-esv]');if(!inp)return;const x=sfxOf(sheetSlot);if(!x)return;
   x.v[inp.dataset.esv]=Math.max(0,Math.min(99,parseInt(inp.value,10)||0));saveSfx();drawStats()});
 function openEnh(k){if(!gear[k]){toast(`Equip something in ${k} first.`);return}sheetKind='enh';sheetSlot=k;openSheet(`${k}: enhancements`);drawEnh()}
@@ -2234,24 +2264,24 @@ function drawEnh(){const k=sheetSlot,it=gear[k],o=enhFor(k,it),e=enh[k]||{};
 /* ----- characters ----- */
 let charT=null,dbT=null;
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,legacy,gear,sfx,enh,bsel,ssel,csel,camp,campSize,wbsel,t:Date.now()}}
-function charLabel(c){const p=String(c.code||'').split('-'),cl=D?.classes.find(x=>x.slug===p[0]);return `${c.name||'Unnamed'} — ${p[1]||'?'} ${c.race||''} ${cl?.name||''}`.replace(/\s+/g,' ').trim()}
-function drawCharSel(){const s=$('charSel');s.innerHTML=CHARS.map(c=>`<option value="${esc(c.id)}"${c.id===curChar?' selected':''}>${esc(charLabel(c))}</option>`).join('')+'<option value="__new">+ New character</option>'}
+function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,legacy,uns:[...U],gear,sfx,enh,bsel,ssel,csel,camp,campSize,wbsel,t:Date.now()}}
+function charLabel(c){const p=String(c.code||'').split('-'),cl=D?.classes.find(x=>x.slug===p[0]);return `${c.name||'Unnamed'} — ${p[1]||'?'} ${(c.uns||[]).includes('race')?'':c.race||''} ${cl?.name||''}`.replace(/\s+/g,' ').trim()}
+function drawCharSel(){const s=$('charSel');s.innerHTML=CHARS.map(c=>`<option value="${esc(c.id)}"${c.id===curChar?' selected':''}>${esc(charLabel(c))}</option>`).join('')+'<option value="__new">+ New character</option>';showUnset()}
 function saveChar(){if(!C||!curChar||loadingChar)return;clearTimeout(charT);charT=setTimeout(()=>{const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;
   store.set('ft.chars',CHARS);store.set('ft.cur',curChar);drawCharSel();clearTimeout(dbT);dbT=setTimeout(()=>{if(db&&uid){try{db.collection('data/users/'+uid).doc(c.id).set(c)}catch{}}},1500)},250)}
 let loadingChar=false;
-function loadChar(id){const c=CHARS.find(x=>x.id===id);if(!c)return;loadingChar=true;curChar=id;curTree=0;
+function loadChar(id){const c=CHARS.find(x=>x.id===id);if(!c)return;loadingChar=true;curChar=id;curTree=0;U=new Set(c.uns||[]);
   if(c.code)load(c.code,true);
   if(c.race&&C.races.includes(c.race))race=c.race;legacy=+c.legacy||0;
   gear=c.gear||{};sfx=c.sfx||{};enh=c.enh||{};bsel=c.bsel||{};ssel=c.ssel||{};csel=c.csel||[];camp=c.camp||[];campSize=c.campSize||3;wbsel=c.wbsel||[];$('cname').value=c.name||'';freshGear();
   loadingChar=false;store.set('ft.cur',curChar);render();drawBuffs();drawCharSel()}
-function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],camp:[],campSize:3,wbsel:[],t:Date.now()},base||{});c.id=c.id||newId();CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
+function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],camp:[],campSize:3,wbsel:[],t:Date.now()},base||{});c.id=c.id||newId();if(!Array.isArray(c.uns))c.uns=[];CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
 $('charSel').addEventListener('change',e=>{if(e.target.value==='__new'){$('charNew').click();return}saveCharNow();loadChar(e.target.value);toast(`Switched to ${charLabel(CHARS.find(x=>x.id===curChar))}.`)});
 function saveCharNow(){if(!C||!curChar)return;clearTimeout(charT);const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;store.set('ft.chars',CHARS)}
-$('charNew').addEventListener('click',()=>{saveCharNow();newChar({code:`${C.slug}-${level}`});toast('New character added. Give it a name above the gear.');$('cname').focus()});
+$('charNew').addEventListener('click',()=>{saveCharNow();newChar({code:`${C.slug}-${level}`,uns:UNS_ALL});toast('New character added. Give it a name above the gear.');$('cname').focus()});
 $('charDel').addEventListener('click',e=>{const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Tap again to delete';setTimeout(()=>{b.dataset.sure='';b.textContent='Delete this character'},3000);return}
   const gone=CHARS.find(x=>x.id===curChar);CHARS=CHARS.filter(x=>x.id!==curChar);store.set('ft.chars',CHARS);if(db&&uid&&gone){try{db.collection('data/users/'+uid).doc(gone.id).delete()}catch{}}
-  b.dataset.sure='';b.textContent='Delete this character';if(!CHARS.length)newChar();else loadChar(CHARS[0].id);toast(`Deleted ${gone?.name||'that character'}.`)});
+  b.dataset.sure='';b.textContent='Delete this character';if(!CHARS.length)newChar({uns:UNS_ALL});else loadChar(CHARS[0].id);toast(`Deleted ${gone?.name||'that character'}.`)});
 const slimGear=g=>Object.fromEntries(Object.entries(g||{}).map(([k,v])=>[k,v.id]));
 $('charExp').addEventListener('click',()=>{saveCharNow();const c=CHARS.find(x=>x.id===curChar);const o={...c,gear:slimGear(c.gear)};delete o.id;delete o.kind;
   copy('FT1:'+btoa(unescape(encodeURIComponent(JSON.stringify(o)))),'Character code copied. Paste it into a note or file to keep it.')});
@@ -2310,7 +2340,7 @@ $('clsSel').addEventListener('change',e=>{const b=$('classes').querySelector(`[d
 function clearHash(){try{if(location.hash)history.replaceState(null,'',location.pathname+location.search)}catch{}}
 function initChars(){setTimeout(clearHash,0);CHARS=store.get('ft.chars',[]);const hash=location.hash.slice(1);
   if(!CHARS.length){const g=store.get('ft.gear.'+C.slug,{}),sx=store.get('ft.sfx.'+C.slug,{}),nm=store.get('ft.name.'+C.slug,'');const kg=store.get('ft.kings',false);
-    newChar({code:code(),race,gear:g,sfx:sx,name:nm,bsel:kg?{'Blessing of Kings':20}:{}});return}
+    newChar({code:code(),race,gear:g,sfx:sx,name:nm,bsel:kg?{'Blessing of Kings':20}:{},uns:(nm||Object.keys(g).length||location.hash.length>1)?[]:UNS_ALL});return}
   const want=store.get('ft.cur',CHARS[0].id),c=CHARS.find(x=>x.id===want)||CHARS[0];
   if(hash&&c.code&&hash.toLowerCase()!==String(c.code).toLowerCase()&&D.classes.some(x=>hash.toLowerCase().startsWith(x.slug+'-'))){loadChar(c.id);saveCharNow();newChar({code:hash,name:'Shared build'});toast('Opened the shared build as a new character.');return}
   loadChar(c.id)}
