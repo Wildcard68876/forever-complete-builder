@@ -288,7 +288,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <div class="scol">
       <div class="stabs" role="tablist"><button role="tab" data-stab="char" aria-selected="true">Character</button><button role="tab" data-stab="eq" aria-selected="false">Equipment</button><button role="tab" data-stab="titles" aria-selected="false">Titles</button></div>
       <div class="dpsrow"><div class="dps" id="dpsBox"></div><div class="dps defb" id="defBox"></div></div>
-      <div class="gsw"><div class="gs" id="gscore">0.00</div><label class="gsel"><span>Score</span><select id="gsSel" aria-label="Show gear score as"><option value="num">Number</option><option value="grade">Letter</option><option value="both">Both</option></select></label></div>
+      <div class="gscw"><select id="gsSel" class="gssel" aria-label="Show grade as"><option value="" hidden>Grade</option><option value="num">Number</option><option value="grade">Letter</option><option value="both">Both</option></select><div class="gs" id="gscore">0.00</div></div>
       <div id="paneChar"><p class="sfxwarn" id="sfxWarn" hidden></p><div class="sgrid" id="sgrid"></div><p class="snote">Gear bonuses come from Wowhead's Forever item data. Health uses Forever's December 1 rule: 15 health per Stamina above 20. Base values for your class, race and level are estimates. Talents, buffs, consumables and enhancements you pick are counted (hover a value to see where it comes from). Green means something raises it.</p></div>
       <div id="paneEq" hidden><ul class="eqlist" id="eqlist"></ul></div>
       <div id="paneTitles" hidden><p class="empty">Titles aren't tracked yet.</p></div>
@@ -646,7 +646,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .gs{display:flex;align-items:center;justify-content:center;gap:12px}
 .gsg{display:inline-grid;place-items:center;min-width:44px;height:44px;padding:0 6px;border-radius:10px;border:2px solid var(--gc);color:var(--gc);background:#0b1322;font:800 28px/1 Cinzel,serif;text-shadow:0 0 10px var(--gc);box-shadow:0 0 12px color-mix(in srgb,var(--gc) 40%,transparent);cursor:help}
 .gsn{cursor:help}
-.eqlist .ig{display:inline-grid;place-items:center;min-width:20px;height:18px;margin-left:4px;padding:0 3px;border-radius:5px;border:1px solid var(--gc);color:var(--gc);font:800 11px/1 "Source Sans 3",sans-serif;font-style:normal;cursor:help}.gsh>span{font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.eqlist .ig{display:inline-grid;place-items:center;min-width:20px;height:18px;margin-left:4px;padding:0 3px;border-radius:5px;border:1px solid var(--gc);color:var(--gc);font:800 11px/1 "Source Sans 3",sans-serif;font-style:normal;cursor:help}.gscw{display:grid;justify-items:center;gap:6px;margin:4px 0}.gst{font:700 13px/1 "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}.gssel{min-height:30px;padding:2px 10px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);color:var(--dim);font:700 13px/1 "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:center;cursor:pointer}.gssel option{letter-spacing:0;text-transform:none;color:var(--ink)}.gsh>span{font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
 .tip{position:fixed;z-index:70;width:max-content;max-width:min(320px,calc(100vw - 16px));background:#060b16f4;border:1px solid #7385a8;border-radius:6px;padding:8px 11px;font-size:13px;line-height:1.4;color:#fff;pointer-events:none;box-shadow:0 8px 28px #000c}
 .tip.pin{pointer-events:auto}.tip.mid{transform:translate(-50%,-50%)}
 .tip .tn{font-weight:700;font-size:15px;line-height:1.25;margin-bottom:1px}.tip .y{color:#ffd100}.tip .r{display:flex;justify-content:space-between;gap:16px}
@@ -970,7 +970,7 @@ const GRADES=[[1.35,'S','#ff8000','raid-level gear for your level'],[1.15,'A','#
 const GRADE_HELP='Grades compare item level with your character level: S raid-level, A well above, B on level, C a bit behind, D behind, F far behind.';
 let gsMode='both';try{gsMode=localStorage.getItem('ft.gsMode')||'both'}catch{}
 function gradeOf(il){const r=il/(Math.max(1,level)+5),G=GRADES.find(x=>r>=x[0]);return {g:G[1],c:G[2],d:G[3]}}
-document.addEventListener('change',e=>{if(e.target.id!=='gsSel')return;gsMode=e.target.value;try{localStorage.setItem('ft.gsMode',gsMode)}catch{}drawStats()});
+document.addEventListener('change',e=>{if(e.target.id!=='gsSel'||!e.target.value)return;gsMode=e.target.value;try{localStorage.setItem('ft.gsMode',gsMode)}catch{}drawStats()});
 function attrParts(s,i){const gk=['str','agi','sta','int','spi'][i],L=[['Base ('+race+' '+C.name+', level '+level+')',s.base[i],'base']];
   Object.keys(gear).forEach(k=>{const w=withSfx(k),v=(+(w.stats||{})[gk]||0)+(+enhStats(k)[gk]||0);if(v)L.push([w.name,v,'gear'])});
   ((s.BX.amt||{})[gk]||[]).forEach(([n,v])=>{if(v)L.push([n,v,'buff'])});
@@ -993,7 +993,7 @@ function drawStats(){
   let sum=0;GS_SLOTS.forEach(k=>{const it=gear[k];if(it)sum+=(it.ilvl||0)*(k==='Main hand'&&it.slot==='Two-hand'?2:1)});
   {const avg=sum/16,g=gradeOf(avg),nT=`Average item level of your 16 main gear slots (a two-hander counts twice; empty slots count as 0): ${avg.toFixed(2)}`,gT=`Grade ${g.g}: ${g.d}\n${GRADE_HELP}`;
    $('gscore').innerHTML=(gsMode!=='grade'?`<span class="gsn" title="${esc(nT)}">${avg.toFixed(2)}</span>`:'')+(gsMode!=='num'?`<span class="gsg" style="--gc:${g.c}" title="${esc(gT)}">${g.g}</span>`:'');
-   if($('gsSel'))$('gsSel').value=gsMode;
+   if($('gsSel')){const q=$('gsSel');for(const o of q.options)if(o.value)o.textContent=(o.value===gsMode?'✓ ':'')+({num:'Number',grade:'Letter',both:'Both'})[o.value];q.value=''}
    document.querySelectorAll('[data-gsm]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.gsm===gsMode)))}
   drawDps(s);
   $('eqlist').innerHTML=[...SLOTS_L,...SLOTS_R,...SLOTS_B].map(k=>{const it=gear[k];if(!it)return `<li><span>${esc(k)}</span><em>Empty</em><em></em></li>`;
