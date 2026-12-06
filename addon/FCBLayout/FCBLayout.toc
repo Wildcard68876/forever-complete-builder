@@ -1,0 +1,10 @@
+## Interface: 16001
+## Title: FCB Layout
+## Notes: Paste a layout from the Forever Complete Builder UI agent to move your frames and set up the FCB add-ons. /fcbui
+## Author: Forever Complete Builder
+## Version: 1.0.0
+## OptionalDeps: AutoLootRoller, FCBDungeonMaster
+## SavedVariables: FCBLayoutDB
+## IconTexture: Interface\Icons\INV_Misc_Spyglass_02
+
+FCBLayout.lua
