@@ -96,7 +96,6 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 <header class="top">
   <div class="row1">
     <div><h1>Forever Complete Builder</h1><div class="sub">Let Your Geek Freak Tweak</div></div>
-    <a class="btn" href="/agent.html" title="Upload a screenshot of a UI you like and the agent rebuilds it in your game">UI Agent</a>
   </div>
   <nav class="classes" id="classes" aria-label="Class" hidden></nav>
   <div class="hpick">
@@ -111,6 +110,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <button class="btn" id="charNew" hidden>+ New</button>
 
     <label class="field">Class<select id="clsSel"></select></label>
+    <label class="field">Faction<select id="faction"><option>Alliance</option><option>Horde</option></select></label>
     <label class="field">Race<select id="race"></select></label>
     <label class="field">Level<select id="level"></select></label>
     <label class="field"><span class="qhelp qlbl" tabindex="0" aria-label="About legacy points">Legacy points<span class="qt" role="tooltip"><b>Legacy points: Talented</b>This sets your <b>Talented</b> legacy talent. Each rank gives you your first talent point one level earlier, so 5/5 starts talent points at level 5 instead of 10. Your total still tops out at 51.<br><br>Talented is in the <b>Adventure</b> legacy tree, and you must spend <b>5 points in Adventure</b> before you can take it. So 1/5 needs at least <b>6 legacy points</b> and 5/5 needs <b>10</b>. Right now each character can spend up to 16.<br><br><i>Video explaining legacy points coming soon.</i></span></span><select id="legacy"><option value="0">None</option><option value="1">1/5</option><option value="2">2/5</option><option value="3">3/5</option><option value="4">4/5</option><option value="5">5/5</option></select></label><button type="button" class="repbtn" id="repOpen" title="Found a wrong number or a bug? Tell us, with screenshots"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 15 14H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M8 6v3.8M8 11.6v.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Report a problem<small>Wrong stats? Send a screenshot</small></span></button>
@@ -174,6 +174,12 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .abest{display:inline-block;margin-right:6px;font-size:11px;font-weight:800;color:#f5c518;letter-spacing:.04em}
 .atier{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;border:1px solid}
 .atier.t0{color:#1eff00;border-color:#1eff0077;background:#0d2a10}.atier.t1{color:#4aa3ff;border-color:#0070dd99;background:#0b1d36}.atier.t2{color:#c77dff;border-color:#a335ee99;background:#24113a}
+.prow .agobox{display:grid;gap:6px;justify-items:stretch;align-self:center}
+.prow .agg{padding:6px 12px;border-radius:999px;border:1px solid #f3cf6a99;background:linear-gradient(#3a2d0e,#241b08);color:#f3cf6a;font-weight:700;font-size:12px;white-space:nowrap;cursor:pointer}
+.prow .agg:hover{border-color:#f3cf6a;background:linear-gradient(#4a3a12,#2e220a)}
+.gocmd{display:flex;gap:8px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:#0d1526}
+.gocmd code{flex:1;min-width:0;overflow-wrap:anywhere;font:600 15px ui-monospace,Consolas,monospace;color:#f3ecdc;user-select:all}
+.goitem{display:flex;gap:10px;align-items:center;margin:0 0 10px}
 .prow .ago{padding:6px 12px;border-radius:7px;border:1px solid #1eff0088;background:#14351a;color:#b8ffb0;font-weight:700;font-size:13px;white-space:nowrap}
 .cname:hover{border-color:#6f97d6}.cname:focus{outline:none;border-color:var(--cc,#f39ac0);box-shadow:inset 0 1px 0 #ffffff1a,0 0 0 1px #0007,0 0 18px #3d7bd9aa}
 .cname::placeholder{color:var(--cc,#f39ac0);opacity:.55}
@@ -262,7 +268,217 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 @media(max-width:599px){.charpane{padding:10px}.cname{font-size:17px}.csub{font-size:14px}.doll{grid-template-columns:auto minmax(0,1fr) auto;gap:5px}.slot{width:38px;height:38px}.slot svg{width:22px;height:22px}.il{min-width:16px;font-size:12px}.weap{gap:4px}.srow{font-size:13px;padding:2px 1px}.ssec h4{font-size:13px}.gs{font-size:24px}.stabs{gap:10px}.stabs button{font-size:13px}.eqlist li{grid-template-columns:minmax(0,1fr) auto}.eqlist li span{grid-column:1/-1;font-size:12px}}
 .q0{color:#9d9d9d}.q1{color:#fff}.q2{color:#1eff00}.q3{color:#4a9eff}.q4{color:#b35cff}.q5{color:#ff8000}
 .qb0{border-color:#9d9d9d!important}.qb1{border-color:#ddd!important}.qb2{border-color:#1eff00!important}.qb3{border-color:#0070dd!important}.qb4{border-color:#a335ee!important}.qb5{border-color:#ff8000!important}
+/* Forever Complete: "Already have AI?" auto set-up (local only, not published) */
+.aiset{padding:14px 16px 16px;border-color:#f3cf6a88;border-radius:16px;background:linear-gradient(90deg,#2a2210d9,#0f1a2ec0)}
+.aitop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px}
+/* Compact Companion hero + slim card row (first view stays light) */
+.aiset{padding:12px 14px}
+.aihero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px}
+.aiherot{display:grid;gap:3px;justify-items:start;min-width:0;flex:1 1 380px}
+.aikick{font:700 11px/1 'Source Sans 3',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#f3cf6a;padding:4px 10px;border:1px solid #f3cf6a66;border-radius:999px;background:#2a221080}
+.aiset .aihero h2{margin:2px 0 0;font-size:21px;line-height:1.2}
+.aiset .aihero p{margin:0;font-size:14px}
+.aiherob{display:grid;gap:6px;justify-items:center}
+.aiherob .btn{border-radius:999px;padding:8px 22px;font-size:15px}
+.aitags{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}.aitags .aitag{font-size:11px}
+.aicards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.aicard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1.5px solid #f3cf6acc;border-radius:14px;background:linear-gradient(180deg,#26385c,#162440);box-shadow:0 0 0 1px #f3cf6a22,0 0 16px #f3cf6a33,0 4px 14px #0008,inset 0 1px 0 #ffffff1f;transition:transform .2s,box-shadow .2s,border-color .2s}
+.aicard:hover{transform:translateY(-2px);border-color:#f3cf6a;box-shadow:0 0 0 1px #f3cf6a55,0 0 24px #f3cf6a55,0 8px 18px #0009,inset 0 1px 0 #ffffff1f}
+.aicard svg{width:24px;height:24px;fill:none;stroke:#f3cf6a;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;padding:7px;box-sizing:content-box;border-radius:50%;background:#2a2210;border:1px solid #f3cf6a88}
+.aictx{display:grid;gap:3px;min-width:0}
+.aicard h4{margin:0;font:700 14px/1.2 Cinzel,Georgia,serif;color:var(--ink)}
+.aicard p{margin:0;font-size:13px;color:#c9d0de;line-height:1.3}
+.aicfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px;margin-top:4px}
+.aicfoot .aitag{font-size:11px}
+.aicard .aigo{border-radius:999px;padding:4px 12px;font-size:12px;min-height:0}
+.aimore{margin-top:10px}
+.aimore>summary{cursor:pointer;display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;color:var(--gold2);list-style:none;padding:3px 12px;border:1px solid #f3cf6a55;border-radius:999px;background:#2a221055}
+.aimore>summary::-webkit-details-marker{display:none}
+.aimore>summary::before{content:'▸';transition:transform .2s}.aimore[open]>summary::before{transform:rotate(90deg)}
+.aimore .aiask{margin-top:10px}
+@media(max-width:899px){.aicards{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:599px){.aihero{justify-content:center;text-align:center}.aiherot{justify-items:center}.aiset .aihero h2{font-size:18px}.aiherob{width:100%}.aiherob .btn{width:100%;max-width:300px}.aimore{text-align:center}}/* Key features: Companion (the star), Guide, Exclusive Hotbar, Workstation */
+.feats{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr;gap:12px;margin-top:12px}
+.feat{display:grid;grid-template-rows:auto 1fr;border:1.5px solid #f3cf6acc;border-radius:16px;overflow:hidden;background:linear-gradient(180deg,#26385c,#162440);box-shadow:0 0 0 1px #f3cf6a22,0 0 16px #f3cf6a33,0 4px 14px #0008;transition:transform .2s,box-shadow .2s,border-color .2s}
+.feat:hover{transform:translateY(-2px);border-color:#f3cf6a;box-shadow:0 0 0 1px #f3cf6a55,0 0 24px #f3cf6a55,0 8px 18px #0009}
+.feat.star{border-color:#f3cf6a;background:linear-gradient(180deg,#3a2d0e,#1c2a46 55%);box-shadow:0 0 0 1px #f3cf6a66,0 0 26px #f3cf6a55,0 4px 14px #0008}
+.featimg{display:block;width:100%;height:118px;padding:0;border:0;border-bottom:1px solid #f3cf6a55;background:#0d1526;cursor:pointer;overflow:hidden}
+.featimg img,.featimg svg{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+.feattx{display:grid;align-content:start;gap:4px;padding:10px 12px 12px}
+.feat h3{margin:0;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font:700 16px/1.2 Cinzel,Georgia,serif;color:#f3cf6a}
+.feat h3 .aitag{font:700 11px 'Source Sans 3',sans-serif;align-self:center}
+.featn{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;border:1px solid #f3cf6a99;font:700 11px 'Source Sans 3',sans-serif;color:#f3cf6a;background:#2a2210}
+.feat p{margin:0;font-size:13px;color:#c9d0de;line-height:1.35}
+.featgo{justify-self:start;margin-top:4px;padding:4px 12px;border-radius:999px;border:1px solid #f3cf6a99;background:linear-gradient(#3a2d0e,#241b08);color:#f3cf6a;font-weight:700;font-size:12px;cursor:pointer}
+.featgo:hover{border-color:#f3cf6a}
+.aimore[open] .aicards{margin-top:10px}
+.aiset .aihero p.aitagline{font:italic 600 15px/1.3 Georgia,serif;color:#f3e2b0}
+.aiset .aihero p.aiwhy{font:italic 13px/1.4 'Source Sans 3',sans-serif;color:#b9c2d4;padding-left:10px;border-left:2px solid #f3cf6a66;margin:2px 0 4px}
+@media(max-width:599px){.aiset .aihero p.aiwhy{border-left:0;padding-left:0}}
+.tbd{font-style:normal;padding:0 6px;border:1px dashed #f3cf6a;border-radius:6px;background:#f3cf6a22;color:#f3cf6a}
+.hotlist{list-style:none;margin:6px 0 10px;padding:0;display:grid;gap:6px}
+.aidlg .hotlist li{display:grid;grid-template-columns:118px minmax(0,1fr);gap:10px;align-items:baseline;padding:8px 12px;border:1px solid #f3cf6a44;border-radius:12px;background:#111b30}
+.aidlg .hotlist li>b{display:block;width:auto;height:auto;border:0;border-radius:0;font:700 14px 'Source Sans 3',sans-serif;color:#f3cf6a}
+.aidlg .hotlist li span{font-size:14px;color:#d9d2c2}
+@media(max-width:480px){.aidlg .hotlist li{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:1099px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:599px){.feats{grid-template-columns:minmax(0,1fr);gap:10px}.feat{grid-template-columns:96px minmax(0,1fr);grid-template-rows:auto}.featimg{height:100%;min-height:100px;border-bottom:0;border-right:1px solid #f3cf6a55}.feattx{padding:8px 10px 10px}.feat h3{font-size:15px}}.aitag{align-self:end;padding:1px 10px;border-radius:999px;font-size:12px;font-weight:700}
+.aitag.soon{color:#f3cf6a;border:1px solid #f3cf6a66;background:#2a221080}.aitag.now{color:#8fe388;border:1px solid #5fd35a88;background:#12301280}
+.aiask{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px 18px;align-items:center;margin-top:14px;padding:16px 18px;border:1px solid #f3cf6a77;border-radius:18px;background:radial-gradient(120% 140% at 0% 0%,#3a2d0e99,transparent 60%),linear-gradient(180deg,#1c2a46cc,#111b30cc);box-shadow:0 4px 18px #0006,inset 0 1px 0 #ffffff14}
+.aiask>svg{width:44px;height:44px;fill:none;stroke:#f3cf6a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;padding:10px;box-sizing:content-box;border-radius:50%;background:#2a2210;border:1px solid #f3cf6a66}
+.aiasktx{display:grid;gap:6px;justify-items:start}
+.aiask h3{margin:0;font:700 19px/1.25 Cinzel,Georgia,serif;color:#f3cf6a}
+.aiask p{margin:0;font-size:14px;color:var(--dim);line-height:1.45}.aiask p b{color:var(--ink)}
+.aiask .aigo{border-radius:999px;white-space:nowrap}
+@media(max-width:759px){.aiask{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center}.aiasktx{justify-items:center}.aiask .aigo{width:100%;max-width:280px;white-space:normal}}
+.aiset h2{font-size:19px}.aiset p{margin:2px 0 0;font-size:14px;color:var(--dim)}
+.aiset .btn{white-space:nowrap}
+.aidlg ol{margin:0;padding-left:0;list-style:none;display:grid;gap:10px}
+.aidlg li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:start;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#111b30}
+.aidlg li>b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;border:1px solid #f3cf6a;color:#f3cf6a;font-family:Cinzel,serif}
+.aidlg li span{font-size:14px;color:#d9d2c2;line-height:1.4}.aidlg li strong{display:block;color:#f3ecdc;font-size:15px}
+.aidlg .aiwho{font-size:13px;color:#b3bdd0}
+.aiaddrow{display:flex;align-items:center;gap:10px}.aiaddrow .qhelp{margin-right:0}
+.aisoon{display:inline-block;padding:0 6px;border-radius:6px;border:1px solid #f3cf6a66;color:#f3cf6a;font-size:12px;white-space:nowrap}
+.aiadd{display:grid;gap:6px;justify-items:start;padding:12px;border:1px solid #f3cf6a88;border-radius:10px;background:#1d180a}.aiadd .btn{display:inline-grid;place-items:center;text-decoration:none;font-weight:700}.aiadd p{margin:0}
+/* "Want to do this in game?" lines: one per section */
+.wantig{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin-top:12px;padding:8px 10px 8px 14px;border:1px solid #f3cf6a44;border-radius:14px;background:linear-gradient(90deg,#2a221066,#0f1a2e40);font-size:14px;color:var(--dim);line-height:1.4;text-align:left}
+.wantig .wantt{flex:1 1 240px}.wantig .wantt>b:first-child{color:#f3cf6a}.wantig .aitag{align-self:center}
+.wantgo{border-radius:999px;padding:5px 14px;border:1px solid #f3cf6a99;background:linear-gradient(#3a2d0e,#241b08);color:#f3cf6a;font-weight:700;font-size:13px;cursor:pointer;white-space:nowrap}
+.wantgo:hover{border-color:#f3cf6a;background:linear-gradient(#4a3a12,#2e220a)}
+.aitag.beta{color:#9cc8ff;border:1px solid #6aa8ff77;background:#10234080}
+@media(max-width:599px){.wantig .wantgo{flex:1 1 100%}}
+/* Companion hero */
+.aisteps{border:1px solid var(--line);border-radius:10px;padding:8px 12px;background:#0f1a2e}
+.aisteps summary{cursor:pointer;font-weight:700;color:var(--gold2)}
+.aisteps li strong{display:inline;font-size:inherit}.aisteps ol{margin-top:10px}.aisteps p{margin-top:8px}
 </style>
+<section class="card aiset" aria-label="Set up with your own AI">
+  <div class="aihero">
+    <div class="aiherot"><span class="aikick">Complete Companion</span>
+      <h2>Plan it here. Companion puts it in your game.</h2>
+      <p class="aitagline">20+ years of playing WoW, turned into one all-in-one Companion.</p>
+      <p class="aiwhy">Built by a 40-year-old dad of four with limited time to play. When I get to play, I want to play, not edit settings.</p></div>
+    <div class="aiherob"><button type="button" class="btn pri" id="aiSetOpen" title="Complete Companion installs and manages the Forever Complete add-ons, and works with the AI you already use. Already have AI? (Claude and others that support plug-ins) Open the set up window: add the plug-in to your AI, or open Complete Companion">Set up Companion</button>
+      <span class="aitags"><span class="aitag now" title="Free for anyone who already has a comparable AI; a standalone AI with a free trial, then $0.99 a month, is coming soon.">Plug-in for your AI: free, available now</span><span class="aitag soon">Companion app: coming soon</span></span></div>
+  </div>
+  <div class="feats" aria-label="Key features">
+    <article class="feat star"><button type="button" class="featimg" data-feat="companion" title="Open the Companion set up window"><img src="feat-companion.jpg" alt="Complete Companion answering a question asked in game" loading="lazy" width="560" height="351"></button>
+      <div class="feattx"><h3><span class="featn">1</span>Companion <span class="aitag soon" title="The plug-in for your AI works now; the Companion app is coming soon">App coming soon</span></h3>
+      <p>Ask anything while you play: your AI answers in game, and nothing changes until you click.</p>
+      <button type="button" class="featgo" data-feat="companion" title="Open the Companion set up window">Set up Companion →</button></div></article>
+    <article class="feat"><button type="button" class="featimg" data-feat="guide" title="Open Build analysis to find gear the Guide can walk you to"><img src="feat-guide.jpg" alt="The Complete Guide arrow pointing to the next step" loading="lazy" width="420" height="263"></button>
+      <div class="feattx"><h3><span class="featn">2</span>Guide</h3>
+      <p>An arrow to your next quest, place or item, with the distance and time.</p>
+      <button type="button" class="featgo" data-feat="guide" title="Open Build analysis: each gear pick has Go get it in game">Find gear to go get →</button></div></article>
+    <article class="feat"><button type="button" class="featimg" data-feat="hotbar" title="See what the Exclusive Hotbar does"><svg class="hotmock" viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Mock-up of our Exclusive Hotbar: Prep, Camp, PvE and PvP swap, Travel Map and more on one key-bindable bar"><rect width="320" height="200" fill="#1a2a20"/><g transform="translate(14 76)"><rect width="292" height="50" rx="12" fill="#0f1a2e" stroke="#f3cf6a" stroke-opacity=".7"/><g fill="#1c2a46" stroke="#f3cf6a" stroke-opacity=".55"><rect x="8" y="7" width="36" height="36" rx="8"/><rect x="48" y="7" width="36" height="36" rx="8"/><rect x="88" y="7" width="36" height="36" rx="8"/><rect x="128" y="7" width="36" height="36" rx="8"/><rect x="168" y="7" width="36" height="36" rx="8"/><rect x="208" y="7" width="36" height="36" rx="8"/><rect x="248" y="7" width="36" height="36" rx="8"/></g><g fill="none" stroke="#f3cf6a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 33l8-14 8 14z"/><path d="M60 19h12v16H60zM60 25h12"/><path d="M106 17v18M97 26h18"/><circle cx="146" cy="25" r="7"/><path d="M178 31l8-12 8 12M181 27h10"/><path d="M218 19h16M218 25h16M218 31h10"/><path d="M258 25a8 8 0 1 0 8-8M266 17v5h-5"/></g><g fill="#f3ecdc" font-family="Consolas,monospace" font-size="9" font-weight="700"><text x="12" y="16">1</text><text x="52" y="16">2</text><text x="92" y="16">3</text><text x="132" y="16">Q</text><text x="172" y="16">E</text><text x="212" y="16">R</text><text x="252" y="16">F</text></g></g><text x="160" y="156" fill="#c9d0de" font-family="Source Sans 3,sans-serif" font-size="13" text-anchor="middle">Mock-up · Prep, Camp, PvE ⇄ PvP and more</text></svg></button>
+      <div class="feattx"><h3><span class="featn">3</span>Exclusive Hotbar <span class="aitag soon" title="Being built now">Coming soon</span></h3>
+      <p>Not a normal action bar: one click to buff up, camp, or swap your whole PvE ⇄ PvP layout and gear. Every button takes a key.</p>
+      <button type="button" class="featgo" data-feat="hotbar" title="See everything our Exclusive Hotbar does">See what it does →</button></div></article>
+    <article class="feat"><button type="button" class="featimg" data-feat="workstation" title="Open the set up window: Workstation comes with Complete UI"><img src="feat-workstation.jpg" alt="Mock-up of the Workstation dock holding the Guide, bags and chat" loading="lazy" width="430" height="270"></button>
+      <div class="feattx"><h3><span class="featn">4</span>Workstation</h3>
+      <p>One dock for your displays that changes with World, City, Fight, Dungeon, Raid and PvP.</p>
+      <button type="button" class="featgo" data-feat="workstation" title="Workstation comes with Complete UI: open the set up window">Get it with Companion →</button></div></article>
+  </div>
+  <details class="aimore"><summary title="Show or hide more Forever Complete features">Also included</summary>
+  <div class="aicards" aria-label="Turn prompts into a custom UI">
+    <article class="aicard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M8.5 6 10 3.8h4L15.5 6"/><circle cx="12" cy="12.5" r="3.4"/></svg>
+      <div class="aictx"><h4>Screenshot your current display</h4><p>Your AI rebuilds it with Forever Complete.</p>
+      <div class="aicfoot"><span class="aitag soon">Coming soon</span><button type="button" class="btn aigo" title="Open the set up window for the Forever Complete plug-in">Get the plug-in</button></div></div></article>
+    <article class="aicard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m3.5 16 5-5 4 4 3-3 5 5"/><path d="m16.5 5.5.9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3z"/></svg>
+      <div class="aictx"><h4>Screenshot a display you like</h4><p>Your AI recreates that look.</p>
+      <div class="aicfoot"><span class="aitag soon">Coming soon</span><button type="button" class="btn aigo" title="Open the set up window for the Forever Complete plug-in">Get the plug-in</button></div></div></article>
+    <article class="aicard"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18c1.3 0 2-.8 2-1.8 0-1.4-1.3-1.7-1.3-3 0-1.1.9-1.7 2-1.7H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/><circle cx="7.5" cy="11" r="1.2"/><circle cx="10" cy="7" r="1.2"/><circle cx="15" cy="7.2" r="1.2"/></svg>
+      <div class="aictx"><h4>Use our themes or profiles</h4><p>Pick one and your AI applies it.</p>
+      <div class="aicfoot"><span class="aitag now">Available now</span><button type="button" class="btn pri aigo" title="Open the set up window for the Forever Complete plug-in">Get the plug-in</button></div></div></article>
+  </div>
+  <article class="aiask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 12.5z"/><path d="M9.6 7.4a2.4 2.4 0 1 1 3.3 2.2c-.6.3-.9.7-.9 1.3"/><circle cx="12" cy="12.6" r=".5" fill="#f3cf6a"/></svg>
+    <div class="aiasktx"><span class="aitag soon">Coming soon</span>
+      <h3>No more leaving the game to look something up!</h3>
+      <p><b>Ask Companion</b> is a chat tab in game. Ask a question while you play, and Complete Companion answers from Forever Complete's knowledge, plus your own AI if you've connected it.</p>
+      <p><b>Companion guide:</b> if the answer is a place or a quest, the Guide's arrow takes you there.</p></div>
+    <button type="button" class="btn pri aigo" title="Open the set up window for the plug-in and Complete Companion">Get the plug-in / Companion</button></article>
+  </details>
+</section>
+<dialog class="repdlg aidlg" id="aiSetDlg" aria-labelledby="aiSetT"><form method="dialog">
+  <h2 id="aiSetT">Auto set up with your AI</h2>
+  <p>Add the Forever Complete plug-in to your AI app. It works on its own: your AI gives you codes and macros to paste in game. Add Complete Companion and it also installs, updates and turns your add-ons on or off for you. Your AI suggests each step, and nothing changes until you click to approve it.</p>
+  <div class="aiadd">
+    <div class="aiaddrow"><a class="btn pri" id="aiAdd" href="forever-complete.mcpb" download title="A small program that runs on the player's own PC and lets their AI read and change Forever Complete settings. The technical name is a local MCP server.">Add Forever Complete to Claude Desktop</a><span class="qhelp" role="button" tabindex="0" aria-label="What is the plug-in?">?<span class="qt" role="tooltip"><b>The plug-in</b>A small program that runs on the player's own PC and lets their AI read and change Forever Complete settings. The technical name is a local MCP server.</span></span></div>
+    <p class="aiwho">Uses your own AI app and counts toward your AI plan's usage. Forever Complete doesn't pay for or see your AI account. Nothing changes without your OK; your settings stay on your PC.</p>
+    <p class="aiwho">Using Complete Companion? <button type="button" class="lnk" data-fc="forevercomplete://setup">Open its auto set up</button> or <button type="button" class="lnk" data-fc="forevercomplete://connect-ai">go straight to Connect your AI</button>.</p>
+    <div class="reptip" id="aiMiss" hidden><b>Don't have Companion yet?</b> It didn't open, so it's probably not installed. Companion is coming soon; until then, use the button above.</div>
+  </div>
+  <p class="aiwho" style="margin:4px 0 -2px"><b>With Complete Companion</b> <span class="aitag soon">Coming soon</span></p>
+  <ol>
+    <li><b>1</b><span><strong>Installs the Forever Complete add-ons</strong>Puts them in the right WoW folder for you, with no file dragging.</span></li>
+    <li><b>2</b><span><strong>Turns off your add-ons that overlap</strong>Other add-ons that do the same job are switched off, never deleted.</span></li>
+    <li><b>3</b><span><strong>"Reset to how it was"</strong>One click puts back your exact add-on setup from before.</span></li>
+  </ol>
+  <div class="reptip"><b>For the best results, try Forever Complete on its own (recommended).</b><br>Auto set up uses the Forever Complete layout: Workstation stacked, chat lower-left. Want to keep your current look instead? Rebuilding your display from a screenshot is coming later.</div>
+  <p class="aiwho">Works with AI apps that support plug-ins (MCP): Claude Desktop, Claude Code, VS Code, Cursor, LM Studio and Gemini CLI.</p>
+  <p class="aiwho">Only your character info and add-on settings are shared with your AI app. You stay in control: nothing changes without your OK, and everything is saved and stored locally on your PC: a snapshot before Auto set up (Reset puts it back), old versions kept for rollback, and macros backed up with Undo.</p>
+  <p class="aiwho">Your AI can also build settings, layout, theme and key-bind codes from Forever Complete's own options (built-in themes for now). If a key is already in use, it warns you first and lets you choose, and the game asks once more before it changes. Each code gives you two choices: <b>Auto change</b> (Complete Companion's <i>Apply in game</i> updates your in-game experience at your next login) or <b>Manual change with copy and paste</b> (paste it in game with <i>/fcimport</i>). You see every change first, and <i>/fcimport undo</i> puts things back. Data only, never code. Needs Complete UI 0.9.249 or newer.</p>
+  <p class="aiwho"><b>Free for anyone who already has a comparable AI; a standalone AI with a free trial, then $0.99 a month, is coming soon.</b> The plug-in runs on your own PC.</p>
+  <p class="aiwho"><b>Your route data (no names or chat) is shared anonymously to improve the Guide. Turn it off any time.</b> It isn't tied to price. <a href="privacy.html#routes" target="_blank" rel="noopener" style="color:var(--gold2)">What's sent and how to turn it off</a>.</p>
+  <p class="aiwho">This is a beta: Auto set up hasn't been tested on real game folders yet.</p>
+  <details class="aisteps"><summary>How to connect your AI (Claude Desktop)</summary><ol>
+    <li><b>1</b><span>Click <strong>Add Forever Complete to Claude Desktop</strong>. It downloads <i>forever-complete.mcpb</i>.</span></li>
+    <li><b>2</b><span>Double-click the file. Claude Desktop asks you to confirm: click <strong>Install</strong>.</span></li>
+    <li><b>3</b><span>In Claude Desktop's settings for Forever Complete, tick <strong>I understand</strong>. That tick confirms you've read the usage notice.</span></li>
+    <li><b>4</b><span>Start a chat in Claude Desktop and ask, for example, "What should I do next on my paladin?"</span></li>
+  </ol><p class="aiwho"><b>Using Complete Companion instead?</b> Go to <button type="button" class="lnk" data-fc="forevercomplete://connect-ai">Settings → Connect your AI</button>, turn on <i>Let my AI read my Forever Complete data</i>, click <strong>I understand</strong> on the one-time notice, then <strong>Add to Claude Desktop</strong>.</p>
+  <p class="aiwho"><b>Claude app with "Upload a plugin"?</b> <a class="btn" href="forever-complete-plugin.zip" download title="The same plug-in packaged for Claude's Plugins screen. Your PC needs Node.js installed.">Download the plug-in .zip</a> Then in Claude go to Plugins → <strong>Upload a plugin</strong> and pick the file. Needs Node.js installed.</p>
+  <p class="aiwho">Claude Code, VS Code, Cursor, LM Studio, Gemini CLI and other MCP apps: in Companion's <strong>Connect your AI</strong>, click <strong>Copy</strong> under your app and paste it into that app's MCP settings. These apps need Node.js installed.</p></details>
+  <p class="aiwho">Follow along on YouTube: <a href="https://www.youtube.com/@ForeverCompleteCompanion" target="_blank" rel="noopener" style="color:var(--gold2)">Forever Complete</a></p>
+  <div class="acts"><button type="button" class="btn" id="aiGet" disabled title="Download link goes here when the release is ready">Get Complete Companion · coming soon</button><button class="btn" value="close">Close</button></div>
+</form></dialog>
+<dialog class="repdlg aidlg" id="hotDlg" aria-labelledby="hotT"><form method="dialog">
+  <h2 id="hotT">Our Exclusive Hotbar</h2>
+  <p>Not a normal action bar. One bar for the things no normal action bar can do, each one click, and every button takes a key bind.</p>
+  <ul class="hotlist">
+    <li><b>Prep</b><span>Casts your next missing buff, one click at a time.</span></li>
+    <li><b>Camp</b><span>Eat and drink in one click.</span></li>
+    <li><b>PvE ⇄ PvP</b><span>Swaps your whole layout and your gear in one click.</span></li>
+    <li><b>Travel Map</b><span>Opens the map for where you're heading.</span></li>
+    <li><b>Immersive mode</b><span>Hides the UI so it's just you and the world; one click brings it back.</span></li>
+    <li><b>Share all</b><span>Shares every quest you can with your group.</span></li>
+    <li><b>Gear sets</b><span>Switch between your saved sets.</span></li>
+  </ul>
+  <p class="aiwho"><span class="aitag soon">Coming soon</span> Part of Forever Complete, with Complete Companion. You choose what's on the bar and which keys it uses.</p>
+  <div class="acts"><button type="button" class="btn pri wantgo" title="Open the set up window for Complete Companion and the plug-in">Get Companion</button><button class="btn" value="close">Close</button></div>
+</form></dialog>
+<dialog class="repdlg aidlg" id="goDlg" aria-labelledby="goT"><form method="dialog">
+  <h2 id="goT">Go get it in game</h2>
+  <div class="goitem" id="goItem"></div>
+  <p class="aiwho" style="margin:0 0 6px">Paste this in your game chat. The Guide starts a route to this item.</p>
+  <div class="gocmd"><code id="goCmd"></code><button type="button" class="btn pri" id="goCopy">Copy</button></div>
+  <p class="aiwho" id="goFac" hidden></p>
+  <div class="aiadd" style="margin-top:12px">
+    <div class="aiaddrow"><button type="button" class="btn" id="goSend" disabled title="Updates your in-game experience. Needs Complete Companion and the plug-in.">Apply in game · coming soon</button></div>
+    <p class="aiwho">Have Complete Companion and the plug-in? Soon one click on <i>Apply in game</i> updates your in-game experience; it's ready at your next login. Until then, ask your AI: <i id="goAsk"></i></p>
+  </div>
+  <div class="reptip" id="goLvl" hidden><b>Not covered yet.</b> For now the Guide hunts items up to level 30. For this one it will say "Can't hunt that item: no known source."</div>
+  <p class="aiwho"><span class="aitag now">New: needs Complete Guide 0.12.127+</span> Type <i>/fcgo stop</i> to end the hunt.</p>
+  <p class="aiwho" style="font-size:12px;opacity:.8;margin-top:-4px">For now it covers items up to about level 30.</p>
+  <div class="acts"><button class="btn" value="close">Close</button></div>
+</form></dialog>
+<script>(()=>{
+  // Download locations: local placeholders until the user decides where the files live.
+  // Companion links (final names from FC · AI Model): forevercomplete://setup, ://connect-ai, ://addons.
+  // They only open a screen in Companion; no data goes in the link. They work once Companion is installed.
+  const MCPB_URL='forever-complete.mcpb', FC_DOWNLOAD=''; // FC_DOWNLOAD: the Companion download link, once it exists
+  const d=document.getElementById('aiSetDlg'),get=document.getElementById('aiGet'),miss=document.getElementById('aiMiss');
+  document.getElementById('aiAdd').href=MCPB_URL;
+  if(FC_DOWNLOAD){get.disabled=false;get.textContent='Get Complete Companion';get.title='';get.onclick=()=>{location.href=FC_DOWNLOAD}}
+  document.addEventListener('click',e=>{if(!e.target.closest||!e.target.closest('#aiSetOpen,.aigo,.wantgo,[data-feat="companion"],[data-feat="workstation"]'))return;miss.hidden=true;if(!d.open)d.showModal()});
+  d.addEventListener('click',e=>{if(e.target===d)d.close()});
+  // Try to open Companion; if the page keeps focus for 1.5 s, it isn't installed, so show the fallback.
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-fc]');if(!b)return;miss.hidden=true;let left=false;const gone=()=>{left=true};
+    window.addEventListener('blur',gone,{once:true});document.addEventListener('visibilitychange',gone,{once:true});
+    const f=document.createElement('iframe');f.hidden=true;f.src=b.dataset.fc;document.body.appendChild(f);
+    setTimeout(()=>{f.remove();window.removeEventListener('blur',gone);document.removeEventListener('visibilitychange',gone);if(!left){miss.hidden=false;miss.scrollIntoView({block:'nearest'})}},1500)});
+})();</script>
 <div class="toprow">
 <section class="card charpane" aria-label="Character">
   <h2>Character</h2>
@@ -451,6 +667,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <h2>Enhancements impact</h2>
   <p class="bnote"><b>Buffs</b> are temporary boosts from spells, cast by you or other players (like Arcane Intellect or Blessing of Kings). <b>Consumables</b> are items you use up, like food, potions, elixirs and scrolls. Pick the ones you would have in game and each shows here with exactly what it adds to your stats, after your talents and other buffs are counted.</p>
   <div class="ribl" id="bRib"></div>
+  <div class="wantig"><span class="wantt"><b>Want to do this in game?</b> Companion checks your buffs and consumables in game and reminds you what's missing.</span><span class="aitag soon">Coming soon</span><button type="button" class="wantgo" title="Open the set up window for Complete Companion and the plug-in">Get Companion</button></div>
 </section>
 <section class="card rot" id="rotBox" aria-label="Recommended rotation"></section>
 <section class="card rot macblk" id="macBox" aria-label="Macros"></section>
@@ -557,6 +774,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <div>Resetting talents at your class trainer costs 1 gold the first time, then 5 gold, then 5 gold more each time, up to 50 gold. If you stop resetting, the price slowly drops back toward 1 gold over time. Blizzard hasn't posted the exact speed; one guide says it steps down about once a week. With Dual Specialization (50 gold at level 40), each spec keeps its own reset price. Tip: plan the build here first so you only pay once.</div></details></div>
   <div class="treetabs" id="treetabs"></div>
   <div class="trees" id="trees"></div>
+  <div class="wantig"><span class="wantt"><b>Want to do this in game?</b> Companion's <i>Apply in game</i> puts this build in game, so you can learn each point in the right order.</span><span class="aitag soon">Coming soon</span><button type="button" class="wantgo" title="Open the set up window for Complete Companion and the plug-in">Get Companion</button></div>
   </section>
 
 <style>
@@ -611,6 +829,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     </div>
     <div class="codebox"><input id="codeIn" placeholder="Paste a build code or a Wowhead Forever talent link" aria-label="Build code or talent link" autocomplete="off" spellcheck="false"><button class="btn" id="codeGo">Open</button></div>
     <p class="hint">Use + and − under each talent, or tap a talent to add a point. Press and hold a talent (or right-click on a computer) to remove one. To share a build, use Copy build code, or Copy character code in the Manage menu. To bring in a build from Wowhead's Forever talent calculator, paste its link in the box above and press Open.</p>
+    <div class="wantig"><span class="wantt"><b>Want to do this in game?</b> Companion reads your character straight from the game, so you don't have to import or paste codes.</span><span class="aitag soon">Coming soon</span><button type="button" class="wantgo" title="Open the set up window for Complete Companion and the plug-in">Get Companion</button></div>
   </section>
 
   <div class="cols2">
@@ -674,7 +893,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .hpick{display:flex;flex-wrap:wrap;gap:8px;align-items:end;padding:8px 0 4px}
 .hpick .field{font-size:12px}.hpick select{min-height:40px;border-radius:8px;border:1px solid var(--line);background:var(--panel2);padding:4px 10px;font-size:16px;color:var(--ink)}
 .hpick #charSel{min-width:190px;max-width:62vw}.hpick #clsSel{min-width:120px}
-.hpick #level{width:78px}.hpick #legacy{width:96px}
+.hpick #level{width:auto;min-width:78px}#level:has(option.ph:checked){font-family:inherit;color:var(--ink)}.hpick #legacy{width:96px}
 .cmenu{position:relative}
 .pfield .cmenu summary{min-height:40px;font-size:15px;padding:4px 14px}.cmenu summary{list-style:none;display:inline-grid;place-items:center}.cmenu summary::-webkit-details-marker{display:none}
 .cmbox{position:absolute;z-index:45;top:calc(100% + 6px);left:0;width:min(330px,90vw);display:grid;gap:8px;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1424fa;box-shadow:0 10px 28px #000b}
@@ -741,7 +960,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .prow.hi{opacity:.7}.prow .setn{color:#ffd100}.prow .red{color:#ff6060;font-weight:700}
 .prow{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;padding:6px 8px;border-radius:8px;border:1px solid #ffffff14;background:#0f1a2e;color:var(--ink);min-height:52px}
 .prow:hover,.prow:focus-visible{border-color:var(--gold)}.prow.cur{border-color:#1eff0088}
-.prow .pi,.pkcur .pi{width:40px;height:40px;border-radius:5px;border:2px solid;background-color:#13203a;display:grid;place-items:center;font:700 16px/1 Cinzel,serif}
+.prow .pi,.pkcur .pi,.goitem .pi{flex:none;width:40px;height:40px;border-radius:5px;border:2px solid;background-color:#13203a;display:grid;place-items:center;font:700 16px/1 Cinzel,serif}
 .prow .pn{display:block;font-weight:600;line-height:1.2}.prow small{display:block;color:var(--dim);font-size:12px;line-height:1.3}
 .dl{display:flex;flex-wrap:wrap;gap:3px 6px;justify-content:flex-end;max-width:170px;font-size:12px;font-weight:700}.dl .up{color:#1eff00}.dl .dn{color:#ff5050}
 .esfx{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-size:14px}.esfx select,.esfx input{min-height:38px;border-radius:6px;border:1px solid var(--line);background:var(--panel2);color:var(--ink);font-size:16px;padding:2px 8px}.esfx input{width:64px}
@@ -806,6 +1025,8 @@ const rq=it=>it.req??Math.min(60,Math.max(0,(it.ilvl||0)-5));
 const cls=()=>C?CL[C.name.toLowerCase()]||CL[C.slug]:null;
 const armorFor=cl=>cl.arm[level>=40?1:0];
 function wkey(it){const s=it.sub||'';if(/^(Axe|Sword|Mace)$/.test(s))return s+(it.slot==='Two-hand'?'2':'1');if(s==='Fist Weapon')return 'Fist';if(!s||s==='Fishing Pole')return null;return s}
+/* Faction-only items (fac:'A'/'H' in items.json, tagged by name for now, unconfirmed) are hidden for the other side. */
+const facOk=it=>!it.fac||it.fac===(faction==='Horde'?'H':'A');
 function canUseAt(it,k,lv){const o=level;level=lv;try{return canUse(it,k)}finally{level=o}}
 function canUse(it,k){const cl=cls();if(!cl)return true;
   if(it.cls&&it.cls.length&&!it.cls.includes(C.name.toLowerCase()))return false;
@@ -1071,7 +1292,7 @@ let sugOn=false;try{sugOn=localStorage.getItem('ft.sugOn')==='1'}catch{}
 function setSug(on){sugOn=!!on;try{localStorage.setItem('ft.sugOn',sugOn?'1':'0')}catch{}drawSlots();if(sheetKind==='ana')drawAna()}
 function findUpgrades(){
   ups={};offs={};AN=analyze();const cl=cls();if(!sugOn||!cl||!ITEMS.length||!AN)return;
-  const pool=ITEMS.filter(it=>!it.rnd&&rq(it)<=Math.min(60,level+2)&&(it.q??0)>=2);
+  const pool=ITEMS.filter(it=>!it.rnd&&rq(it)<=Math.min(60,level+2)&&(it.q??0)>=2&&facOk(it));
   const taken=new Set(Object.values(gear).map(i=>i.id));
   const cands=(k,ex,no2h,soon)=>{const L=[];for(const it of pool){if(!soon&&rq(it)>level)continue;if(!accepts(k,it)||(soon?!canUseAt(it,k,rq(it)):!canUse(it,k))||ex.has(it.id))continue;
       if(ARMOR_SLOTS.includes(k)&&it.type!==armorFor(cl))continue;
@@ -1113,7 +1334,12 @@ const slotIco='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
 const slotHtml=n=>`<div class="sw"><button class="slot" data-slot="${n}" title="${n}" aria-label="${n} slot">${gly(n)}</button><b class="il"></b>${['Head','Neck','Shoulder','Back','Chest','Wrist','Hands','Legs','Feet','Main hand','Off hand','Ranged / relic'].includes(n)?`<button class="enb" data-enh="${n}" aria-label="Enhancements for ${n}" title="Enchants, armor kits and more for ${n}"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2.5v11M2.5 8h11" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" fill="none"/></svg></button>`:`<span class="enb ph" aria-hidden="true"></span>`}</div>`;
 $('slotsL').innerHTML=SLOTS_L.map(slotHtml).join('');$('slotsR').innerHTML=SLOTS_R.map(slotHtml).join('');$('slotsB').innerHTML=SLOTS_B.map(slotHtml).join('');
 
-let D=null,C=null,cur=0,level=60,ranks=[[],[],[]],order=[],undo=[],sel=null,race='',filterAll=false;
+let D=null,C=null,cur=0,level=60,ranks=[[],[],[]],order=[],undo=[],sel=null,race='',filterAll=false,faction='Alliance';
+/* Horde races per class on Forever (talents.json only lists the Alliance side). Skyborne plays on both sides. */
+const HRACE={Warrior:['Orc','Undead','Tauren','Troll','Skyborne'],Paladin:['Undead'],Hunter:['Orc','Tauren','Troll','Skyborne'],Rogue:['Orc','Undead','Troll','Skyborne'],Priest:['Undead','Troll'],Shaman:['Orc','Tauren','Troll','Skyborne'],Mage:['Orc','Undead','Troll'],Warlock:['Orc','Undead','Troll'],Druid:['Tauren','Skyborne']};
+const HONLY=new Set(['Orc','Undead','Tauren','Troll']);
+function races(){return faction==='Horde'?(HRACE[C.name]||[]):C.races}
+function facOf(r,fb){return HONLY.has(r)?'Horde':r==='Skyborne'?(fb||faction):'Alliance'}
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 
 const toastEl=$('toast');let tt;
@@ -1161,7 +1387,7 @@ function remove(i,k){const b=removeBlock(i,k);if(b){toast(b);return false}snapsh
 /* ---- build code: class-level-tree1-tree2-tree3 (digits per talent, trailing zeros cut) ---- */
 function code(){return [C.slug,level,...ranks.map(r=>{let s=r.join('').replace(/0+$/,'');return s||'0'})].join('-')}
 function emptyRanks(){return C.trees.map(t=>t.t.map(()=>0))}
-function setClass(ci){cur=ci;C=D.classes[ci];ranks=emptyRanks();order=[];undo=[];sel=null;const r=store.get('ft.race.'+C.slug,null);race=C.races.includes(r)?r:C.races.includes(race)?race:C.races[0];loadGear()}
+function setClass(ci){cur=ci;C=D.classes[ci];ranks=emptyRanks();order=[];undo=[];sel=null;const r=store.get('ft.race.'+C.slug,null),R=races();race=R.includes(r)?r:R.includes(race)?race:R[0];loadGear()}
 function load(str,quiet){
   const parts=String(str||'').trim().toLowerCase().replace(/^#/,'').split('-');
   const ci=D.classes.findIndex(c=>c.slug===parts[0]);
@@ -1210,11 +1436,11 @@ function render(){
   const need=Math.max(1,sp+9-legacy);
   rt.textContent=sp===0?`No points spent. ${av} point${av===1?'':'s'} available in game.`:sp>av?`${sp-av} point${sp-av===1?'':'s'} past what you have in game (red). This build needs level ${need}${legacy?` with Talented ${legacy}/5`:''}.`:`Needs level ${need}. ${av-sp} point${av-sp===1?'':'s'} left.`;
   $('spent').classList.toggle('over',sp>av);$('legacy').value=String(legacy);
-  $('racesTop').textContent=`Alliance: ${C.races.join(', ')}`;
+  $('racesTop').textContent=`${faction}: ${races().join(', ')}`;$('faction').value=faction;
   $('treetabs').innerHTML=C.trees.map((t,i)=>`<button data-tab="${i}" aria-pressed="${i===curTree}">${esc(t.name)}<b>${treePts(i)}</b></button>`).join('');
   $('trees').innerHTML=C.trees.map(treeHtml).join('');
   // race + character
-  const rs=$('race');rs.innerHTML=C.races.map(r=>`<option${r===race?' selected':''}>${esc(r)}</option>`).join('');
+  const rs=$('race');rs.innerHTML=races().map(r=>`<option${r===race?' selected':''}>${esc(r)}</option>`).join('');
   drawHead();drawSlots();saveChar();showUnset();
   renderInfo();renderSummary();renderSaved();
   $('undo').disabled=!undo.length;$('resetAll').disabled=!sp;$('saveBtn').disabled=!sp;
@@ -1288,6 +1514,7 @@ try{if(!localStorage.getItem('ft.seenHint')){const h=document.querySelector('.hp
 $('legacy').addEventListener('change',e=>{legacy=+e.target.value;render();saveChar()});
 document.body.style.setProperty('--scene','url(bg-clash2.jpg)');
 $('race').addEventListener('change',e=>{race=e.target.value;drawHead();drawStats();drawBuffs();saveChar()});
+$('faction').addEventListener('change',e=>{faction=e.target.value;const R=races();if(!R.includes(race))race=R[0];render();drawStats();drawBuffs();saveChar()});
 $('undo').addEventListener('click',()=>{const s=undo.pop();if(!s)return;const o=JSON.parse(s);ranks=o.ranks;order=o.order;render()});
 $('resetAll').addEventListener('click',()=>{snapshot();ranks=emptyRanks();order=[];sel=null;render()});
 async function copy(txt,okMsg){try{await navigator.clipboard.writeText(txt);toast(okMsg)}catch{$('codeIn').value=txt;$('codeIn').select();toast('Copy was blocked here. The text is in the box, ready to copy.')}}
@@ -1310,7 +1537,8 @@ function importGame(txt){const L=String(txt||'').replace(/\r/g,'').split('\n').m
     if(ti>=0&&ti<3)tryTree(ti);for(let i=0;i<3&&!done;i++)tryTree(i);if(!done)miss.push(l[2])});
   const code=`${cl.slug}-${lv}-${R.map(r=>r.join('').replace(/0+$/,'')||'0').join('-')}`;
   curTree=0;load(code,true);
-  const rf=v('race').toLowerCase().replace(/[^a-z]/g,''),rc=C.races.find(r=>r.toLowerCase().replace(/[^a-z]/g,'')===rf);
+  const rf=v('race').toLowerCase().replace(/[^a-z]/g,''),rc=[...C.races,...(HRACE[C.name]||[])].find(r=>r.toLowerCase().replace(/[^a-z]/g,'')===rf);
+  if(rc&&facOf(rc)!==faction){faction=facOf(rc);render()}
   if(rc&&rc!==race){$('race').value=rc;$('race').dispatchEvent(new Event('change'))}
   const nm=v('name');if(nm&&!$('cname').value.trim()){$('cname').value=nm;$('cname').dispatchEvent(new Event('input'))}
   const items=L.filter(l=>l[0]==='item'),noItem=[],noEnch=[];let ni=0;
@@ -1360,10 +1588,10 @@ $('codeGo').addEventListener('click',()=>{const v=$('codeIn').value.trim();if(!v
 $('codeIn').addEventListener('keydown',e=>{if(e.key==='Enter')$('codeGo').click()});
 $('saveForm').addEventListener('submit',e=>{e.preventDefault();if(!total())return;
   const name=$('bName').value.trim()||`${C.name} ${C.trees.map((t,i)=>treePts(i)).join('/')}`;
-  const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,char:$('bChar').value.trim(),cls:C.slug,race,code:code(),order:order.map(o=>o.join('.')).join(','),gear,sfx,t:Date.now()};
+  const b={id:'b'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),name,char:$('bChar').value.trim(),cls:C.slug,race,fac:faction,code:code(),order:order.map(o=>o.join('.')).join(','),gear,sfx,t:Date.now()};
   builds.push(b);persist(b);$('bName').value='';renderSaved();toast('Build saved.')});
 $('blist').addEventListener('click',e=>{const l=e.target.closest('[data-load]'),d=e.target.closest('[data-del]');
-  if(l){const b=builds.find(x=>x.id===l.dataset.load);if(!b)return;curTree=0;load(b.code,true);if(b.race&&C.races.includes(b.race))race=b.race;if(b.gear){gear=b.gear;sfx=b.sfx||{};saveGear();saveSfx();drawSlots()}render();toast(`Opened ${b.name}.`)}
+  if(l){const b=builds.find(x=>x.id===l.dataset.load);if(!b)return;curTree=0;faction=b.fac||facOf(b.race||'','Alliance');load(b.code,true);if(b.race&&races().includes(b.race))race=b.race;if(b.gear){gear=b.gear;sfx=b.sfx||{};saveGear();saveSfx();drawSlots()}render();toast(`Opened ${b.name}.`)}
   if(d){const b=builds.find(x=>x.id===d.dataset.del);if(!b)return;if(d.dataset.sure!=='1'){d.dataset.sure='1';d.textContent='Sure?';setTimeout(()=>{d.dataset.sure='';d.textContent='Delete'},3000);return}
     builds=builds.filter(x=>x!==b);persist(b,true);renderSaved();toast('Build deleted.')}});
 $('fCls').addEventListener('click',()=>{filterAll=false;renderSaved()});$('fAll').addEventListener('click',()=>{filterAll=true;renderSaved()});
@@ -1554,6 +1782,7 @@ function tipHtml(it,pinned,slot){
   RESN.forEach(([k,n])=>{if(st[k])L.push(`<div>+${st[k]} ${n} Resistance</div>`)});
   if(it.rnd)L.push(`<div class="g">&lt;Random enchantment&gt;</div><div class="d" style="margin:0">Extra stats depend on its “of the …” suffix${slot?' — set it in the Equipment tab':''}.</div>`);
   if(it.req)L.push(`<div${it.req>level?' class="red"':''}>Requires Level ${it.req}</div>`);
+  if(it.fac)L.push(`<div${facOk(it)?'':' class="red"'}>${it.fac==='H'?'Horde':'Alliance'} only <small style="color:var(--dim)">(unconfirmed)</small></div>`);
   else if(rq(it)>level)L.push(`<div class="red">No level listed — treated as level ${rq(it)}</div>`);
   if(it.cls)L.push(`<div${C&&!it.cls.includes(C.name.toLowerCase())?' class="red"':''}>Classes: ${it.cls.map(c=>esc(c[0].toUpperCase()+c.slice(1))).join(', ')}</div>`);
   if(C&&!canUse(it,slot)&&!(it.cls&&!it.cls.includes(C.name.toLowerCase())))L.push(`<div class="red">A level ${level} ${esc(C.name)} can't use this</div>`);
@@ -1639,16 +1868,17 @@ const WB=[
  {id:'sres',n:'Dark Fortune of Resistance',g:'Sayge (Darkmoon Faire)',s:'Faire week',st:{arcres:25,fireres:25,frostres:25,natres:25,shadowres:25},txt:'+25 all resistances',x:'sayge'},
  {id:'ony',n:'Rallying Cry of the Dragonslayer',g:'Not confirmed yet',s:'Unconfirmed',st:{crit:10,ap:140,sp:80,heal:80},txt:'+10% crit, +140 Attack Power, +80 spell damage and healing'},
  {id:'song',n:'Songflower Serenade',g:'Not confirmed yet',s:'Unconfirmed',st:{crit:5,str:15,agi:15,sta:15,int:15,spi:15},txt:'+5% crit, +15 all stats'},
- {id:'storm',n:'Might of Stormwind',g:'Alliance — not confirmed yet',s:'Unconfirmed',st:{hp:300,mp5:10},txt:'+300 health, +10 mana every 5 sec, +15% attack and casting speed (speed not counted)',x:'rend'},
- {id:'chief',n:"Warchief's Blessing",g:'Horde — not confirmed yet',s:'Unconfirmed',st:{hp:300,mp5:10},txt:'+300 health, +10 mana every 5 sec, +15% attack and casting speed (speed not counted)',x:'rend'}];
+ {id:'storm',n:'Might of Stormwind',g:'Alliance — not confirmed yet',s:'Unconfirmed',st:{hp:300,mp5:10},txt:'+300 health, +10 mana every 5 sec, +15% attack and casting speed (speed not counted)',x:'rend',fac:'Alliance'},
+ {id:'chief',n:"Warchief's Blessing",g:'Horde — not confirmed yet',s:'Unconfirmed',st:{hp:300,mp5:10},txt:'+300 health, +10 mana every 5 sec, +15% attack and casting speed (speed not counted)',x:'rend',fac:'Horde'}];
 let wbsel=[];
+const wbOk=w=>!w.fac||w.fac===faction; /* faction buffs only count and show for your own side */
 function buffFx(){const flat={},pct={},src={},amt={};let kg=false;if(!ENH||!C)return {flat,pct,src,amt,kings:false};
   const add=(st,who)=>Object.entries(st).forEach(([k,v])=>{if(k==='kings'){kg=true;return}if(k.endsWith('%'))pct[k]=(pct[k]||0)+v;else flat[k]=(flat[k]||0)+v;(src[k]=src[k]||[]).push(who);(amt[k]=amt[k]||[]).push([who,+v||0])});
   (ENH.racial[race]||[]).forEach(r=>add(r.st,r.name));
   const campOn=CAMP.filter(o=>camp.includes(o.id));
   for(const b of ENH.buffs){const lv=bsel[b.name];if(lv==null)continue;if(campOn.some(o=>o.vs.includes(b.name)&&campWins(o)))continue;const r=rankAt(b,lv);if(r)add(r.st,b.name)}
   for(const o of campOn)if(campWins(o))add(campSt(o),o.n+' (campfire)');
-  for(const w of WB)if(wbsel.includes(w.id))add(w.st,w.n+' (world buff)');
+  for(const w of WB)if(wbsel.includes(w.id)&&wbOk(w))add(w.st,w.n+' (world buff)');
   for(const b of ENH.self){if(b.cls!==C.name)continue;const lv=ssel[b.name];if(lv==null)continue;const r=rankAt(b,Math.min(lv,level));if(r)add(r.st,b.name)}
   for(const id of csel){const c=ENH.cons.find(x=>x.id===id);if(c&&rq(c)<=level)add(c.st,c.name)}
   return {flat,pct,src,amt,kings:kg}}
@@ -1689,9 +1919,9 @@ $('openBuffs').addEventListener('click',e=>{if(e.target.closest('.btip'))return;
 $('openCons').addEventListener('click',e=>{if(e.target.closest('.btip'))return;openBSheet('c')});
 $('openCamp').addEventListener('click',e=>{if(e.target.closest('.btip'))return;openBSheet('f')});
 $('openWorld').addEventListener('click',e=>{if(e.target.closest('.btip'))return;openBSheet('w')});
-function drawWorld(){const groups=[...new Set(WB.map(w=>w.g))];
+function drawWorld(){const WBV=WB.filter(wbOk),groups=[...new Set(WBV.map(w=>w.g))];
   $('bWorldCol').innerHTML=`<p class="bnote wbnote"><b>World buffs don't work inside raids in WoW Forever.</b> They count in the open world, and players disagree on whether they work in 5-player dungeons. Sayge gives one fortune at a time.</p>`+
-   groups.map(g=>`<h4 class="eh" style="margin:6px 0 2px">${esc(g)}</h4><div class="camplist">${WB.filter(w=>w.g===g).map(w=>{const on=wbsel.includes(w.id);
+   groups.map(g=>`<h4 class="eh" style="margin:6px 0 2px">${esc(g)}</h4><div class="camplist">${WBV.filter(w=>w.g===g).map(w=>{const on=wbsel.includes(w.id);
      return `<label class="brow camprow${on?' on':''}"><input type="checkbox" data-wb="${w.id}"${on?' checked':''}><span class="bi cico wico" aria-hidden="true">✦</span><span>${esc(w.n)} <em class="wst ${w.s==='Available'?'ok':w.s==='Faire week'?'fw':'un'}">${esc(w.s)}</em><small>${esc(w.txt)}</small></span></label>`}).join('')}</div>`).join('')+
    `<p class="bnote">Unconfirmed buffs may not exist in Forever yet; they're here so you can plan.</p>`}
 $('bWorldCol').addEventListener('change',e=>{const t=e.target;if(!t.dataset.wb)return;const w=WB.find(x=>x.id===t.dataset.wb);
@@ -1726,7 +1956,7 @@ function activeList(){const L=[];if(!ENH||!C)return L;
   for(const b of ENH.self)if(b.cls===C.name&&ssel[b.name]!=null&&b.ranks.some(x=>x.lvl<=level))L.push({kind:'b',name:b.name,sub:'your spell',ico:bIco(b),rm:()=>{delete ssel[b.name]}});
   for(const id of csel){const c=ENH.cons.find(x=>x.id===id);if(c)L.push({kind:'c',name:c.name,sub:c.k,ico:bIco(c),q:c.q,low:rq(c)>level?rq(c):0,rm:()=>{csel=csel.filter(x=>x!==id)}})}
   for(const o of CAMP)if(camp.includes(o.id))L.push({kind:'f',name:o.n,sub:'Campfire · '+o.p,ico:'',fire:1,rm:()=>{camp=camp.filter(x=>x!==o.id)}});
-  for(const w of WB)if(wbsel.includes(w.id))L.push({kind:'w',name:w.n,sub:'World buff · not in raids',ico:'',world:1,rm:()=>{wbsel=wbsel.filter(x=>x!==w.id)}});
+  for(const w of WB)if(wbsel.includes(w.id)&&wbOk(w))L.push({kind:'w',name:w.n,sub:'World buff · not in raids',ico:'',world:1,rm:()=>{wbsel=wbsel.filter(x=>x!==w.id)}});
   return L}
 function drawRib(){if(!C||!ENH)return;const now=snapStats(),L=activeList();{const r=$('bReset');if(r){r.hidden=!L.length;r.textContent=`↺ Reset all buffs & consumables (${L.length})`}}
   $('bRib').innerHTML=L.length?L.map(x=>{const df=x.low?null:statDiff(now,without(x.rm));
@@ -1962,7 +2192,10 @@ function drawMac(sp,S,pet){const mb=$('macBox');if(!mb)return;
       return `<p class="rwhy">Why ${what} ${melee+hunt+pt>1?'are':'is'} at the end <button type="button" class="qhelp" aria-label="Why these lines go last">?<span class="qt" role="tooltip"><b>Why the last line${melee+hunt+pt>1?'s':''}</b>A macro runs its lines top to bottom in one press. The spell goes first so nothing gets in its way. ${melee?'<b>/startattack</b> then turns on your auto attack, and it still works when the spell is on cooldown or you are out of Rage, Energy or Mana, so you never stand there not swinging. ':''}${hunt?'<b>!Auto Shot</b> keeps Auto Shot firing; the <b>!</b> stops a second press from switching it off. ':''}${pt?'<b>/petattack</b> sends your pet in on the same press. ':''}These lines don't use the global cooldown, so putting them last never delays your spell.</span></button></p>`})()}
     <div class="mgrid">${sp.mac.map(m=>{const t=macroFor(m,sp);return `<div class="mac"><div class="mh"><b>${esc(m)}</b><button class="btn" data-copy="${esc(t)}">Copy</button></div><pre>${esc(t)}</pre></div>`}).join('')}</div>
    </div>
-   <div class="msub" data-ck="macOwn"><h4>Create your own</h4>${cmHtml(sp,S)}</div>`}
+   <div class="msub" data-ck="macOwn"><h4>Create your own</h4>${cmHtml(sp,S)}</div>
+   ${wantIG('Ask Companion: it makes the macro and puts it in your slots.','Beta')}`}
+// "Want to do this in game?" call to action: one per section, opens the plug-in / Companion setup window.
+function wantIG(t,tag){return `<div class="wantig"><span class="wantt"><b>Want to do this in game?</b> ${t}</span>${tag?`<span class="aitag ${tag==='Beta'?'beta':'soon'}">${tag}</span>`:''}<button type="button" class="wantgo" title="Open the set up window for Complete Companion and the plug-in">Get Companion</button></div>`}
 /* ---- collapsible blocks: every block starts folded; click a heading to open it; remembered in this browser ----
    Auto attack DPS (#dpsBox) and Damage mitigation (#defBox) are left out on purpose: always open. */
 {let open={};try{open=JSON.parse(localStorage.getItem('ft.open')||'{}')}catch{}
@@ -2009,7 +2242,8 @@ function drawRot(){const box=$('rotBox');if(!box||!C)return;if(rotCls!==C.name){
     <div class="rcard"><h4>Quick tips</h4><ul>${[...sp.tips,...(style==='solo'?tipsP:[])].map(x=>`<li>${esc(x)}</li>`).join('')}<li>Some abilities come later or from talents — skip what you don't have yet.</li></ul></div>
     ${style==='team'?`<div class="rcard team"><h4>Being a good teammate</h4><div class="tmgrid"><div><h5>As a ${({melee:'melee damage',ranged:'ranged damage',caster:'caster damage',healer:'healer',tank:'tank'})[sp.role]||'player'}</h5><ul>${tipsP.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div><h5 style="color:${esc(C.color)}">As a ${esc(C.name)}</h5><ul>${[...(CLROLE[C.name+'|'+sp.role]||[]),...(UTIL[C.name]||[])].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></div><p class="tmnote">When the group forms, say what you bring: buffs, crowd control, dispels, food, Healthstones.</p></div>`:''}
    </div>
-   <p class="rsrc">Simplified from <a href="${esc(sp.url)}" target="_blank" rel="noopener">Icy Veins' WoW Forever ${esc(sp.f)} ${esc(C.name)} guide</a> (December 2026).</p>`}
+   <p class="rsrc">Simplified from <a href="${esc(sp.url)}" target="_blank" rel="noopener">Icy Veins' WoW Forever ${esc(sp.f)} ${esc(C.name)} guide</a> (December 2026).</p>
+   ${wantIG('Companion turns this rotation into macros and puts them on your action bars.','Beta')}`}
 for(const _b of ['rotBox','macBox'])$(_b).addEventListener('click',e=>{const t=e.target;{const x=t.closest('[data-cmrm]');if(x){CM.spells.splice(+x.dataset.cmrm,1);CM.kinds.splice(+x.dataset.cmrm,1);drawRot();return}}
   const r=t.closest('[data-rot]');if(r){rotOn=r.dataset.rot==='on';rsave('ft.rotOn',rotOn?'1':'0');drawRot();return}
   const rm=t.closest('[data-rmac]');if(rm){rotMac=rm.dataset.rmac==='on';rsave('ft.rotMac',rotMac?'1':'0');drawRot();return}
@@ -2202,7 +2436,7 @@ function sfxFromQ(q,pool){const t=q.toLowerCase().replace(/\s+/g,' ').trim();if(
 let pickSfxQ=null;
 function drawPicker(){const k=sheetSlot;
   drawPkAh(k);if(!ITEMS.length){$('pkList').innerHTML='<p class="pempty">Items are still loading…</p>';return}
-  let all0,all;if(pickMode==='any')all=ITEMS.filter(it=>accepts(k,it));else if(pickMode==='60')all=ITEMS.filter(it=>accepts(k,it)&&use60(it,k));else all=ITEMS.filter(it=>accepts(k,it)&&canUse(it,k)&&rq(it)<=level);
+  let all0,all;if(pickMode==='any')all=ITEMS.filter(it=>accepts(k,it)&&facOk(it));else if(pickMode==='60')all=ITEMS.filter(it=>accepts(k,it)&&use60(it,k)&&facOk(it));else all=ITEMS.filter(it=>accepts(k,it)&&canUse(it,k)&&rq(it)<=level&&facOk(it));
   {const sets=[...new Set(all.filter(it=>it.set).map(it=>it.set.name))].sort();if(pickSet&&!sets.includes(pickSet))pickSet='';
    $('pkSet').innerHTML=`<option value="">Any set</option>${sets.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')}`;$('pkSet').value=pickSet;$('pkSet').disabled=!sets.length}
   pickSfxQ=pickSfx?null:sfxFromQ(pickQ,all);const eff=pickSfx||pickSfxQ?.n||'',qw=(pickSfxQ?pickSfxQ.rest:pickQ).trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -2228,7 +2462,7 @@ function drawPicker(){const k=sheetSlot;
 function slotPicks(k){const A=AN||analyze(),cl=cls();if(!A||!cl||!ITEMS.length||k==='Shirt'||k==='Tabard')return [];
   const cur=gear[k],cw=cur?withSfx(k):null,cs=cw?fitScore(cw,A,k):0;
   const taken=new Set(Object.entries(gear).filter(([s])=>s!==k).map(([,i])=>i.id));
-  const L=[];for(const it of ITEMS){if(it.rnd||rq(it)>level||(it.q??0)<2||taken.has(it.id)||!accepts(k,it)||!canUse(it,k))continue;
+  const L=[];for(const it of ITEMS){if(it.rnd||rq(it)>level||(it.q??0)<2||taken.has(it.id)||!accepts(k,it)||!canUse(it,k)||!facOk(it))continue;
     if(ARMOR_SLOTS.includes(k)&&it.type!==armorFor(cl))continue;
     if(k==='Main hand'&&it.slot==='Two-hand'&&cl.block&&A.spec.f==='Tanking')continue;
     const sc=fitScore(it,A,k);if(sc>0)L.push([it,sc])}
@@ -2298,17 +2532,37 @@ function drawAna(){findUpgrades();const A=AN;if(!A){$('shBody').innerHTML='<p cl
    <div><h4 class="eh" style="margin:0 0 6px">Stat priority for your talents</h4><ol class="apri">${A.spec.p.map((p,i)=>{const w=statWhy(p,i+1,A.spec.f);return `<li tabindex="0" title="${esc(w)}" data-why="${esc(w)}">${esc(p)}</li>`}).join('')}</ol><p class="awhy" hidden></p></div>
    <p class="bnote" style="margin:0">Read from the talents you picked. This never changes your talents. It only points to gear that suits them.</p>
    <h4 class="eh" style="margin:0">Suggested gear ${rows.length?`<span style="color:var(--dim);font:400 13px 'Source Sans 3',sans-serif">(${rows.length} slot${rows.length===1?'':'s'})</span>`:''}</h4>
+   ${wantIG('Tap <b>Go get it in game</b> on any pick and the Guide\'s arrow walks you there. With Companion it\'s one click, no copy and paste.','Coming soon')}
    <p class="bnote" style="margin:0">Only slots that are empty, low level for you, or have stats this build doesn't want. Each shows the best item at your level, then easier options. Difficulty is a guess from rarity.</p>
    ${rows.length?rows.map(([k,u])=>`<div class="arec${anaOpen.has(k)?' open':''}" data-arec="${esc(k)}"><div class="arh" role="button" tabindex="0" aria-expanded="${anaOpen.has(k)}"><span class="aslot">${esc(k)}</span><span class="awhy">${esc(u.why)}</span><span class="acnt">${anaPicks(u).length} option${anaPicks(u).length===1?'':'s'}</span></div>
-     ${anaPicks(u).map(o=>`<div class="prow${o.top?' atop':''}${o.rec?' arecr':''}${o.dun&&!o.rec?' adunr':''}${o.soon?' asoonr':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest" title="The strongest item you can use at your level for this talent tree and its rotation, no matter how hard it is to get.">★ Best available</span>':''}${o.soon?'<span class="alab s" title="A bit above your level, so you can\'t equip it yet. Worth planning for: by the time you finish the quest or grind, you\'ll be able to wear it.">⏳ Coming up</span>':''}${o.dun?'<span class="alab d" title="For when you don\'t mind running a dungeon two or three times, even with its quests already turned in. Picks the strongest drop with a good drop chance.">⚔ Dungeon run</span>':''}${o.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time. Skips items that barely help, like a long quest chain for a tiny gain.">♦ Recommended</span>':''}${o.bud?'<span class="alab b" title="The easiest item to get that is still an upgrade over what you wear. Good while you work toward the better picks above.">$ Budget upgrade</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${o.rec?`<span class="ahow">${esc(o.rec.how)}</span><br>`:''}${o.dun&&!o.rec?`<span class="ahow d">${esc(o.dun.how)}</span><br>`:''}${o.soon?`<span class="ahow s">${esc(o.soon.how)}</span><br>`:''}${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · Req ${rq(o.it)}${level>=15&&rq(o.it)<level-4?' <span class="aold">(you\'ll outgrow it soon)</span>':''} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
+     ${anaPicks(u).map(o=>`<div class="prow${o.top?' atop':''}${o.rec?' arecr':''}${o.dun&&!o.rec?' adunr':''}${o.soon?' asoonr':''}"><span class="pi qb${o.it.q|0} q${o.it.q|0}" style="${icoStyle(o.it)}">${o.it.ix!=null?'':esc(o.it.name[0]||'?')}</span><span>${o.top?'<span class="abest" title="The strongest item you can use at your level for this talent tree and its rotation, no matter how hard it is to get.">★ Best available</span>':''}${o.soon?'<span class="alab s" title="A bit above your level, so you can\'t equip it yet. Worth planning for: by the time you finish the quest or grind, you\'ll be able to wear it.">⏳ Coming up</span>':''}${o.dun?'<span class="alab d" title="For when you don\'t mind running a dungeon two or three times, even with its quests already turned in. Picks the strongest drop with a good drop chance.">⚔ Dungeon run</span>':''}${o.rec?'<span class="alab r" title="The biggest upgrade for the least gold and time. Skips items that barely help, like a long quest chain for a tiny gain.">♦ Recommended</span>':''}${o.bud?'<span class="alab b" title="The easiest item to get that is still an upgrade over what you wear. Good while you work toward the better picks above.">$ Budget upgrade</span>':''}<span class="atier t${TIERS.indexOf(o.tier)}" title="${esc(o.tier.d)}">${esc(o.tier.n)}</span><span class="pn q${o.it.q|0}">${esc(o.it.name)}</span><small>${o.rec?`<span class="ahow">${esc(o.rec.how)}</span><br>`:''}${o.dun&&!o.rec?`<span class="ahow d">${esc(o.dun.how)}</span><br>`:''}${o.soon?`<span class="ahow s">${esc(o.soon.how)}</span><br>`:''}${isBoE(o.it)?ahChip(o.it.name)+'<br>':''}Item level ${o.it.ilvl||'?'} · Req ${rq(o.it)}${level>=15&&rq(o.it)<level-4?' <span class="aold">(you\'ll outgrow it soon)</span>':''} · ${Math.round(o.sc/u.sc*100)}% as good as the best${u.cs?(u.cs<o.sc*.4?' · far better than yours':` · ${o.sc>u.cs?'+':''}${Math.round((o.sc/u.cs-1)*100)}% vs yours`):''}</small><span class="dl" style="justify-content:flex-start;max-width:none">${deltas(o.it,k)}</span></span><span class="agobox"><button class="ago" data-anaeq="${esc(k)}" data-id="${esc(o.it.id)}">Equip</button>${facOk(o.it)?`<button class="agg" data-goget="${esc(o.it.id)}" title="Get a command that starts the Guide's route to this item in game">Go get it in game</button>`:''}</span></div>`).join('')}</div>`).join(''):'<p class="pempty">Nothing needs replacing. Your gear is the right level and has the right stats for this build.</p>'}
    ${ob.filter(([k])=>!ups[k]).length?`<h4 class="eh" style="margin:0">Items that don't suit this build</h4><div class="plist">${ob.filter(([k])=>!ups[k]).map(([k,st])=>{const it=withSfx(k);return row(k,it,`<span class="awarn">⚠ Mostly ${esc(st.join(' & '))}</span>, but nothing better for this build is available at your level.`,'')}).join('')}</div>`:''}
   </div>`}
+// "Go get it in game": a command for the Guide's item-hunt route.
+// Final format from FC · Guide (12-07): /fcgo item <itemID>; /fcgo stop ends it. Shipped in Complete Guide 0.12.127; covers equippable items up to level 30 for now.
+// Optional paste-in code: FC1:guide.hunt:1:<base64 of {"item":<id>}>:<crc32 hex> (same envelope as other Complete codes).
+const goCmdFor=it=>`/fcgo item ${it.id}`;
+function goGet(id){const it=itemById(id);if(!it||!facOk(it))return;const cmd=goCmdFor(it);
+  $('goItem').innerHTML=`<span class="pi qb${it.q|0} q${it.q|0}" style="${icoStyle(it)}">${it.ix!=null?'':esc(it.name[0]||'?')}</span><span><span class="pn q${it.q|0}">${esc(it.name)}</span><br><small style="color:var(--dim)">${it.src?`Drops from ${esc(it.src)}`:'Item level '+(it.ilvl||'?')} · Req ${rq(it)}</small></span>`;
+  $('goCmd').textContent=cmd;$('goAsk').textContent=`"Apply in game: ${cmd}"`;
+  const f=$('goFac');f.hidden=!it.fac;if(it.fac)f.textContent=`${it.fac==='H'?'Horde':'Alliance'} only (unconfirmed). Your character is ${faction}, so you can get it.`;
+  $('goLvl').hidden=rq(it)<=30;$('goCopy').textContent='Copy';$('goDlg').showModal()}
+$('goCopy').addEventListener('click',async()=>{const t=$('goCmd').textContent;let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{}
+  if(!ok){const r=document.createRange();r.selectNodeContents($('goCmd'));const s=getSelection();s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+  $('goCopy').textContent=ok?'Copied!':'Select and copy';if(ok)toast('Copied. Paste it in your game chat.')});
+$('goDlg').addEventListener('click',e=>{if(e.target===$('goDlg'))$('goDlg').close()});
 $('anaBtn').addEventListener('click',openAna);
+// Key feature cards: Guide opens Build analysis; Exclusive Hotbar opens its "what it does" window (Companion and Workstation open the set up window).
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-feat]');if(!b)return;const k=b.dataset.feat;
+  if(k==='guide')openAna();
+  else if(k==='hotbar'){const d=$('hotDlg');if(d&&!d.open)d.showModal()}});
+$('hotDlg').addEventListener('click',e=>{if(e.target===$('hotDlg'))$('hotDlg').close()});
 $('sugTog').addEventListener('change',e=>{setSug(e.target.checked);toast(e.target.checked?'Gear suggestions are on.':'Gear suggestions are off.')});
 $('shBody').addEventListener('change',e=>{if(e.target.dataset&&e.target.dataset.sugoff){setSug(false);toast('Gear suggestions are off.');return}if(e.target.id==='anaQ'){anaQ=+e.target.value;try{localStorage.setItem('ft.anaQ',anaQ)}catch{}drawSlots();drawAna()}});
 $('shBody').addEventListener('click',e=>{if(sheetKind!=='ana')return;
   {const ah=e.target.closest('.arh');if(ah){const r=ah.parentElement,k=r.dataset.arec;if(anaOpen.has(k))anaOpen.delete(k);else anaOpen.add(k);r.classList.toggle('open',anaOpen.has(k));ah.setAttribute('aria-expanded',String(anaOpen.has(k)));return}}
   if(e.target.closest('[data-sugon]')){setSug(true);return}if(e.target.closest('[data-sugno]')){closeSheet();return}
+  const g=e.target.closest('[data-goget]');if(g){goGet(g.dataset.goget);return}
   const q=e.target.closest('[data-anaeq]');if(q){const it=itemById(q.dataset.id);if(it){equip(it,q.dataset.anaeq);drawAna()}return}
   const p=e.target.closest('[data-anapick]');if(p){closeSheet();openPicker(p.dataset.anapick)}});
 document.addEventListener('click',e=>{const a=e.target.closest('[data-sfxack]');if(a){ackSfx(a.dataset.sfxack,true);toast('Okay — no suffix on that item.');return}const u=e.target.closest('[data-sfxunack]');if(u)ackSfx(u.dataset.sfxunack,false)});
@@ -2331,18 +2585,19 @@ function drawEnh(){const k=sheetSlot,it=gear[k],o=enhFor(k,it),e=enh[k]||{};
 /* ----- characters ----- */
 let charT=null,dbT=null;
 const newId=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
-function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,legacy,uns:[...U],gear,sfx,enh,bsel,ssel,csel,camp,campSize,wbsel,t:Date.now()}}
+function snapChar(){return {id:curChar,kind:'char',name:$('cname').value.trim(),code:C?code():'',race,fac:faction,legacy,uns:[...U],gear,sfx,enh,bsel,ssel,csel,camp,campSize,wbsel,t:Date.now()}}
 function charLabel(c){const p=String(c.code||'').split('-'),cl=D?.classes.find(x=>x.slug===p[0]);return `${c.name||'Unnamed'} — ${p[1]||'?'} ${(c.uns||[]).includes('race')?'':c.race||''} ${cl?.name||''}`.replace(/\s+/g,' ').trim()}
 function drawCharSel(){const s=$('charSel');s.innerHTML=CHARS.map(c=>`<option value="${esc(c.id)}"${c.id===curChar?' selected':''}>${esc(charLabel(c))}</option>`).join('')+'<option value="__new">+ New character</option>';showUnset()}
 function saveChar(){if(!C||!curChar||loadingChar)return;clearTimeout(charT);charT=setTimeout(()=>{const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;
   store.set('ft.chars',CHARS);store.set('ft.cur',curChar);drawCharSel();clearTimeout(dbT);dbT=setTimeout(()=>{if(db&&uid){try{db.collection('data/users/'+uid).doc(c.id).set(c)}catch{}}},1500)},250)}
 let loadingChar=false;
 function loadChar(id){const c=CHARS.find(x=>x.id===id);if(!c)return;loadingChar=true;curChar=id;curTree=0;U=new Set(c.uns||[]);
+  faction=c.fac||facOf(c.race||'','Alliance');
   if(c.code)load(c.code,true);
-  if(c.race&&C.races.includes(c.race))race=c.race;legacy=+c.legacy||0;
+  if(c.race&&races().includes(c.race))race=c.race;legacy=+c.legacy||0;
   gear=c.gear||{};sfx=c.sfx||{};enh=c.enh||{};bsel=c.bsel||{};ssel=c.ssel||{};csel=c.csel||[];camp=c.camp||[];campSize=c.campSize||3;wbsel=c.wbsel||[];$('cname').value=c.name||'';freshGear();
   loadingChar=false;store.set('ft.cur',curChar);render();drawBuffs();drawCharSel()}
-function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],camp:[],campSize:3,wbsel:[],t:Date.now()},base||{});c.id=c.id||newId();if(!Array.isArray(c.uns))c.uns=[];CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
+function newChar(base){const c=Object.assign({id:newId(),kind:'char',name:'',code:C?`${C.slug}-60`:'',race,fac:faction,gear:{},sfx:{},enh:{},bsel:{},ssel:{},csel:[],camp:[],campSize:3,wbsel:[],t:Date.now()},base||{});c.id=c.id||newId();if(!Array.isArray(c.uns))c.uns=[];CHARS.push(c);store.set('ft.chars',CHARS);loadChar(c.id);return c}
 $('charSel').addEventListener('change',e=>{if(e.target.value==='__new'){$('charNew').click();return}saveCharNow();loadChar(e.target.value);toast(`Switched to ${charLabel(CHARS.find(x=>x.id===curChar))}.`)});
 function saveCharNow(){if(!C||!curChar)return;clearTimeout(charT);const c=snapChar();const i=CHARS.findIndex(x=>x.id===curChar);if(i<0)CHARS.push(c);else CHARS[i]=c;store.set('ft.chars',CHARS)}
 $('charNew').addEventListener('click',()=>{saveCharNow();newChar({code:`${C.slug}-${level}`,uns:UNS_ALL});toast('New character added. Give it a name above the gear.');$('cname').focus()});
