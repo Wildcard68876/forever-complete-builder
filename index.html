@@ -72,7 +72,8 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .layout{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;padding:16px max(2vw,12px) 40px;max-width:1600px;margin:0 auto}
 .card{-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);background:var(--panel);border:1px solid var(--line);border-radius:var(--rad);box-shadow:inset 0 0 0 1px #0006}
 @media(min-width:1000px){.top{position:sticky;top:0;z-index:20}}
-.top{position:relative}@media(min-width:1000px){.top{position:sticky}}
+.top{position:relative}@media(min-width:1000px){.top{position:sticky}
+.top.slim .sub,.top.slim .gsb{display:none}.top.slim{padding-top:6px;padding-bottom:6px}.top.slim h1{font-size:.85em}}
 .repbtn{position:absolute;top:12px;right:max(max(2vw,12px),calc((100% - 1600px)/2 + max(2vw,12px)));display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:12px;border:1px solid #f3cf6a;background:linear-gradient(180deg,#3a2c0c,#1d1606);color:#f3cf6a;cursor:pointer;box-shadow:0 0 0 1px #0008,0 0 16px #f3cf6a44;text-align:left;font:700 15px/1.15 "Source Sans 3",sans-serif}
 .repbtn:hover{box-shadow:0 0 0 1px #0008,0 0 22px #f3cf6a77;background:linear-gradient(180deg,#4a380f,#251c07)}
 .repbtn svg{width:22px;height:22px;flex:none}.repbtn small{display:block;font-weight:400;font-size:12px;color:#e8d9a8}
@@ -377,7 +378,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
       <div class="feattx"><h3><span class="featn">3</span>Exclusive Hotbar <span class="aitag soon" title="Being built now">Coming soon</span></h3>
       <p>Not a normal action bar: one click to buff up, camp, or swap your whole PvE ⇄ PvP layout and gear. Every button takes a key.</p>
       <button type="button" class="featgo" data-feat="hotbar" title="See everything our Exclusive Hotbar does">See what it does →</button></div></article>
-    <article class="feat"><button type="button" class="featimg" data-feat="workstation" title="Open the set up window: Organizer comes with Complete UI"><img class="fit" src="feat-workstation.jpg" alt="Complete Organizer in game, with Bags and the Guide" loading="lazy" width="954" height="412"></button>
+    <article class="feat"><button type="button" class="featimg" data-feat="workstation" title="Open the set up window: Organizer comes with Complete UI"><img class="fit" src="feat-workstation.jpg" alt="Complete Organizer in game, holding Complete Bag, Complete Guide, Game Menu and Complete Chat" loading="lazy" width="954" height="405"></button>
       <div class="feattx"><h3><span class="featn">4</span>Organizer</h3>
       <p>One dock for your displays that changes with World, City, Fight, Dungeon, Raid and PvP.</p>
       <button type="button" class="featgo" data-feat="workstation" title="Organizer comes with Complete UI: open the set up window">Get it with Companion →</button></div></article>
@@ -550,7 +551,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <div class="scol">
       <div class="stabs" role="tablist"><button role="tab" data-stab="char" aria-selected="true">Character</button><button role="tab" data-stab="eq" aria-selected="false">Equipment</button><button role="tab" data-stab="titles" aria-selected="false">Titles</button></div>
       <div class="dpsrow"><div class="dps" id="dpsBox"></div><div class="dps defb" id="defBox"></div></div>
-      <div class="gscw"><div class="gs" id="gscore">0.00</div></div>
+      <div class="gscw"><div class="gst">Average item level</div><div class="gs" id="gscore">0.00</div></div>
       <div id="paneChar"><p class="sfxwarn" id="sfxWarn" hidden></p><div class="sgrid" id="sgrid"></div><p class="snote">Gear bonuses come from Wowhead's Forever item data. Health uses Forever's December 1 rule: 15 health per Stamina above 20. Base values for your class, race and level are estimates. Talents, buffs, consumables and enhancements you pick are counted (hover a value to see where it comes from). Green means something raises it.</p></div>
       <div id="paneEq" hidden><ul class="eqlist" id="eqlist"></ul></div>
       <div id="paneTitles" hidden><p class="empty">Titles aren't tracked yet.</p></div>
@@ -2750,5 +2751,6 @@ if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostnam
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 </script>
+<script>(()=>{const t=document.querySelector('header.top');if(!t)return;let s=false;const f=()=>{const y=scrollY;if(!s&&y>220){s=true;t.classList.add('slim')}else if(s&&y<30){s=false;t.classList.remove('slim')}};addEventListener('scroll',f,{passive:true});f()})();</script>
 </body>
 </html>
