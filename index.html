@@ -315,6 +315,15 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
 .feat p{margin:0 0 6px;font-size:13px;color:#c9d0de;line-height:1.35}
 .featgo{justify-self:start;margin-top:auto;padding:4px 12px;border-radius:999px;border:1px solid #f3cf6a99;background:linear-gradient(#3a2d0e,#241b08);color:#f3cf6a;font-weight:700;font-size:12px;cursor:pointer}
 .featgo:hover{border-color:#f3cf6a}
+.ailast{margin:2px 0 4px;font:italic 600 18px/1.3 Georgia,"Times New Roman",serif;letter-spacing:.01em;color:#f3cf6a;text-shadow:0 0 12px #f3cf6a44}
+.newrow{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.newcard{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1.5px solid #f3cf6acc;border-radius:14px;background:linear-gradient(180deg,#22324f,#141f36);box-shadow:0 0 0 1px #f3cf6a22,0 0 14px #f3cf6a2a,0 3px 12px #0008}
+.newcard svg{flex:0 0 34px;width:34px;height:34px;padding:6px;border-radius:50%;border:1px solid #f3cf6a99;background:#2a2210;fill:none;stroke:#f3cf6a;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.newcard h4{margin:0 0 4px;display:flex;align-items:center;gap:8px;font:700 15px/1.2 Cinzel,Georgia,serif;color:#f3cf6a}
+.newcard p{margin:0;font-size:13px;line-height:1.4;color:#c9d0de}
+.aitag.new{background:#3a2d0e;border-color:#f3cf6a;color:#f3cf6a}
+@media (max-width:700px){.newrow{grid-template-columns:minmax(0,1fr)}}
+
 .aimore[open] .aicards{margin-top:10px}
 .aiset .aihero p.aitagline{font:italic 600 15px/1.3 Georgia,serif;color:#f3e2b0}
 .aiset .aihero p.aiwhy{font:italic 13px/1.4 'Source Sans 3',sans-serif;color:#b9c2d4;padding-left:10px;border-left:2px solid #f3cf6a66;margin:2px 0 4px}
@@ -361,6 +370,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <div class="aihero">
     <div class="aiherot"><span class="aikick">Complete Companion</span>
       <h2>Plan it here. Companion puts it in your game.</h2>
+      <p class="ailast">The last add-on you ever download.</p>
       <p class="aitagline">20+ years of playing WoW, turned into one all-in-one Companion.</p></div>
     <div class="aiherob"><button type="button" class="btn pri" id="aiSetOpen" title="Complete Companion installs and manages the Forever Complete add-ons, and works with the AI you already use. Already have AI? (Claude and others that support plug-ins) Open the set up window: add the plug-in to your AI, or open Complete Companion">Set up Companion</button>
       <span class="aitags"><span class="aitag now" title="Works with an AI you already have; a standalone AI of our own is coming soon. Features, availability and pricing may change; we'll tell you before anything you use starts costing money.">Plug-in for your AI: available now</span><span class="aitag now" title="Windows desktop app, beta. Needs Node.js LTS.">Companion app: available now (beta)</span></span></div>
@@ -368,22 +378,29 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
   <div class="feats" aria-label="Key features">
     <article class="feat star"><button type="button" class="featimg" data-feat="companion" title="Open the Companion set up window"><img src="feat-companion.jpg" alt="Complete Companion answering a question asked in game" loading="lazy" width="560" height="351"></button>
       <div class="feattx"><h3><span class="featn">1</span>Companion <span class="aitag now" title="The plug-in for your AI and the Companion app (beta) both work now">App available now (beta)</span></h3>
-      <p>Ask anything while you play: your AI answers in game, and nothing changes until you click.</p>
+      <p>Ask anything while you play. Your AI answers in game. Nothing changes until you click.</p>
       <button type="button" class="featgo" data-feat="companion" title="Open the Companion set up window">Set up Companion →</button></div></article>
     <article class="feat"><button type="button" class="featimg" data-feat="guide" title="Open Build analysis to find gear the Guide can walk you to"><img src="feat-guide.jpg" alt="The Complete Guide arrow pointing to the next target, Frostmane Troll Whelp, 55 m away" loading="lazy" width="640" height="300"></button>
       <div class="feattx"><h3><span class="featn">2</span>Guide</h3>
-      <p>An arrow guides you to your next quest, profession trainer or materials, with the distance.</p>
+      <p>Arrow to your next quest, profession trainer or materials, with distance.</p>
       <button type="button" class="featgo" data-feat="guide" title="Open Build analysis: each gear pick has Go get it in game">Find gear to go get →</button></div></article>
-    <article class="feat"><button type="button" class="featimg" data-feat="hotbar" title="See what the Exclusive Hotbar does"><svg class="hotmock" viewBox="0 0 320 142" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mock-up of our Exclusive Hotbar: Prep, Camp, PvE and PvP swap, Complete Map and more on one key-bindable bar"><rect width="320" height="142" fill="#101a2e"/><g transform="translate(14 30)"><rect width="292" height="50" rx="12" fill="#0f1a2e" stroke="#f3cf6a" stroke-opacity=".7"/><g fill="#1c2a46" stroke="#f3cf6a" stroke-opacity=".55"><rect x="8" y="7" width="36" height="36" rx="8"/><rect x="48" y="7" width="36" height="36" rx="8"/><rect x="88" y="7" width="36" height="36" rx="8"/><rect x="128" y="7" width="36" height="36" rx="8"/><rect x="168" y="7" width="36" height="36" rx="8"/><rect x="208" y="7" width="36" height="36" rx="8"/><rect x="248" y="7" width="36" height="36" rx="8"/></g><g fill="none" stroke="#f3cf6a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 33l8-14 8 14z"/><path d="M60 19h12v16H60zM60 25h12"/><path d="M106 17v18M97 26h18"/><circle cx="146" cy="25" r="7"/><path d="M178 31l8-12 8 12M181 27h10"/><path d="M218 19h16M218 25h16M218 31h10"/><path d="M258 25a8 8 0 1 0 8-8M266 17v5h-5"/></g><g fill="#f3ecdc" font-family="Consolas,monospace" font-size="9" font-weight="700"><text x="12" y="16">1</text><text x="52" y="16">2</text><text x="92" y="16">3</text><text x="132" y="16">Q</text><text x="172" y="16">E</text><text x="212" y="16">R</text><text x="252" y="16">F</text></g></g><text x="160" y="112" fill="#c9d0de" font-family="Source Sans 3,sans-serif" font-size="13" text-anchor="middle">Mock-up · Prep, Camp, PvE ⇄ PvP and more</text></svg></button>
-      <div class="feattx"><h3><span class="featn">3</span>Exclusive Hotbar <span class="aitag soon" title="Being built now">Coming soon</span></h3>
-      <p>Not a normal action bar: one click to buff up, camp, or swap your whole PvE ⇄ PvP layout and gear. Every button takes a key.</p>
-      <button type="button" class="featgo" data-feat="hotbar" title="See everything our Exclusive Hotbar does">See what it does →</button></div></article>
+    <article class="feat"><button type="button" class="featimg" data-feat="hotbar" title="See what the Complete Hotbar does"><svg class="hotmock" viewBox="0 0 320 142" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mock-up of the Complete Hotbar: Prep, Camp, PvE and PvP swap, Complete Map and more on one key-bindable bar"><rect width="320" height="142" fill="#101a2e"/><g transform="translate(14 30)"><rect width="292" height="50" rx="12" fill="#0f1a2e" stroke="#f3cf6a" stroke-opacity=".7"/><g fill="#1c2a46" stroke="#f3cf6a" stroke-opacity=".55"><rect x="8" y="7" width="36" height="36" rx="8"/><rect x="48" y="7" width="36" height="36" rx="8"/><rect x="88" y="7" width="36" height="36" rx="8"/><rect x="128" y="7" width="36" height="36" rx="8"/><rect x="168" y="7" width="36" height="36" rx="8"/><rect x="208" y="7" width="36" height="36" rx="8"/><rect x="248" y="7" width="36" height="36" rx="8"/></g><g fill="none" stroke="#f3cf6a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 33l8-14 8 14z"/><path d="M60 19h12v16H60zM60 25h12"/><path d="M106 17v18M97 26h18"/><circle cx="146" cy="25" r="7"/><path d="M178 31l8-12 8 12M181 27h10"/><path d="M218 19h16M218 25h16M218 31h10"/><path d="M258 25a8 8 0 1 0 8-8M266 17v5h-5"/></g><g fill="#f3ecdc" font-family="Consolas,monospace" font-size="9" font-weight="700"><text x="12" y="16">1</text><text x="52" y="16">2</text><text x="92" y="16">3</text><text x="132" y="16">Q</text><text x="172" y="16">E</text><text x="212" y="16">R</text><text x="252" y="16">F</text></g></g><text x="160" y="112" fill="#c9d0de" font-family="Source Sans 3,sans-serif" font-size="13" text-anchor="middle">Mock-up · Prep, Camp, PvE ⇄ PvP and more</text></svg></button>
+      <div class="feattx"><h3><span class="featn">3</span>Complete Hotbar <span class="aitag soon" title="Being built now">Coming soon</span></h3>
+      <p>One click to buff up, camp, or swap your whole PvE ⇄ PvP layout and gear. Every button takes a key.</p>
+      <button type="button" class="featgo" data-feat="hotbar" title="See everything the Complete Hotbar does">See what it does →</button></div></article>
     <article class="feat"><button type="button" class="featimg" data-feat="workstation" title="Open the set up window: Organizer comes with Complete UI"><img class="fit" src="feat-workstation.jpg" alt="Complete Organizer in game, holding Complete Bag, Complete Guide, Game Menu and Complete Chat" loading="lazy" width="954" height="405"></button>
       <div class="feattx"><h3><span class="featn">4</span>Organizer</h3>
-      <p>One dock for your displays that changes with World, City, Fight, Dungeon, Raid and PvP.</p>
+      <p>One dock for your displays. Changes with World, City, Fight, Dungeon, Raid and PvP.</p>
       <button type="button" class="featgo" data-feat="workstation" title="Organizer comes with Complete UI: open the set up window">Get it with Companion →</button></div></article>
   </div>
-  <details class="aimore"><summary title="Show or hide more Forever Complete features">Also included</summary>
+  <div class="newrow" aria-label="New this week">
+    <article class="newcard"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 1.8v3M12 19.2v3M1.8 12h3M19.2 12h3"/></svg>
+      <div><h4>Aggro Ring <span class="aitag soon" title="In the next Complete UI release">Coming soon</span></h4>
+      <p>Warns before a mob pulls. Ring around you or the mobs. Gold 5 yd out, red in range. Hidden otherwise. Toggle on the Complete Hotbar.</p></div></article>
+    <article class="newcard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M9 9v11"/></svg>
+      <div><h4>Standard layout <span class="aitag new">New</span></h4>
+      <p>Recommended while learning. Switch any time.</p></div></article>
+  </div>  <details class="aimore"><summary title="Show or hide more Forever Complete features">Also included</summary>
   <div class="aicards" aria-label="Turn prompts into a custom UI">
     <article class="aicard"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M8.5 6 10 3.8h4L15.5 6"/><circle cx="12" cy="12.5" r="3.4"/></svg>
       <div class="aictx"><h4>Screenshot your current display</h4><p>Your AI rebuilds it with Forever Complete.</p>
@@ -396,10 +413,10 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
       <div class="aicfoot"><span class="aitag now">Available now</span><button type="button" class="btn pri aigo" title="Open the set up window for the Forever Complete plug-in">Get the plug-in</button></div></div></article>
   </div>
   <article class="aiask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3h11A2.5 2.5 0 0 1 20 5.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 12.5z"/><path d="M9.6 7.4a2.4 2.4 0 1 1 3.3 2.2c-.6.3-.9.7-.9 1.3"/><circle cx="12" cy="12.6" r=".5" fill="#f3cf6a"/></svg>
-    <div class="aiasktx"><span class="aitag soon">Coming soon</span>
-      <h3>No more leaving the game to look something up!</h3>
-      <p><b>Ask Companion</b> is a chat tab in game. Ask a question while you play, and Complete Companion answers from Forever Complete's knowledge, plus your own AI if you've connected it.</p>
-      <p><b>Companion guide:</b> if the answer is a place or a quest, the Guide's arrow takes you there.</p></div>
+    <div class="aiasktx"><span class="aitag now" title="Works in Complete Companion now (beta)">Available now (beta)</span>
+      <h3>Answers without leaving the game</h3>
+      <p><b>Ask Companion</b> is a chat tab in game. Companion answers from Forever Complete's knowledge, plus your own AI if connected.</p>
+      <p><b>Companion guide:</b> places and quests get a Guide arrow.</p></div>
     <button type="button" class="btn pri aigo" title="Open the set up window for the plug-in and Complete Companion">Get the plug-in / Companion</button></article>
   </details>
 </section>
@@ -410,7 +427,7 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <div class="tosum"><b>By downloading you agree to the Terms of Use (version 0.1). In short:</b><ul><li>Forever Complete is an unofficial fan passion project. It is not made or endorsed by Blizzard Entertainment.</li><li>Everything is provided "as is", without any warranty. You use it at your own risk.</li><li>You choose what to install, import and run in your game, and you are responsible for your account and for following Blizzard's rules.</li><li>As far as the law allows, we are not liable for losses such as lost settings, data, game progress or account actions.</li><li>Only download from this site, check the published checksums, and report any security problem to us right away.</li><li>Anonymous route sharing is on by default and you can turn it off any time; see the <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>.</li><li>Features, availability and pricing may change over time; we'll tell you before anything you use starts costing money.</li></ul><a href="terms.html" target="_blank" rel="noopener">Read the full Terms of Use</a></div>
     <label class="tos"><input type="checkbox" class="tosck"> <span>I agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a> and <a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a>. <b>Required to download.</b></span></label>
     <div class="aiaddrow"><a class="btn pri tosgate" id="aiAdd" href="forever-complete.mcpb" download title="A small program that runs on the player's own PC and lets their AI read and change Forever Complete settings. The technical name is a local MCP server.">Add Forever Complete to Claude Desktop</a><span class="qhelp" role="button" tabindex="0" aria-label="What is the plug-in?">?<span class="qt" role="tooltip"><b>The plug-in</b>A small program that runs on the player's own PC and lets their AI read and change Forever Complete settings. The technical name is a local MCP server.</span></span></div>
-    <p class="sha" title="Check with Get-FileHash &quot;forever-complete.mcpb&quot; in PowerShell and compare."><b>SHA-256</b> forever-complete.mcpb (0.4.21): 1a54b75dcd8a17b61c1b8a9cdd3c120e34d3aa37cef54096aa8888d66df3f69d<br>Check with Get-FileHash "forever-complete.mcpb" in PowerShell.</p>
+    <p class="sha" title="Check with Get-FileHash &quot;forever-complete.mcpb&quot; in PowerShell and compare."><b>SHA-256</b> forever-complete.mcpb (0.4.23): 444104c7fb736db21318297f3a5db5f95ad21ca9e8a9fb31b010e9347ed54986<br>Check with Get-FileHash "forever-complete.mcpb" in PowerShell.</p>
     <p class="aiwho">Uses your own AI app and counts toward your AI plan's usage. Forever Complete doesn't pay for or see your AI account. Nothing changes without your OK; your settings stay on your PC.</p>
     <p class="aiwho">Using Complete Companion? <button type="button" class="lnk" data-fc="forevercomplete://setup">Open its auto set up</button> or <button type="button" class="lnk" data-fc="forevercomplete://connect-ai">go straight to Connect your AI</button>.</p>
     <div class="reptip" id="aiMiss" hidden><b>Don't have Companion yet?</b> It didn't open, so it's probably not installed. Get it with <b>Download Complete Companion</b> below, then try again.</div>
@@ -422,20 +439,20 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <li><b>3</b><span><strong>"Reset to how it was"</strong>One click puts back your exact add-on setup from before.</span></li>
   </ol>
   <div class="aiadd" id="fcDl">
-    <div class="aiaddrow"><a class="btn pri tosgate" id="fcGet" href="complete-companion.zip" download="Complete Companion 0.5.23.zip" title="Complete Companion 0.5.23 for Windows (beta). Needs Node.js LTS.">Download Complete Companion</a></div>
-    <p class="sha" title="Check with Get-FileHash &quot;Complete Companion 0.5.23.zip&quot; in PowerShell and compare."><b>SHA-256</b> Complete Companion 0.5.23.zip: ad373ebeb8f9799c07cf5cdb7d7c8abc9f7c563491d31a65c878ecb75d90ca43<br>Check with Get-FileHash "Complete Companion 0.5.23.zip" in PowerShell.</p>
+    <div class="aiaddrow"><a class="btn pri tosgate" id="fcGet" href="complete-companion.zip" download="Complete Companion 0.5.29.zip" title="Complete Companion 0.5.29 for Windows (beta). Needs Node.js LTS.">Download Complete Companion</a></div>
+    <p class="sha" title="Check with Get-FileHash &quot;Complete Companion 0.5.29.zip&quot; in PowerShell and compare."><b>SHA-256</b> Complete Companion 0.5.29.zip: 87ea31ff76dc933fcef7396473036e35aa6069a896762662b0572318767f6c35<br>Check with Get-FileHash "Complete Companion 0.5.29.zip" in PowerShell.</p>
     <p class="aiwho" style="margin:6px 0 2px"><b>Install (Windows):</b></p>
     <ol class="fcsteps"><li>Complete Companion needs <a href="https://nodejs.org" target="_blank" rel="noopener" style="color:var(--gold2)">Node.js</a>. If you don't have it, install the <span class="fck">LTS</span> version first.</li><li>Right-click the downloaded zip and choose <span class="fck">Extract All</span>, then <span class="fck">Extract</span>.</li><li>Open the extracted folder and double-click <span class="fck">Install Complete Companion.cmd</span>. If Windows shows "Windows protected your PC", click <span class="fck">More info</span>, then <span class="fck">Run anyway</span>.</li><li>When the installer finishes, Complete Companion opens. It adds a shortcut to your Desktop and Start menu. No admin rights needed.</li></ol>
     <p class="aiwho" style="margin:8px 0 2px"><b>If you have a developer token:</b></p>
     <ol class="fcsteps"><li>In Complete Companion, find the <span class="fck">Complete AI</span> panel on the right.</li><li>Click the <span class="fck">Developer token</span> box, paste your token and click <span class="fck">Save</span>.</li><li>Ask anything about WoW Forever in the chat box at the bottom.</li></ol>
     <p class="aiwho">Developer tokens can have an end date and a daily question limit.</p>
     <p class="aiwho" style="margin:8px 0 2px"><b>If you don't have a developer token:</b></p>
-    <p class="aiwho">Complete Companion still works. It reads your character and Guide progress, and answers built-in questions such as "Where is Hogger?", key binds and options with a code you paste in game using <span class="fck">/fcimport</span>. Complete AI (open questions answered by AI) needs a developer token for now.</p>
-    <p class="aiwho"><b>Updating Companion:</b> Companion doesn't update itself yet. To get a new version, download it here and install it the same way as above.</p>
-    <p class="aiwho"><b>Auto-update add-ons:</b> keeps your Forever Complete add-ons up to date, signed updates only, with one-click roll back. On by default; one switch turns it off.</p>
-    <p class="aiwho"><b>Problem reports:</b> send what you reported in game with <span class="fck">/fcreport</span> to us by email, with names taken out. You see every word before it goes.</p>
-    <p class="aiwho"><b>Not for you? Put it back the way you had it.</b> The first time Complete Companion runs, it keeps a copy of your add-on setup on your PC: which add-ons are on, their settings, your key binds, macros and layout. If you decide it's not for you, tell Blue Berry "this isn't for me", or click <b>Not for me — put it back the way I had it</b>. With World of Warcraft closed, Companion shows you exactly what will change, makes a safety copy, and puts everything back. Changed your mind? <b>Undo reset</b> brings it all back. Your account, Battle.net and the launcher are never touched.</p>
-    <p class="aiwho"><b>Add-ons not showing up?</b> Open <b>Check my install</b> in Companion: it finds and fixes the usual setup mistakes. It only changes something when you click a fix.</p>
+    <p class="aiwho">Complete Companion works without one. It reads your character and Guide progress and answers built-in questions ("Where is Hogger?", key binds, option codes for <i>/fcimport</i>). Complete AI (open questions) needs a developer token for now.</p>
+    <p class="aiwho"><b>Updating Companion:</b> download the new version and install it the same way. Companion doesn't update itself yet.</p>
+    <p class="aiwho"><b>Auto-update add-ons:</b> signed updates only, one-click roll back. On by default; one switch turns it off.</p>
+    <p class="aiwho"><b>Problem reports:</b> sends your <span class="fck">/fcreport</span> reports by email, names removed. You see every word first.</p>
+    <p class="aiwho"><b>Not for you? Put it back.</b> On first run, Companion saves your add-on setup on your PC: enabled add-ons, settings, key binds, macros and layout. Tell Blue Berry "this isn't for me" or click <b>Not for me — put it back the way I had it</b>. With WoW closed, Companion previews the changes, makes a safety copy and restores everything. <b>Undo reset</b> reverses it. Your account, Battle.net and the launcher are never touched.</p>
+    <p class="aiwho"><b>Add-ons not showing up?</b> Open <b>Check my install</b> in Companion. It finds the usual setup mistakes and fixes them only when you click.</p>
     <p class="aiwho">The same Terms of Use tick above turns this download on. To uninstall, run <i>Uninstall Complete Companion.cmd</i> in %LOCALAPPDATA%\ForeverComplete\companion.</p>
   </div>
   <div class="reptip"><b>For the best results, try Forever Complete on its own (recommended).</b><br>Auto set up uses the Forever Complete layout: Organizer stacked, chat lower-left. Want to keep your current look instead? Rebuilding your display from a screenshot is coming later.</div>
@@ -452,14 +469,14 @@ h1,h2,h3{font-family:Cinzel,Georgia,serif;font-weight:700;color:var(--gold2);mar
     <li><b>4</b><span>Start a chat in Claude Desktop and ask, for example, "What should I do next on my paladin?"</span></li>
   </ol><p class="aiwho"><b>Using Complete Companion instead?</b> Go to <button type="button" class="lnk" data-fc="forevercomplete://connect-ai">Settings → Connect your AI</button>, turn on <i>Let my AI read my Forever Complete data</i>, click <strong>I understand</strong> on the one-time notice, then <strong>Add to Claude Desktop</strong>.</p>
   <p class="aiwho"><b>Claude app with "Upload a plugin"?</b> <a class="btn tosgate" href="forever-complete-plugin.zip" download title="The same plug-in packaged for Claude's Plugins screen. Your PC needs Node.js installed.">Download the plug-in .zip</a> Then in Claude go to Plugins → <strong>Upload a plugin</strong> and pick the file. Needs Node.js installed.</p>
-  <p class="sha" title="Check with Get-FileHash &quot;forever-complete-plugin.zip&quot; in PowerShell and compare."><b>SHA-256</b> forever-complete-plugin.zip (0.4.21): 07aff590d88b612671bdafdc603f76096eb30592a2af82e3cef89cd139108964<br>Check with Get-FileHash "forever-complete-plugin.zip" in PowerShell.</p>
+  <p class="sha" title="Check with Get-FileHash &quot;forever-complete-plugin.zip&quot; in PowerShell and compare."><b>SHA-256</b> forever-complete-plugin.zip (0.4.23): 34be1c493db2613ef28d7d68fdcb82cd3263172344d9827ab0e9349afef5a740<br>Check with Get-FileHash "forever-complete-plugin.zip" in PowerShell.</p>
   <p class="aiwho">Claude Code, VS Code, Cursor, LM Studio, Gemini CLI and other MCP apps: in Companion's <strong>Connect your AI</strong>, click <strong>Copy</strong> under your app and paste it into that app's MCP settings. These apps need Node.js installed.</p></details>
   <details class="aisteps" id="dlSec"><summary>Security: check your download</summary>
     <p class="aiwho">Only download Forever Complete from this site or Complete Companion's updater. To check a file is exactly what we released, compare its SHA-256 checksum (in Windows PowerShell: <i>Get-FileHash</i> followed by the file name). Code signatures will be added when available. Found a security problem? Email <a href="mailto:contact@wowforevercompletebuilder.com?subject=Security%20report" style="color:var(--gold2)">contact@wowforevercompletebuilder.com</a> with "Security" in the subject. See <a href="terms.html#security" target="_blank" rel="noopener" style="color:var(--gold2)">Updates and security</a>.</p>
-    <p class="aiwho" style="font:12px/1.5 Consolas,monospace;word-break:break-all"><b>Complete Companion 0.5.23</b><br>Complete Companion 0.5.23.zip<br>ad373ebeb8f9799c07cf5cdb7d7c8abc9f7c563491d31a65c878ecb75d90ca43<br><b>Plug-in 0.4.21</b><br>forever-complete.mcpb<br>1a54b75dcd8a17b61c1b8a9cdd3c120e34d3aa37cef54096aa8888d66df3f69d<br>forever-complete-plugin.zip<br>07aff590d88b612671bdafdc603f76096eb30592a2af82e3cef89cd139108964</p>
+    <p class="aiwho" style="font:12px/1.5 Consolas,monospace;word-break:break-all"><b>Complete Companion 0.5.29</b><br>Complete Companion 0.5.29.zip<br>87ea31ff76dc933fcef7396473036e35aa6069a896762662b0572318767f6c35<br><b>Plug-in 0.4.23</b><br>forever-complete.mcpb<br>444104c7fb736db21318297f3a5db5f95ad21ca9e8a9fb31b010e9347ed54986<br>forever-complete-plugin.zip<br>34be1c493db2613ef28d7d68fdcb82cd3263172344d9827ab0e9349afef5a740</p>
   </details>
   <p class="aiwho">Follow along on YouTube: <a href="https://www.youtube.com/@ForeverCompleteCompanion" target="_blank" rel="noopener" style="color:var(--gold2)">Forever Complete</a></p>
-  <div class="acts"><a class="btn tosgate" id="aiGet" href="complete-companion.zip" download="Complete Companion 0.5.23.zip" title="Complete Companion 0.5.23 for Windows (beta). Needs Node.js LTS.">Download Complete Companion</a><button class="btn" value="close">Close</button></div>
+  <div class="acts"><a class="btn tosgate" id="aiGet" href="complete-companion.zip" download="Complete Companion 0.5.29.zip" title="Complete Companion 0.5.29 for Windows (beta). Needs Node.js LTS.">Download Complete Companion</a><button class="btn" value="close">Close</button></div>
 </form></dialog>
 <dialog class="repdlg aidlg" id="hotDlg" aria-labelledby="hotT"><form method="dialog">
   <h2 id="hotT">Our Exclusive Hotbar</h2>
@@ -2595,7 +2612,7 @@ $('goCopy').addEventListener('click',async()=>{const t=$('goCmd').textContent;le
   $('goCopy').textContent=ok?'Copied!':'Select and copy';if(ok)toast('Copied. Paste it in your game chat.')});
 $('goDlg').addEventListener('click',e=>{if(e.target===$('goDlg'))$('goDlg').close()});
 $('anaBtn').addEventListener('click',openAna);
-// Key feature cards: Guide opens Build analysis; Exclusive Hotbar opens its "what it does" window (Companion and Organizer open the set up window).
+// Key feature cards: Guide opens Build analysis; Complete Hotbar opens its "what it does" window (Companion and Organizer open the set up window).
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-feat]');if(!b)return;const k=b.dataset.feat;
   if(k==='guide')openAna();
   else if(k==='hotbar'){const d=$('hotDlg');if(d&&!d.open)d.showModal()}});
