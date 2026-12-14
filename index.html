@@ -48,6 +48,24 @@ body.addon-only .hpick>:not(.himp):not(#repOpen),body.addon-only #gameGoTop,
 body.addon-only main>.toprow,body.addon-only main>.brib,body.addon-only #rotBox,body.addon-only #macBox,body.addon-only main>.talpane,
 body.addon-only #sheet,body.addon-only #bsheet,body.addon-only #goDlg{display:none!important}
 body.addon-only .hpick{align-items:center}
+/* 12-14 clean-up: no hero wording, compact one-line banner */
+body.addon-only .aiheroL .aiherot{display:none!important}
+body.addon-only .aiset .aihero{grid-template-columns:minmax(0,1fr)!important;justify-items:center;gap:10px}
+body.addon-only .aihero .aivid{order:1;width:100%;justify-items:center}
+body.addon-only .aihero .aividf{width:min(100%,560px)}
+body.addon-only .aiheroL{order:2;justify-items:center}
+body.addon-only .aiheroL .aiherob{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 12px}
+@media (min-width:900px){
+ body.addon-only header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:10px;padding-bottom:10px}
+ body.addon-only header.top .row1{justify-content:flex-start;text-align:left;margin:0}
+ body.addon-only header.top .hpick{display:flex;flex-wrap:nowrap;align-items:center;justify-content:flex-end;gap:10px;margin:0;padding:0}
+ body.addon-only .himp{margin:0}
+ body.addon-only .himpr,body.addon-only .gsw{display:flex;flex-direction:row;align-items:center;gap:10px}
+ body.addon-only .gsb{width:44px;height:44px}
+ body.addon-only header.top .hpick>*{flex:none}
+ body.addon-only #repOpen{white-space:nowrap;margin:0}
+ body.addon-only #repOpen small{display:block}
+}
 /* 12-14 tidy: hero beside video, even grid, feature lists */
 .aiset .aihero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:14px 22px;align-items:center}
 .aiheroL{display:grid;gap:10px;justify-items:start;min-width:0}
@@ -438,8 +456,8 @@ body.addon-only .hpick{align-items:center}
       <p class="aitagline">20+ years of playing WoW, turned into one all-in-one Companion.</p></div>
     <div class="aiherob"><button type="button" class="btn pri" id="aiSetOpen" title="Complete Companion installs and manages the Forever Complete add-ons, and works with the AI you already use. Already have AI? (Claude and others that support plug-ins) Open the set up window: add the plug-in to your AI, or open Complete Companion">Set up Companion</button>
       <span class="aitags"><span class="aitag now" title="Plug-in: works with an AI you already have; a standalone AI of our own is coming soon. Companion app: Windows desktop app, beta, needs Node.js LTS. Features, availability and pricing may change; we'll tell you before anything you use starts costing money.">Available now: plug-in · Companion app (beta)</span></span></div></div>
-    <div class="aivid"><div class="aividf"><iframe src="https://www.youtube-nocookie.com/embed/JmlTftSNaWM?rel=0" title="Complete Companion WoW Forever (YouTube)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
-    <p class="aividc">Watch: Complete Companion in 19 seconds. <a href="https://www.youtube.com/watch?v=JmlTftSNaWM" target="_blank" rel="noopener">Open on YouTube</a></p></div>
+    <div class="aivid"><div class="aividf"><iframe src="https://www.youtube-nocookie.com/embed/AD3Ap7zh5Fg?rel=0" title="Forever Complete video (YouTube)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    <p class="aividc">Watch: Forever Complete in 35 seconds. <a href="https://www.youtube.com/watch?v=AD3Ap7zh5Fg" target="_blank" rel="noopener">Open on YouTube</a></p></div>
   </div>
   
   <div class="feats" aria-label="Key features">
@@ -1340,7 +1358,7 @@ function drawDef(s){const box=$('defBox');if(!box)return;const t=TARGETS[dpsTarg
    </dl>`}
 $('dpsBox').addEventListener('click',e=>{const b=e.target.closest('.dt');if(!b)return;const on=b.classList.contains('open');b.classList.toggle('open',!on);b.classList.toggle('shut',on)});
 $('dpsBox').addEventListener('mouseleave',e=>{const b=$('dpsBox').querySelector('.dt');if(b)b.classList.remove('shut')},true);
-const FCBVID='https://youtu.be/JmlTftSNaWM',FCBVIDLEN='19-second';function setOS(os){try{localStorage.setItem('fcbOS',os)}catch(x){}document.querySelectorAll('.qos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));document.querySelectorAll('.qwin').forEach(x=>x.hidden=os!=='win');document.querySelectorAll('.qmac').forEach(x=>x.hidden=os!=='mac');document.querySelectorAll('.gpathx').forEach(x=>x.hidden=x.dataset.os!==os);const v=document.getElementById('addonVid');if(v)v.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Watch the video</a>':'Watch the video (coming soon)';document.querySelectorAll('.qvid').forEach(x=>{x.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Follow along with this '+(FCBVIDLEN?FCBVIDLEN+' ':'')+'video</a>':'Follow along with this video (coming soon)'})}
+const FCBVID='https://youtu.be/AD3Ap7zh5Fg',FCBVIDLEN='35-second';function setOS(os){try{localStorage.setItem('fcbOS',os)}catch(x){}document.querySelectorAll('.qos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));document.querySelectorAll('.qwin').forEach(x=>x.hidden=os!=='win');document.querySelectorAll('.qmac').forEach(x=>x.hidden=os!=='mac');document.querySelectorAll('.gpathx').forEach(x=>x.hidden=x.dataset.os!==os);const v=document.getElementById('addonVid');if(v)v.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Watch the video</a>':'Watch the video (coming soon)';document.querySelectorAll('.qvid').forEach(x=>{x.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Follow along with this '+(FCBVIDLEN?FCBVIDLEN+' ':'')+'video</a>':'Follow along with this video (coming soon)'})}
 function myOS(){let s='';try{s=localStorage.getItem('fcbOS')||''}catch(x){}return s||(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'mac':'win')}
 document.addEventListener('click',e=>{const b=e.target.closest('.qos button');if(b){e.preventDefault();setOS(b.dataset.os)}});
 setOS(myOS());
