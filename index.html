@@ -48,6 +48,21 @@ body.addon-only .hpick>:not(.himp):not(#repOpen),body.addon-only #gameGoTop,
 body.addon-only main>.toprow,body.addon-only main>.brib,body.addon-only #rotBox,body.addon-only #macBox,body.addon-only main>.talpane,
 body.addon-only #sheet,body.addon-only #bsheet,body.addon-only #goDlg{display:none!important}
 body.addon-only .hpick{align-items:center}
+/* 12-14 tidy: hero beside video, even grid, feature lists */
+.aiset .aihero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,460px);gap:14px 22px;align-items:center}
+.aiheroL{display:grid;gap:10px;justify-items:start;min-width:0}
+.aiheroL .aiherob{justify-items:start}
+.aihero .aivid{margin:0}
+.aihero .aividf{width:100%}
+.feats{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.feat h3,.newcard h4{font:700 16px/1.2 Cinzel,Georgia,serif!important;color:#f3cf6a}
+.featl{list-style:none;margin:2px 0 8px;padding:0;display:grid;gap:4px;width:100%}
+.featl li{position:relative;padding-left:16px;font-size:13px;line-height:1.35;color:#dfe4ee}
+.featl li::before{content:'';position:absolute;left:2px;top:.5em;width:6px;height:6px;border-radius:50%;background:#f3cf6a;box-shadow:0 0 6px #f3cf6a88}
+.newrow{align-items:stretch}
+.newcard>div{min-width:0}
+@media (max-width:1099px){.feats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media (max-width:760px){.aiset .aihero{grid-template-columns:minmax(0,1fr)}.aiheroL{justify-items:center;text-align:center}.aiheroL .aiherob{justify-items:center}.feats{grid-template-columns:minmax(0,1fr)!important}}
 .updl{margin:10px 0;display:grid;gap:6px}
 .updr{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid #f3cf6a66;border-radius:10px;background:#13203a}
 .updk{flex:1;min-width:0;font:700 14px/1.3 "Source Sans 3",sans-serif;color:var(--ink)}
@@ -416,49 +431,57 @@ body.addon-only .hpick{align-items:center}
 .aisteps li strong{display:inline;font-size:inherit}.aisteps ol{margin-top:10px}.aisteps p{margin-top:8px}
 </style>
 <section class="card aiset" aria-label="Set up with your own AI">
-  <div class="aihero">
+  <div class="aihero"><div class="aiheroL">
     <div class="aiherot"><span class="aikick">Complete Companion</span>
       <h2>The Forever Complete add-ons. Companion sets them up in your game.</h2>
       <p class="ailast">The last add-on you ever download.</p>
       <p class="aitagline">20+ years of playing WoW, turned into one all-in-one Companion.</p></div>
     <div class="aiherob"><button type="button" class="btn pri" id="aiSetOpen" title="Complete Companion installs and manages the Forever Complete add-ons, and works with the AI you already use. Already have AI? (Claude and others that support plug-ins) Open the set up window: add the plug-in to your AI, or open Complete Companion">Set up Companion</button>
-      <span class="aitags"><span class="aitag now" title="Works with an AI you already have; a standalone AI of our own is coming soon. Features, availability and pricing may change; we'll tell you before anything you use starts costing money.">Plug-in for your AI: available now</span><span class="aitag now" title="Windows desktop app, beta. Needs Node.js LTS.">Companion app: available now (beta)</span></span></div>
-  </div>
-  <div class="aivid"><div class="aividf"><iframe src="https://www.youtube-nocookie.com/embed/JmlTftSNaWM?rel=0" title="Complete Companion WoW Forever (YouTube)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+      <span class="aitags"><span class="aitag now" title="Plug-in: works with an AI you already have; a standalone AI of our own is coming soon. Companion app: Windows desktop app, beta, needs Node.js LTS. Features, availability and pricing may change; we'll tell you before anything you use starts costing money.">Available now: plug-in · Companion app (beta)</span></span></div></div>
+    <div class="aivid"><div class="aividf"><iframe src="https://www.youtube-nocookie.com/embed/JmlTftSNaWM?rel=0" title="Complete Companion WoW Forever (YouTube)" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
     <p class="aividc">Watch: Complete Companion in 19 seconds. <a href="https://www.youtube.com/watch?v=JmlTftSNaWM" target="_blank" rel="noopener">Open on YouTube</a></p></div>
+  </div>
+  
   <div class="feats" aria-label="Key features">
-    <article class="feat star"><h3><span class="featn">1</span>Companion <span class="aitag now" title="The plug-in for your AI and the Companion app (beta) both work now">App available now (beta)</span></h3>
+    <article class="feat star"><h3><span class="featn">1</span>Complete Companion <span class="aitag now" title="The plug-in for your AI and the Companion app (beta) both work now">App available now (beta)</span></h3>
       <button type="button" class="featimg" data-feat="companion" title="Open the Companion set up window"><img src="feat-companion.jpg" alt="Complete Companion answering a question asked in game" loading="lazy" width="560" height="351"></button>
       <div class="feattx">
       <p>Ask anything while you play. Your AI answers in game. Nothing changes until you click.</p>
+      <ul class="featl"><li>Installs and updates the add-ons</li><li>Roll back any add-on in one click</li><li>Check my install: finds setup mistakes</li><li>Macro builder: drag spells, pick ranks</li><li>Directions to any city or zone</li></ul>
       <button type="button" class="featgo" data-feat="companion" title="Open the Companion set up window">Set up Companion →</button></div></article>
-    <article class="feat"><h3><span class="featn">2</span>Guide</h3>
+    <article class="feat"><h3><span class="featn">2</span>Complete Guide</h3>
       <button type="button" class="featimg" data-feat="guide" title="Complete Guide comes with Companion: open the set up window"><img src="feat-guide.jpg" alt="The Complete Guide arrow pointing to the next target, Frostmane Troll Whelp, 55 m away" loading="lazy" width="640" height="300"></button>
       <div class="feattx">
       <p>Arrow to your next quest, profession trainer or materials, with distance.</p>
+      <ul class="featl"><li>Modes: Questing, Dungeon, Professions, Gathering</li><li>Finds the nearest trainer, vendor or NPC</li><li>Gold star over turn-in NPCs</li><li>Hunt an item with /fcgo</li></ul>
       <button type="button" class="featgo" data-feat="guide" title="Complete Guide comes with Companion: open the set up window">Get it with Companion →</button></div></article>
     <article class="feat"><h3><span class="featn">3</span>Complete Hotbar <span class="aitag new" title="In Complete UI now">New</span></h3>
       <button type="button" class="featimg" data-feat="hotbar" title="See what the Complete Hotbar does"><span class="hotbar" role="img" aria-label="Complete Hotbar: Prep, Camp, PvE and PvP swap, Map, Immersive mode, Share all, Gear sets"><span class="hbrow"><span class="hbs" title="Prep"><img src="icons/spell/spell_holy_wordfortitude.jpg" width="48" height="48" alt="Prep" loading="lazy"><i>1</i></span><span class="hbs" title="Camp"><img src="icons/spell/spell_fire_fire.jpg" width="48" height="48" alt="Camp" loading="lazy"><i>2</i></span><span class="hbs" title="PvE ⇄ PvP"><img src="icons/spell/inv_sword_27.jpg" width="48" height="48" alt="PvE ⇄ PvP" loading="lazy"><i>3</i></span><span class="hbs" title="Map"><img src="icons/spell/spell_frost_wizardmark.jpg" width="48" height="48" alt="Map" loading="lazy"><i>Q</i></span><span class="hbs" title="Immersive"><img src="icons/spell/spell_nature_invisibilty.jpg" width="48" height="48" alt="Immersive" loading="lazy"><i>E</i></span><span class="hbs" title="Share all"><img src="icons/spell/inv_scroll_07.jpg" width="48" height="48" alt="Share all" loading="lazy"><i>R</i></span><span class="hbs" title="Gear sets"><img src="icons/spell/inv_shield_05.jpg" width="48" height="48" alt="Gear sets" loading="lazy"><i>F</i></span></span><span class="hbcap">Prep · Camp · PvE ⇄ PvP · Map · Gear sets</span></span></button>
       <div class="feattx">
       <p>One click to buff up, camp, or swap your whole PvE ⇄ PvP layout and gear. Every button takes a key.</p>
+      <ul class="featl"><li>Prep: casts your next missing buff</li><li>Camp: eat and drink in one click</li><li>PvE ⇄ PvP: layout and gear swap</li><li>Forage, Map, Aggro Ring and Immersive tiles</li><li>Auction, Bank, Mail and Cheetah tiles</li></ul>
       <button type="button" class="featgo" data-feat="hotbar" title="See everything the Complete Hotbar does">See what it does →</button></div></article>
     <article class="feat"><h3><span class="featn">4</span>Organizer</h3>
       <button type="button" class="featimg" data-feat="workstation" title="Open the set up window: Organizer comes with Complete UI"><img class="fit" src="feat-workstation.jpg" alt="Complete Organizer in game, holding Complete Bag, Complete Guide, Game Menu and Complete Chat" loading="lazy" width="954" height="405"></button>
       <div class="feattx">
       <p>One dock for your displays. Changes with World, City, Fight, Dungeon, Raid and PvP.</p>
+      <ul class="featl"><li>Holds Bag, Guide, Chat and Game Menu</li><li>One tab per place: World to PvP</li><li>Fold it away; the Hotbar follows</li><li>Notepad tile opens Complete Notes</li></ul>
       <button type="button" class="featgo" data-feat="workstation" title="Organizer comes with Complete UI: open the set up window">Get it with Companion →</button></div></article>
   </div>
   <div class="newrow" aria-label="New this week">
     <article class="newcard"><img class="gi" src="icons/spell/spell_fire_sealoffire.jpg" width="48" height="48" alt="" loading="lazy">
-      <div><h4>Aggro Ring <span class="aitag soon" title="In the next Complete UI release">Coming soon</span></h4>
-      <p>Warns before a mob pulls. Ring around you or the mobs. Gold 5 yd out, red in range. Hidden otherwise. Toggle on the Complete Hotbar.</p></div></article>
+      <div><h4>Aggro Ring <span class="aitag now" title="In Complete UI now, in beta">New (beta)</span></h4>
+      <p>Warns before a mob pulls.</p>
+      <ul class="featl"><li>Ring around you or around the mobs</li><li>Gold when near, red in range</li><li>Hidden until you get close</li><li>Toggle on the Complete Hotbar</li></ul></div></article>
     <article class="newcard"><img class="gi" src="icons/spell/inv_shield_04.jpg" width="48" height="48" alt="" loading="lazy">
       <div><h4>Standard layout <span class="aitag new">New</span></h4>
-      <p>Recommended while learning. Switch any time.</p></div></article>
+      <p>Recommended while learning.</p>
+      <ul class="featl"><li>The default layout for every character</li><li>Used when you skip or reset</li><li>Works with any theme</li><li>Switch layouts any time</li></ul></div></article>
     <article class="newcard"><img class="gi" src="icons/spell/ability_hunter_quickshot.jpg" width="48" height="48" alt="" loading="lazy">
       <div><h4>Complete Bar</h4>
       <p class="nctag">One bar to rule them all.</p>
-      <p>Shows your cast, gathering, crafting, shot or swing, one at a time. Replaces the game's cast bar and swing timer.</p></div></article>
+      <p>Shows your cast, gathering, crafting, shot or swing, one at a time. Replaces the game's cast bar and swing timer.</p>
+      <ul class="featl"><li>Potion, bandage and Healthstone row in combat</li><li>Paladin seal timer above the bar</li><li>Find and action row underneath</li></ul></div></article>
   </div>  <details class="aimore"><summary title="Show or hide more Forever Complete features">Also included</summary>
   <div class="aicards" aria-label="Turn prompts into a custom UI">
     <article class="aicard"><img class="gi" src="icons/spell/ability_eyeoftheowl.jpg" width="48" height="48" alt="" loading="lazy">
