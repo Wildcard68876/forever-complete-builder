@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "Forever Complete Builder",
-  "short_name": "Complete Builder",
+  "name": "Forever Complete",
+  "short_name": "Forever Complete",
   "description": "Plan WoW Forever characters: talents, gear with suffixes and enchants, buffs, consumables and full stats. Fan-made tool, not affiliated with Blizzard Entertainment.",
   "start_url": "/",
   "scope": "/",

@@ -3,14 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Forever Complete Builder</title>
+<title>Forever Complete</title>
+<meta property="og:title" content="Forever Complete">
 <meta name="description" content="Plan WoW Forever characters: talents, gear with suffixes and enchants, buffs, consumables and full stats.">
 <meta name="theme-color" content="#0b1322">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="favicon-48.png" type="image/png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Complete Builder">
+<meta name="apple-mobile-web-app-title" content="Forever Complete">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -116,7 +117,7 @@ body.addon-only .hpick{align-items:center}
 </style>
 <header class="top">
   <div class="row1">
-    <div><h1>Forever Complete Builder</h1><div class="sub">Game More, Design Less</div></div>
+    <div><h1>Forever Complete</h1><div class="sub">Game More, Design Less</div></div>
   </div>
   <nav class="classes" id="classes" aria-label="Class" hidden></nav>
   <div class="hpick">
@@ -1316,7 +1317,7 @@ function drawDef(s){const box=$('defBox');if(!box)return;const t=TARGETS[dpsTarg
    </dl>`}
 $('dpsBox').addEventListener('click',e=>{const b=e.target.closest('.dt');if(!b)return;const on=b.classList.contains('open');b.classList.toggle('open',!on);b.classList.toggle('shut',on)});
 $('dpsBox').addEventListener('mouseleave',e=>{const b=$('dpsBox').querySelector('.dt');if(b)b.classList.remove('shut')},true);
-const FCBVID='https://youtu.be/EjSb0MOYUBM',FCBVIDLEN='1-minute';function setOS(os){try{localStorage.setItem('fcbOS',os)}catch(x){}document.querySelectorAll('.qos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));document.querySelectorAll('.qwin').forEach(x=>x.hidden=os!=='win');document.querySelectorAll('.qmac').forEach(x=>x.hidden=os!=='mac');document.querySelectorAll('.gpathx').forEach(x=>x.hidden=x.dataset.os!==os);const v=document.getElementById('addonVid');if(v)v.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Watch the video</a>':'Watch the video (coming soon)';document.querySelectorAll('.qvid').forEach(x=>{x.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Follow along with this '+(FCBVIDLEN?FCBVIDLEN+' ':'')+'video</a>':'Follow along with this video (coming soon)'})}
+const FCBVID='https://youtu.be/JmlTftSNaWM',FCBVIDLEN='19-second';function setOS(os){try{localStorage.setItem('fcbOS',os)}catch(x){}document.querySelectorAll('.qos button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.os===os)));document.querySelectorAll('.qwin').forEach(x=>x.hidden=os!=='win');document.querySelectorAll('.qmac').forEach(x=>x.hidden=os!=='mac');document.querySelectorAll('.gpathx').forEach(x=>x.hidden=x.dataset.os!==os);const v=document.getElementById('addonVid');if(v)v.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Watch the video</a>':'Watch the video (coming soon)';document.querySelectorAll('.qvid').forEach(x=>{x.innerHTML=FCBVID?'<a href="'+FCBVID+'" target="_blank" rel="noopener">Follow along with this '+(FCBVIDLEN?FCBVIDLEN+' ':'')+'video</a>':'Follow along with this video (coming soon)'})}
 function myOS(){let s='';try{s=localStorage.getItem('fcbOS')||''}catch(x){}return s||(/Mac|iPhone|iPad/.test(navigator.platform||navigator.userAgent)?'mac':'win')}
 document.addEventListener('click',e=>{const b=e.target.closest('.qos button');if(b){e.preventDefault();setOS(b.dataset.os)}});
 setOS(myOS());
