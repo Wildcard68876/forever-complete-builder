@@ -348,7 +348,7 @@
     {
       "folder": "ForeverCompleteUI",
       "title": "Complete UI",
-      "version": "0.9.1317",
+      "version": "0.9.1325",
       "interface": "16001",
       "folders": [
         "ForeverCompleteUI"
@@ -356,8 +356,8 @@
       "dependencies": [],
       "optionalDependencies": [],
       "license": "All Rights Reserved",
-      "sha256": "04c46ad221b85ddbf1b8fb0eb535b9fd675233784c1a2018465cbcf26f69e439",
-      "size": 1411758,
+      "sha256": "2a95110cf291d6487771a74389b33426dcb66aca7c5b5360cba64bb879aae5d9",
+      "size": 1414119,
       "url": "ForeverCompleteUI.zip"
     },
     {
