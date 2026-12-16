@@ -7,7 +7,7 @@
     {
       "folder": "ForeverCompleteBag",
       "title": "Complete Bag",
-      "version": "1.32.17",
+      "version": "1.33.4",
       "interface": "16001",
       "folders": [
         "ForeverCompleteBag"
@@ -18,8 +18,8 @@
         "ForeverCompleteGuide"
       ],
       "license": "All Rights Reserved",
-      "sha256": "01e21af95ce5e8b0c739c9af81fa4367d1236905e98d0ec22977ae8202a322b3",
-      "size": 325783,
+      "sha256": "402b9b36069952acd2e164ad919ad2e79e3bf704bfbad92d4cc732dcc0005f4b",
+      "size": 336238,
       "url": "ForeverCompleteBag.zip"
     },
     {
@@ -35,8 +35,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "c373d8e1e32235291ad482d4e0f48bb16b28db3de9af84647968e02255b20211",
-      "size": 191724,
+      "sha256": "54f6e08b84716b5d2bae74640584f344db4e80e579b1290c35c67b53cfc79dfe",
+      "size": 194947,
       "url": "ForeverCompleteBank.zip"
     },
     {
@@ -52,8 +52,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "611979db3719dc7a1bed4bc58eea30c21601e5f3d21e4b0d4e5b633da1ae049a",
-      "size": 255060,
+      "sha256": "44caedab50b1904028140599bdd16274b404131f694b8b29c90c45e0fc72ea71",
+      "size": 258283,
       "url": "ForeverCompleteCooldowns.zip"
     },
     {
@@ -69,8 +69,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "d960e9e0838331ba93b3e337d725fd0175fa589f528fa16903ebf83a92667e85",
-      "size": 171686,
+      "sha256": "6f8141a175a2d92a480d45ef7467c33b821a1d3669a98be8f1ed674af4ff1774",
+      "size": 174909,
       "url": "ForeverCompleteData.zip"
     },
     {
@@ -89,8 +89,8 @@
         "ForeverCompleteTips"
       ],
       "license": "GPL-3.0",
-      "sha256": "4d74ba99f3ad37bca453512d55147140e4d2df9211d4da369d09704c78ec5712",
-      "size": 241405,
+      "sha256": "56247ac75514698e99ea84ff6b0e7192e005a8adecaf64d9ae87598aac8f1279",
+      "size": 244628,
       "url": "ForeverCompleteDungeon.zip",
       "source": "ForeverCompleteDungeon.zip"
     },
@@ -108,14 +108,14 @@
         "ForeverCompleteUpgrade"
       ],
       "license": "All Rights Reserved",
-      "sha256": "19bd1d5b88ded1d3a7b469e4b9a4a51c6b007141722d4c14aa72b71284b05b2f",
-      "size": 193662,
+      "sha256": "e0542aa8d6b757761176e8af987c1259d3dc09961550d309be8542bb61f1af19",
+      "size": 196885,
       "url": "ForeverCompleteGear.zip"
     },
     {
       "folder": "ForeverCompleteGuide",
       "title": "Complete Guide",
-      "version": "0.12.388",
+      "version": "0.12.422",
       "interface": "16001",
       "folders": [
         "ForeverCompleteGuide"
@@ -126,8 +126,8 @@
         "ForeverCompleteTips"
       ],
       "license": "GPL-3.0",
-      "sha256": "de265e98076dad10e320f6080ee2a2fbd225671601e7f2666aa97d722a13d7c3",
-      "size": 1026286,
+      "sha256": "bd2ed330abd2687e39144f158f0177d16f54023cff519bd338d91b69a98f2ad9",
+      "size": 1048681,
       "url": "ForeverCompleteGuide.zip",
       "source": "ForeverCompleteGuide.zip"
     },
@@ -145,8 +145,8 @@
         "ForeverCompleteChecklist"
       ],
       "license": "All Rights Reserved",
-      "sha256": "f3b430f086f38850ca39cbea1e31af5a18ac517e3ca9ff3e9d370c7220fe93e9",
-      "size": 174470,
+      "sha256": "5c569a129ebee01928b5a51d8437fafab5123d49f2ce25be8efe88c40c72d779",
+      "size": 177693,
       "url": "ForeverCompleteHealer.zip"
     },
     {
@@ -169,7 +169,7 @@
     {
       "folder": "ForeverCompleteKeys",
       "title": "Complete Keybinds",
-      "version": "0.1.40",
+      "version": "0.1.46",
       "interface": "16001",
       "folders": [
         "ForeverCompleteKeys"
@@ -179,8 +179,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "2e3f815ee56ef5483d1f6556417d8283f5b57b1ce23f95f8013f6cd31feaa466",
-      "size": 207928,
+      "sha256": "aff5d1b2e6c528b96e33c6991ee09110fac89483d2c23396f1e6d14905bd1904",
+      "size": 220982,
       "url": "ForeverCompleteKeys.zip"
     },
     {
@@ -199,14 +199,14 @@
         "ForeverCompleteBank"
       ],
       "license": "All Rights Reserved",
-      "sha256": "a5df5e9c187765f60e23b005e043a1241e17bb8dce7fc8e12321f50b0c83c112",
-      "size": 208073,
+      "sha256": "721a63e939e505d607336e72c2d2e9881adf10f0a8d3d3172ed0c3548d35d18f",
+      "size": 211296,
       "url": "ForeverCompleteMail.zip"
     },
     {
       "folder": "ForeverCompleteMaps",
       "title": "Complete Map",
-      "version": "0.15.110",
+      "version": "0.15.114",
       "interface": "16001",
       "folders": [
         "ForeverCompleteMaps"
@@ -216,14 +216,14 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "8a1a80949a43499896a76bf8a7883a9abb01baaa77dbcbd4bed00766f05de867",
-      "size": 333470,
+      "sha256": "c456cd5c9413104d777cf23a01df8107aab75d973ee019bdc9761673a000df85",
+      "size": 339165,
       "url": "ForeverCompleteMaps.zip"
     },
     {
       "folder": "ForeverCompleteMeter",
       "title": "Complete Meter",
-      "version": "1.16.2",
+      "version": "1.17.2",
       "interface": "16001",
       "folders": [
         "ForeverCompleteMeter"
@@ -233,8 +233,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "eea30dfbe00df2a218ca1751f204b974af6332099e68a1edc693b1f1f401584c",
-      "size": 193182,
+      "sha256": "bc578321cadf2c1e9bdc29dd4e7bb84291dfb74626bf81343e12b2d3803cfc2d",
+      "size": 197938,
       "url": "ForeverCompleteMeter.zip"
     },
     {
@@ -252,8 +252,8 @@
         "ForeverCompleteGuide"
       ],
       "license": "All Rights Reserved",
-      "sha256": "d54e6e823914f8b2da8192c4d3fc718beb3801a66f4080991a66c4097c77121a",
-      "size": 183481,
+      "sha256": "f519be95600767f835f5339cb7d46c5fa2d961e6a14bd905ee063bcb28e65efa",
+      "size": 186704,
       "url": "ForeverCompleteNotes.zip"
     },
     {
@@ -270,8 +270,8 @@
         "ForeverCompleteChecklist"
       ],
       "license": "All Rights Reserved",
-      "sha256": "41ade5d07e66fd75a714e6bfba693fccb9619a40928dc61d43ed1dda7c2a02c4",
-      "size": 176266,
+      "sha256": "f21b407d0d979a4fbff2843f6842d82b12d9eac69a6e6d447c4e57cfe91fc0c1",
+      "size": 179489,
       "url": "ForeverCompletePets.zip"
     },
     {
@@ -288,8 +288,8 @@
         "ForeverCompleteGuide"
       ],
       "license": "All Rights Reserved",
-      "sha256": "2f4d964d342e0af247c203ad5545df9668d508a98be7d3f693906eda9d70d415",
-      "size": 217887,
+      "sha256": "733ec99d0712a8d454dafa38131309dfae583312a9ea83dfe8e3649bf3793325",
+      "size": 221110,
       "url": "ForeverCompleteProfessions.zip"
     },
     {
@@ -306,8 +306,8 @@
         "ForeverCompleteUpgrade"
       ],
       "license": "All Rights Reserved",
-      "sha256": "e1f84432e023dde2cb166604a6c357d35aa64a19f8e74e86a8f2e19e590beca4",
-      "size": 182042,
+      "sha256": "bb4d580f458b916361a546490429dfa52b3bcffba3949be04aa65ec157da4f85",
+      "size": 185265,
       "url": "ForeverCompleteRoll.zip"
     },
     {
@@ -323,8 +323,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "6ecc7f227f162b13a3989b802ed0ca26ae923766aa477932d3664a4bbbb413d0",
-      "size": 181312,
+      "sha256": "25dfdaaec6069df074ceae7d6b7df451cc33104a093fd0ae1cfbd777e396018a",
+      "size": 184535,
       "url": "ForeverCompleteTips.zip"
     },
     {
@@ -341,14 +341,14 @@
         "ForeverCompleteGuide"
       ],
       "license": "All Rights Reserved",
-      "sha256": "081185cd3f217271412886a72cfd73e90f8d3eb8df9521bbb5b1d196fe48c0d3",
-      "size": 224027,
+      "sha256": "2d2308be315761a6d62b9d888c70249b74eb03967b5daadeacd694877a61b7b9",
+      "size": 227250,
       "url": "ForeverCompleteTracker.zip"
     },
     {
       "folder": "ForeverCompleteUI",
       "title": "Complete UI",
-      "version": "0.9.1211",
+      "version": "0.9.1317",
       "interface": "16001",
       "folders": [
         "ForeverCompleteUI"
@@ -356,8 +356,8 @@
       "dependencies": [],
       "optionalDependencies": [],
       "license": "All Rights Reserved",
-      "sha256": "6ea6459169f10130091718acab146158ccbcd4e55a21f134d65c1bd4c5664c1a",
-      "size": 1329360,
+      "sha256": "04c46ad221b85ddbf1b8fb0eb535b9fd675233784c1a2018465cbcf26f69e439",
+      "size": 1411758,
       "url": "ForeverCompleteUI.zip"
     },
     {
@@ -373,8 +373,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "92606e34470f055f9580f42e4305c14bf75cb2bd87fb0b778d33e479724ac5b7",
-      "size": 179348,
+      "sha256": "c606f45f9fe4c3463c0e4cd36d194c0f00daccb0b2f402b805e78a031ca2e010",
+      "size": 182571,
       "url": "ForeverCompleteUpgrade.zip"
     }
   ]
