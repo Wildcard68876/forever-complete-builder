@@ -42,7 +42,7 @@
     {
       "folder": "ForeverCompleteCooldowns",
       "title": "Complete Cooldowns",
-      "version": "0.4.112",
+      "version": "0.4.113",
       "interface": "16001",
       "folders": [
         "ForeverCompleteCooldowns"
@@ -52,8 +52,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "44caedab50b1904028140599bdd16274b404131f694b8b29c90c45e0fc72ea71",
-      "size": 258283,
+      "sha256": "6532e6abd1915102f0fb7a247b49365327e9ee2c64b88680da7940582654dbd9",
+      "size": 258316,
       "url": "ForeverCompleteCooldowns.zip"
     },
     {
@@ -115,7 +115,7 @@
     {
       "folder": "ForeverCompleteGuide",
       "title": "Complete Guide",
-      "version": "0.12.443",
+      "version": "0.12.457",
       "interface": "16001",
       "folders": [
         "ForeverCompleteGuide"
@@ -126,8 +126,8 @@
         "ForeverCompleteTips"
       ],
       "license": "GPL-3.0",
-      "sha256": "8cc579ef492df5ca8549ae9131662c680f73e208689a6935fa3f5278819e5134",
-      "size": 1065782,
+      "sha256": "90b9380a34a361bc9941d3e46a6551bb27a92b2708769f087a81323ce5a0a7b5",
+      "size": 1076175,
       "url": "ForeverCompleteGuide.zip",
       "source": "ForeverCompleteGuide.zip"
     },
@@ -186,7 +186,7 @@
     {
       "folder": "ForeverCompleteMail",
       "title": "Complete Mail",
-      "version": "0.7.9",
+      "version": "0.7.11",
       "interface": "16001",
       "folders": [
         "ForeverCompleteMail"
@@ -199,14 +199,14 @@
         "ForeverCompleteBank"
       ],
       "license": "All Rights Reserved",
-      "sha256": "721a63e939e505d607336e72c2d2e9881adf10f0a8d3d3172ed0c3548d35d18f",
-      "size": 211296,
+      "sha256": "c0ed7e38d35c4c075f02f71a0a3db6b68d91be94dda4913bb123226465ca7a1f",
+      "size": 212102,
       "url": "ForeverCompleteMail.zip"
     },
     {
       "folder": "ForeverCompleteMaps",
       "title": "Complete Map",
-      "version": "0.15.114",
+      "version": "0.15.116",
       "interface": "16001",
       "folders": [
         "ForeverCompleteMaps"
@@ -216,8 +216,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "c456cd5c9413104d777cf23a01df8107aab75d973ee019bdc9761673a000df85",
-      "size": 339165,
+      "sha256": "70e12e91022839d8934605c8042ad25fd9da396d23691976187f891ed8095c2a",
+      "size": 339762,
       "url": "ForeverCompleteMaps.zip"
     },
     {
@@ -348,7 +348,7 @@
     {
       "folder": "ForeverCompleteUI",
       "title": "Complete UI",
-      "version": "0.9.1348",
+      "version": "0.9.1405",
       "interface": "16001",
       "folders": [
         "ForeverCompleteUI"
@@ -356,8 +356,8 @@
       "dependencies": [],
       "optionalDependencies": [],
       "license": "All Rights Reserved",
-      "sha256": "514a3863519c96ab88888aad569da15b15e5ecf2f4c091134760da4e53b06e51",
-      "size": 1429079,
+      "sha256": "beb32486f7c35401b17fd390aa84e4ff9fd04b034c211d7e8e1efa75f172033b",
+      "size": 1453061,
       "url": "ForeverCompleteUI.zip"
     },
     {
@@ -377,5 +377,11 @@
       "size": 182571,
       "url": "ForeverCompleteUpgrade.zip"
     }
-  ]
+  ],
+  "companion": {
+    "version": "0.5.61",
+    "url": "CompleteCompanion-0.5.61.zip",
+    "size": 707907,
+    "sha256": "de024099470b8ceb926f1715954746131e0af9a744e16d864785637327d64a9d"
+  }
 }
