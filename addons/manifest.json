@@ -7,7 +7,7 @@
     {
       "folder": "ForeverCompleteBag",
       "title": "Complete Bag",
-      "version": "1.33.4",
+      "version": "1.33.12",
       "interface": "16001",
       "folders": [
         "ForeverCompleteBag"
@@ -18,8 +18,8 @@
         "ForeverCompleteGuide"
       ],
       "license": "All Rights Reserved",
-      "sha256": "402b9b36069952acd2e164ad919ad2e79e3bf704bfbad92d4cc732dcc0005f4b",
-      "size": 336238,
+      "sha256": "66fac026801a21358896ed80de8be008645c5a915223a4f6eb0c7ddf3d7d3371",
+      "size": 338871,
       "url": "ForeverCompleteBag.zip"
     },
     {
@@ -115,7 +115,7 @@
     {
       "folder": "ForeverCompleteGuide",
       "title": "Complete Guide",
-      "version": "0.12.422",
+      "version": "0.12.443",
       "interface": "16001",
       "folders": [
         "ForeverCompleteGuide"
@@ -126,8 +126,8 @@
         "ForeverCompleteTips"
       ],
       "license": "GPL-3.0",
-      "sha256": "bd2ed330abd2687e39144f158f0177d16f54023cff519bd338d91b69a98f2ad9",
-      "size": 1048681,
+      "sha256": "8cc579ef492df5ca8549ae9131662c680f73e208689a6935fa3f5278819e5134",
+      "size": 1065782,
       "url": "ForeverCompleteGuide.zip",
       "source": "ForeverCompleteGuide.zip"
     },
@@ -348,7 +348,7 @@
     {
       "folder": "ForeverCompleteUI",
       "title": "Complete UI",
-      "version": "0.9.1325",
+      "version": "0.9.1348",
       "interface": "16001",
       "folders": [
         "ForeverCompleteUI"
@@ -356,8 +356,8 @@
       "dependencies": [],
       "optionalDependencies": [],
       "license": "All Rights Reserved",
-      "sha256": "2a95110cf291d6487771a74389b33426dcb66aca7c5b5360cba64bb879aae5d9",
-      "size": 1414119,
+      "sha256": "514a3863519c96ab88888aad569da15b15e5ecf2f4c091134760da4e53b06e51",
+      "size": 1429079,
       "url": "ForeverCompleteUI.zip"
     },
     {
