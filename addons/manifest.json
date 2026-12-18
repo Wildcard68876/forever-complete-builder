@@ -115,7 +115,7 @@
     {
       "folder": "ForeverCompleteGuide",
       "title": "Complete Guide",
-      "version": "0.12.457",
+      "version": "0.12.474",
       "interface": "16001",
       "folders": [
         "ForeverCompleteGuide"
@@ -126,8 +126,8 @@
         "ForeverCompleteTips"
       ],
       "license": "GPL-3.0",
-      "sha256": "90b9380a34a361bc9941d3e46a6551bb27a92b2708769f087a81323ce5a0a7b5",
-      "size": 1076175,
+      "sha256": "df344aceec0bcb633be5e0ce35e2a3cea8eb5643890c005c1db82c84479ddf7b",
+      "size": 1092874,
       "url": "ForeverCompleteGuide.zip",
       "source": "ForeverCompleteGuide.zip"
     },
@@ -206,7 +206,7 @@
     {
       "folder": "ForeverCompleteMaps",
       "title": "Complete Map",
-      "version": "0.15.116",
+      "version": "0.15.118",
       "interface": "16001",
       "folders": [
         "ForeverCompleteMaps"
@@ -216,14 +216,14 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "70e12e91022839d8934605c8042ad25fd9da396d23691976187f891ed8095c2a",
-      "size": 339762,
+      "sha256": "fdf100151747907ccd4a883c079cce5bbdd5909d5dd28c449a2b186ee6cdffc6",
+      "size": 341146,
       "url": "ForeverCompleteMaps.zip"
     },
     {
       "folder": "ForeverCompleteMeter",
       "title": "Complete Meter",
-      "version": "1.17.2",
+      "version": "1.18.4",
       "interface": "16001",
       "folders": [
         "ForeverCompleteMeter"
@@ -233,8 +233,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "bc578321cadf2c1e9bdc29dd4e7bb84291dfb74626bf81343e12b2d3803cfc2d",
-      "size": 197938,
+      "sha256": "dfb078d72634c184703cb682e5a49aa4f5af1fda68816cc1235028759334161b",
+      "size": 201246,
       "url": "ForeverCompleteMeter.zip"
     },
     {
@@ -330,7 +330,7 @@
     {
       "folder": "ForeverCompleteTracker",
       "title": "Complete Tracker",
-      "version": "1.19.10",
+      "version": "1.19.15",
       "interface": "16001",
       "folders": [
         "ForeverCompleteTracker"
@@ -341,14 +341,14 @@
         "ForeverCompleteGuide"
       ],
       "license": "All Rights Reserved",
-      "sha256": "2d2308be315761a6d62b9d888c70249b74eb03967b5daadeacd694877a61b7b9",
-      "size": 227250,
+      "sha256": "ad4250573796e2161e2e9d218e14e7abcd41c63231e378141554a8b63489126d",
+      "size": 231737,
       "url": "ForeverCompleteTracker.zip"
     },
     {
       "folder": "ForeverCompleteUI",
       "title": "Complete UI",
-      "version": "0.9.1405",
+      "version": "0.9.1421",
       "interface": "16001",
       "folders": [
         "ForeverCompleteUI"
@@ -356,8 +356,8 @@
       "dependencies": [],
       "optionalDependencies": [],
       "license": "All Rights Reserved",
-      "sha256": "beb32486f7c35401b17fd390aa84e4ff9fd04b034c211d7e8e1efa75f172033b",
-      "size": 1453061,
+      "sha256": "48c05b771a7f7acf05737c1466074a3e1480d0fa02a5a8d87f447d62c6ad1bb9",
+      "size": 1460160,
       "url": "ForeverCompleteUI.zip"
     },
     {
