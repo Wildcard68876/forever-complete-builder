@@ -59,7 +59,7 @@
     {
       "folder": "ForeverCompleteData",
       "title": "Complete Data",
-      "version": "0.1.6",
+      "version": "0.1.7",
       "interface": "16001",
       "folders": [
         "ForeverCompleteData"
@@ -69,8 +69,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "8e8c18529a1bfa4cca4a98a40d73a877b6fb5606af35d2a649789f41786c83b0",
-      "size": 179482,
+      "sha256": "cd143d7f0bfb994352cd347df0f1bdd6ac6819676083738d8d5a468ebfd6e2d8",
+      "size": 180173,
       "url": "ForeverCompleteData.zip"
     },
     {
@@ -115,7 +115,7 @@
     {
       "folder": "ForeverCompleteGuide",
       "title": "Complete Guide",
-      "version": "0.12.512",
+      "version": "0.12.514",
       "interface": "16001",
       "folders": [
         "ForeverCompleteGuide"
@@ -126,8 +126,8 @@
         "ForeverCompleteTips"
       ],
       "license": "GPL-3.0",
-      "sha256": "25a23af150115fb5112c2af9e73fa15ab9bd69898a9b2df0831d4dce4fab302c",
-      "size": 1115135,
+      "sha256": "87431ae4455687454a5aa14c4fe1061bf2701da5300158328037ac0690ec4dc0",
+      "size": 1117780,
       "url": "ForeverCompleteGuide.zip",
       "source": "ForeverCompleteGuide.zip"
     },
@@ -206,7 +206,7 @@
     {
       "folder": "ForeverCompleteMaps",
       "title": "Complete Map",
-      "version": "0.15.128",
+      "version": "0.15.129",
       "interface": "16001",
       "folders": [
         "ForeverCompleteMaps"
@@ -216,8 +216,8 @@
         "ForeverCompleteUI"
       ],
       "license": "All Rights Reserved",
-      "sha256": "eb588fdd93a947c1fe4467e8192737d192baf2a5e1737844b365ce21ea019021",
-      "size": 346829,
+      "sha256": "f59857cdac019e707a176ece712bbe7e56b40a6249715aa25c6490822b487a76",
+      "size": 346929,
       "url": "ForeverCompleteMaps.zip"
     },
     {
@@ -348,7 +348,7 @@
     {
       "folder": "ForeverCompleteUI",
       "title": "Complete UI",
-      "version": "0.9.1557",
+      "version": "0.9.1564",
       "interface": "16001",
       "folders": [
         "ForeverCompleteUI"
@@ -356,8 +356,8 @@
       "dependencies": [],
       "optionalDependencies": [],
       "license": "All Rights Reserved",
-      "sha256": "3958c77ce7e8ea427a878b9dd83d15d565a99ab3ec76613e8298918fc3a117f3",
-      "size": 1540314,
+      "sha256": "a80eb77d4969703986f177c9125535bd8386235bf4ec320127e4e5eb36c5d772",
+      "size": 1545500,
       "url": "ForeverCompleteUI.zip"
     },
     {
