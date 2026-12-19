@@ -473,6 +473,7 @@ body.v2 .navdl{display:flex;align-items:center;gap:10px}
 .navdl small a,.v2req a{color:#f3cf6a}
 a.dlgo{text-decoration:none}
 .v2foot{grid-template-columns:repeat(2,1fr)}
+.v2auto{max-width:36em;line-height:1.45}
 body.v2 .feat .featn{display:none}
 .v2hero{display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:center;padding:34px 30px;margin-bottom:12px;border:1.5px solid #f3cf6acc;border-radius:18px;background:linear-gradient(180deg,#18223a,#0e1628);box-shadow:0 0 0 1px #0008,0 0 18px #f3cf6a22}
 .v2new{display:inline-flex;align-items:center;gap:8px;padding:4px 12px 4px 4px;border:1px solid #f3cf6a88;border-radius:999px;color:#e8dcc0;font-size:13px;background:#0b1322}
@@ -508,8 +509,9 @@ body.v2 .feat .featn{display:none}
     <span class="v2new"><b>New</b> Guide in the middle</span>
     <h2>Every add-on WoW Forever needs.</h2>
     <p class="v2sub">All 21 Forever Complete add-ons in one download.</p>
-    <div class="v2ctas"><a class="btn pri dlgo" href="forever-complete-addons.zip" download>Download</a></div>
+    <div class="v2ctas"><a class="btn pri dlgo" href="forever-complete-addons.zip" download>Download</a><a class="btn gold dlgo" href="complete-companion.zip" download="Complete Companion 0.5.61.zip">Get auto-updates</a></div>
     <p class="v2req">By downloading you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>. Unofficial fan passion project.</p>
+    <p class="v2req v2auto"><b>Auto-updates:</b> Complete Companion for Windows installs the add-ons and keeps them up to date. Needs <a href="https://nodejs.org/" target="_blank" rel="noopener">Node.js LTS</a>. Unzip, then run Install Complete Companion.cmd.</p>
   </div>
   <div class="v2shot"><img src="feat-guide.jpg" alt="The Complete Guide arrow pointing to the next target" width="560" height="351"></div>
 </section>
@@ -724,11 +726,11 @@ body.v2 .feat .featn{display:none}
 <section class="v2only v2end" aria-label="Get started">
   <h3>Ready to play?</h3>
   <p>All 21 add-ons. One zip.</p>
-  <div class="v2ctas"><a class="btn pri dlgo" href="forever-complete-addons.zip" download>Download</a></div>
-  <p class="v2req">By downloading you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>.</p>
+  <div class="v2ctas"><a class="btn pri dlgo" href="forever-complete-addons.zip" download>Download</a><a class="btn gold dlgo" href="complete-companion.zip" download="Complete Companion 0.5.61.zip">Get auto-updates</a></div>
+  <p class="v2req">By downloading you agree to the <a href="terms.html" target="_blank" rel="noopener">Terms of Use</a>. Auto-updates: Windows, needs Node.js LTS.</p>
 </section>
 <footer class="v2only v2foot">
-  <div><h4>Product</h4><a class="dlgo" href="forever-complete-addons.zip" download>Download</a><button type="button" data-v2="upd" hidden>What's new and versions</button><button type="button" data-v2="ai" hidden>Set up with your AI</button></div>
+  <div><h4>Product</h4><a class="dlgo" href="forever-complete-addons.zip" download>Download</a><a class="dlgo" href="complete-companion.zip" download="Complete Companion 0.5.61.zip">Auto-updates (Windows)</a><button type="button" data-v2="upd" hidden>What's new and versions</button><button type="button" data-v2="ai" hidden>Set up with your AI</button></div>
   <div hidden><h4>Help</h4><button type="button" data-v2="rep">Report a problem</button><button type="button" data-v2="imp">Import character</button></div>
   <div><h4>About</h4><a href="terms.html" target="_blank" rel="noopener">Terms of Use</a><a href="privacy.html" target="_blank" rel="noopener">Privacy Policy</a><span>Unofficial fan passion project. Not made or endorsed by Blizzard Entertainment.</span></div>
 </footer>
